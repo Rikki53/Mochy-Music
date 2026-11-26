@@ -1195,7 +1195,7 @@ internal fun HeroText(
 ) {
     val bottom = if (isWideLayout() && isLandscapeWindow() && !isTvLayout()) LandscapeHeroTextBottom else 64.dp
     Column(
-        modifier = modifier.padding(start = HomeContentInset, end = HomeContentInset, bottom = bottom)
+        modifier = modifier.padding(start = HomeContentStartInset, end = HomeContentInset, bottom = bottom)
     ) {
         label?.let { HeroLabelLine(it) }
         AnimatedContent(
@@ -1388,7 +1388,7 @@ private fun QuietHero(modifier: Modifier = Modifier) {
         Column(
             modifier = Modifier
                 .align(Alignment.BottomStart)
-                .padding(start = HomeContentInset, end = HomeContentInset, bottom = 64.dp)
+                .padding(start = HomeContentStartInset, end = HomeContentInset, bottom = 64.dp)
         ) {
             Text(text = stringResource(R.string.pc_hero_nothing_yet), style = HomeLabelStyle, color = HeroLabelColor, maxLines = 1)
             Text(
@@ -1415,7 +1415,7 @@ private fun HeroBones() {
             Column(
                 modifier = Modifier
                     .align(Alignment.BottomStart)
-                    .padding(start = HomeContentInset, bottom = 64.dp)
+                    .padding(start = HomeContentStartInset, bottom = 64.dp)
             ) {
                 Bone(width = 72.dp, height = 14.dp)
                 Spacer(Modifier.height(8.dp))

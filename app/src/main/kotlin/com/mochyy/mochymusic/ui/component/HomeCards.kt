@@ -55,7 +55,8 @@ import com.mochyy.mochymusic.ui.theme.subheadingTextStyle
 import coil3.compose.AsyncImage
 
 // spacing and type straight from the Figma home frames (13:11 / 14:212)
-val HomeContentInset = 36.dp
+val HomeContentInset = 16.dp
+val HomeContentStartInset = 8.dp
 val HomeCardSpacing = 15.dp
 
 private val HomeTracking = (-0.06).em
@@ -130,7 +131,7 @@ fun HomeSectionTitle(
         verticalAlignment = Alignment.CenterVertically,
         modifier = modifier
             .fillMaxWidth()
-            .padding(start = SectionTapMargin, end = SectionTapMargin, bottom = 6.dp)
+            .padding(start = HomeContentStartInset, end = SectionTapMargin, bottom = 6.dp)
             .then(
                 if (onClick != null) {
                     Modifier.clickable(
@@ -142,9 +143,9 @@ fun HomeSectionTitle(
                     Modifier
                 }
             )
-            // the text still starts on the 36dp inset, inside the wider tap area
+            // the text starts on the 8dp start inset, inside the wider tap area
             .padding(
-                start = HomeContentInset - SectionTapMargin,
+                start = 0.dp,
                 end = HomeContentInset - SectionTapMargin,
                 top = 4.dp,
                 bottom = 4.dp,
@@ -496,7 +497,7 @@ fun HomeSectionBones(modifier: Modifier = Modifier) {
         Bone(
             width = 128.dp,
             height = 15.dp,
-            modifier = Modifier.padding(start = HomeContentInset),
+            modifier = Modifier.padding(start = HomeContentStartInset),
         )
         Spacer(Modifier.height(14.dp))
         Row(
@@ -504,7 +505,7 @@ fun HomeSectionBones(modifier: Modifier = Modifier) {
             modifier = Modifier
                 .fillMaxWidth()
                 .wrapContentWidth(Alignment.Start, unbounded = true)
-                .padding(start = HomeContentInset),
+                .padding(start = HomeContentStartInset),
         ) {
             repeat(3) {
                 Column {
@@ -606,7 +607,7 @@ fun HomeCompactTopBones(
     Column(
         modifier = modifier
             .fillMaxWidth()
-            .padding(horizontal = HomeContentInset),
+            .padding(start = HomeContentStartInset, end = HomeContentInset),
     ) {
         Bone(width = 148.dp, height = 16.dp)
         Spacer(Modifier.height(14.dp))

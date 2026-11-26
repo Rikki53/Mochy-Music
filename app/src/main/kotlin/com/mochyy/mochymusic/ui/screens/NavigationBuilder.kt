@@ -432,9 +432,6 @@ fun NavGraphBuilder.navigationBuilder(
         com.mochyy.mochymusic.ui.screens.settings.integrations.spotify.SpotifyScreen(navController = navController)
     }
 
-    composable(com.mochyy.mochymusic.ui.screens.settings.integrations.discord.DiscordRoute) {
-        com.mochyy.mochymusic.ui.screens.settings.integrations.discord.DiscordScreen(navController = navController)
-    }
 
     composable(com.mochyy.mochymusic.ui.screens.settings.integrations.backup.BackupRoute) {
         com.mochyy.mochymusic.ui.screens.settings.integrations.backup.BackupScreen(navController = navController)

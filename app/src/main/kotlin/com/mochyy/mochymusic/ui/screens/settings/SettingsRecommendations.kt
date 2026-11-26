@@ -50,7 +50,6 @@ import com.mochyy.mochymusic.constants.BlurQualityKey
 import com.mochyy.mochymusic.constants.CanvasThumbnailAnimationKey
 import com.mochyy.mochymusic.constants.CrossmixMode
 import com.mochyy.mochymusic.constants.DataSaverKey
-import com.mochyy.mochymusic.constants.DiscordAccessTokenKey
 import com.mochyy.mochymusic.constants.FloatingLyricsKey
 import com.mochyy.mochymusic.constants.HomeStyleKey
 import com.mochyy.mochymusic.constants.LarpModeKey
@@ -70,7 +69,6 @@ import com.mochyy.mochymusic.scrobble.ScrobbleSite
 import com.mochyy.mochymusic.ui.component.SettingsHighlight
 import com.mochyy.mochymusic.ui.screens.devices.DeviceIntegrationRoute
 import com.mochyy.mochymusic.ui.screens.settings.importsync.ImportSyncRoute
-import com.mochyy.mochymusic.ui.screens.settings.integrations.discord.DiscordRoute
 import com.mochyy.mochymusic.ui.screens.settings.integrations.scrobbleServiceRoute
 import com.mochyy.mochymusic.ui.theme.InterFontFamily
 import com.mochyy.mochymusic.utils.PreferencesCache
@@ -283,13 +281,6 @@ private val RecommendedOptions = listOf(
         route = scrobbleServiceRoute(ScrobbleSite.LASTFM),
         icon = { painterResource(R.drawable.music_history) },
         applies = { it.prefs[LastFMSessionKey].isNullOrEmpty() && it.prefs[LibreFmSessionKey].isNullOrEmpty() },
-    ),
-    RecommendedSetting(
-        titleRes = R.string.settings_rec_discord,
-        pageRes = R.string.integrations,
-        route = DiscordRoute,
-        icon = { painterResource(R.drawable.discord) },
-        applies = { it.prefs[DiscordAccessTokenKey].isNullOrEmpty() },
     ),
     RecommendedSetting(
         titleRes = R.string.settings_rec_import,

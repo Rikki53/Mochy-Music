@@ -139,6 +139,7 @@ import com.mochyy.mochymusic.ui.screens.library.openLibraryItem
 import com.mochyy.mochymusic.ui.component.HomeCardCornerRadius
 import com.mochyy.mochymusic.ui.component.HomeCardSpacing
 import com.mochyy.mochymusic.ui.component.HomeContentInset
+import com.mochyy.mochymusic.ui.component.HomeContentStartInset
 import com.mochyy.mochymusic.ui.component.HomeCardHighlight
 import com.mochyy.mochymusic.ui.component.HomeCompactTopBones
 import com.mochyy.mochymusic.ui.component.HomeCoverCard
@@ -245,7 +246,7 @@ private fun <T> HomeCardRow(
 ) {
     LazyRow(
         state = rememberCardRowState(),
-        contentPadding = PaddingValues(horizontal = HomeContentInset),
+        contentPadding = PaddingValues(start = HomeContentStartInset, end = HomeContentInset),
         horizontalArrangement = Arrangement.spacedBy(HomeCardSpacing),
     ) {
         itemsIndexed(
@@ -285,7 +286,7 @@ private fun <T> HomeTrackGrid(
         state = state,
         rows = GridCells.Fixed(rows),
         flingBehavior = rememberSnapFlingBehavior(snapLayoutInfoProvider),
-        contentPadding = PaddingValues(horizontal = HomeContentInset),
+        contentPadding = PaddingValues(start = HomeContentStartInset, end = HomeContentInset),
         horizontalArrangement = Arrangement.spacedBy(39.dp),
         verticalArrangement = Arrangement.spacedBy(rowSpacing),
         modifier = Modifier
@@ -534,7 +535,7 @@ private fun HomeShell() {
                 .padding(
                     top = WindowInsets.stableSystemBars.asPaddingValues().calculateTopPadding() + 14.dp,
                     bottom = 16.dp,
-                    start = HomeContentInset,
+                    start = HomeContentStartInset,
                     end = 30.dp
                 ),
             horizontalArrangement = Arrangement.SpaceBetween,
@@ -1420,7 +1421,7 @@ fun HomeScreen(
                                         verticalArrangement = Arrangement.spacedBy(10.dp),
                                         modifier = Modifier
                                             .fillMaxWidth()
-                                            .padding(horizontal = HomeContentInset),
+                                            .padding(start = HomeContentStartInset, end = HomeContentInset),
                                     ) {
                                         visibleItems.chunked(hopInColumns).forEach { rowItems ->
                                             Row(
@@ -1646,7 +1647,7 @@ fun HomeScreen(
                                 homeItem("account_playlists_list", revealSeen, "cardRow") {
                                     LazyRow(
                                         state = rememberCardRowState(),
-                                        contentPadding = PaddingValues(horizontal = HomeContentInset),
+                                        contentPadding = PaddingValues(start = HomeContentStartInset, end = HomeContentInset),
                                         horizontalArrangement = Arrangement.spacedBy(HomeCardSpacing)
                                     ) {
                                         localPlaylists?.let { items ->
@@ -1825,7 +1826,7 @@ fun HomeScreen(
                         .padding(
                             top = WindowInsets.stableSystemBars.asPaddingValues().calculateTopPadding() + 14.dp,
                             bottom = 16.dp,
-                            start = HomeContentInset,
+                            start = HomeContentStartInset,
                             end = 30.dp
                         ),
                     horizontalArrangement = Arrangement.SpaceBetween,
