@@ -104,7 +104,7 @@
 <h2>Search</h2>
 <div class="shot">
   <div class="phone"><img src="../assets/img/app-search.webp" alt="Search" width="450" height="1000" loading="lazy"></div>
-  <div><p>moods and genres at first. type to search songs, albums, artists, playlists and videos. tap search twice fast and it goes straight to typing.</p><p>Home has three styles too (mochyy, listen now, hop in), change it in customisation.</p></div>
+  <div><p>moods and genres at first. type to search songs, albums, artists, playlists and videos. tap search twice fast and it goes straight to typing.</p><p>Home has three styles too (chordwave, listen now, hop in), change it in customisation.</p></div>
 </div>
 </article>
 
@@ -441,14 +441,14 @@
 └── README.md
 releases/
 └── v1.2
-    └── neon-night.mochyymodule.zip  // the file mochy installs, "mochyymodule" in its name</code></pre>
+    └── neon-night.chordwavemodule.zip  // the file mochy installs, "chordwavemodule" in its name</code></pre>
 <pre><code>#!/bin/sh
 # a tiny build.sh: checks the manifest is valid json, then zips module/
 set -e
 python3 -c "import json; json.load(open('module/manifest.json'))"
 mkdir -p build
-cd module &amp;&amp; zip -q -X -r ../build/neon-night.mochyymodule.zip . -x ".*" &amp;&amp; cd ..
-echo "built build/neon-night.mochyymodule.zip"</code></pre>
+cd module &amp;&amp; zip -q -X -r ../build/neon-night.chordwavemodule.zip . -x ".*" &amp;&amp; cd ..
+echo "built build/neon-night.chordwavemodule.zip"</code></pre>
 </article>
 
 <article class="page" id="modules-manifest" data-group="Modules" data-title="manifest.json">
@@ -591,7 +591,7 @@ echo "built build/neon-night.mochyymodule.zip"</code></pre>
 <div class="flow"><div>you open settings → modules</div><i>→</i><div>mochy asks the source<small>at most every 6 hours per module</small></div><i>→</i><div>something new?</div><i>→</i><div>an <b>update</b> pill on its row<small>and an update card on its page</small></div><i>→</i><div>one tap</div></div>
 <div class="tbl"><table>
 <tr><th>it came from</th><th>"something new" means</th><th>the button says</th></tr>
-<tr><td>a github project</td><td>a newer release, <b>or</b> the same release with its mochyymodule zip uploaded again (so a quick fix without a new tag still reaches people)</td><td>the release's tag, like <b>update to v1.3</b></td></tr>
+<tr><td>a github project</td><td>a newer release, <b>or</b> the same release with its chordwavemodule zip uploaded again (so a quick fix without a new tag still reaches people)</td><td>the release's tag, like <b>update to v1.3</b></td></tr>
 <tr><td>a link</td><td>the manifest.json changed at all, even if you forgot to bump the version</td><td>the new version, or <b>update now</b> when the version didn't change</td></tr>
 <tr><td>a file from the phone</td><td>mochy can't know, there's nowhere to ask</td><td>no button. add the new zip again to update it</td></tr>
 </table></div>
@@ -610,15 +610,15 @@ echo "built build/neon-night.mochyymodule.zip"</code></pre>
 <h1>Publishing on GitHub</h1>
 <p class="sub">a link people paste once, and updates that find them</p>
 <p>if your module lives on github, people don't need to download anything themselves. they paste your project's link, mochy finds the module in your newest release and installs it. and every release you publish after that shows up as an <a href="#modules-install">update button</a> on their phone.</p>
-<div class="flow"><div>github.com/you/vinyl</div><i>→</i><div>newest release<small>not drafts or pre-releases</small></div><i>→</i><div>the zip named <code>*mochyymodule*</code></div><i>→</i><div>checked like any zip</div><i>→</i><div>add</div></div>
+<div class="flow"><div>github.com/you/vinyl</div><i>→</i><div>newest release<small>not drafts or pre-releases</small></div><i>→</i><div>the zip named <code>*chordwavemodule*</code></div><i>→</i><div>checked like any zip</div><i>→</i><div>add</div></div>
 <h2>Naming the zip</h2>
-<p>attach your module's zip to a release and put <b><code>mochyymodule</code></b> in its file name. that's the only thing mochy looks for, so other files in the release (source code, screenshots, apks) are left alone.</p>
+<p>attach your module's zip to a release and put <b><code>chordwavemodule</code></b> in its file name. that's the only thing mochy looks for, so other files in the release (source code, screenshots, apks) are left alone.</p>
 <div class="tbl"><table>
 <tr><th>file name</th><th>picked?</th></tr>
-<tr><td><code>vinyl-night.mochyymodule.zip</code></td><td>yes ✓</td></tr>
-<tr><td><code>liquid-glass-1.2.mochyymodule.zip</code></td><td>yes ✓</td></tr>
-<tr><td><code>vinyl-night.zip</code></td><td>no, it doesn't say mochyymodule</td></tr>
-<tr><td><code>vinyl.mochyymodule.tar.gz</code></td><td>no, it has to be a .zip</td></tr>
+<tr><td><code>vinyl-night.chordwavemodule.zip</code></td><td>yes ✓</td></tr>
+<tr><td><code>liquid-glass-1.2.chordwavemodule.zip</code></td><td>yes ✓</td></tr>
+<tr><td><code>vinyl-night.zip</code></td><td>no, it doesn't say chordwavemodule</td></tr>
+<tr><td><code>vinyl.chordwavemodule.tar.gz</code></td><td>no, it has to be a .zip</td></tr>
 </table></div>
 <p>the zip itself is exactly the same as one you'd send as a file. see <a href="#modules-files">file structure</a>.</p>
 <h2>The links that work</h2>
@@ -630,20 +630,20 @@ echo "built build/neon-night.mochyymodule.zip"</code></pre>
 <tr><td><code>github.com/you/vinyl/blob/main/manifest.json</code></td><td>not a release: treated as a normal link</td></tr>
 </table></div>
 <h2>Debug and release builds</h2>
-<p>a module with its own code has to be signed like the mochy it runs in. if your release has two zips with mochyymodule in the name, mochy takes the one with <code>debug</code> in its name on debug, fast and profileable builds, and the other one on a release build. so <code>js-modules-debug.mochyymodule.zip</code> next to <code>js-modules.mochyymodule.zip</code> just works, for installs and updates alike.</p>
+<p>a module with its own code has to be signed like the mochy it runs in. if your release has two zips with chordwavemodule in the name, mochy takes the one with <code>debug</code> in its name on debug, fast and profileable builds, and the other one on a release build. so <code>js-modules-debug.chordwavemodule.zip</code> next to <code>js-modules.chordwavemodule.zip</code> just works, for installs and updates alike.</p>
 <h2>Shipping an update</h2>
 <ol>
   <li>bump <code>version</code> in your manifest. keep the <code>id</code> the same, always.</li>
   <li>make the zip, publish a new release and attach it.</li>
   <li>that's it. within a few hours everyone who has it sees <b>update to v1.3</b> on its row. people who want it now can tap <b>check for updates</b> on its page.</li>
 </ol>
-<p>limits: the zip can be up to 40 MB. a project with no release, or a release with no zip named mochyymodule, gets a friendly message saying so.</p>
+<p>limits: the zip can be up to 40 MB. a project with no release, or a release with no zip named chordwavemodule, gets a friendly message saying so.</p>
 <pre><code># with the github cli, from your module's folder
-zip -r vinyl-night.mochyymodule.zip manifest.json images fonts shaders
-gh release create v1.2 vinyl-night.mochyymodule.zip --title "Vinyl Night 1.2"
+zip -r vinyl-night.chordwavemodule.zip manifest.json images fonts shaders
+gh release create v1.2 vinyl-night.chordwavemodule.zip --title "Vinyl Night 1.2"
 
 # fixed something small? upload over the same release, people still get the button
-gh release upload v1.2 vinyl-night.mochyymodule.zip --clobber</code></pre>
+gh release upload v1.2 vinyl-night.chordwavemodule.zip --clobber</code></pre>
 </article>
 
 <article class="page" id="modules-look" data-group="Looks" data-title="Looks">
@@ -670,7 +670,7 @@ gh release upload v1.2 vinyl-night.mochyymodule.zip --clobber</code></pre>
 <tr><th>key</th><th>values</th><th>what it changes</th></tr>
 <tr><td><code>bottomBar</code></td><td><code>FROSTED</code>, <code>MODULE</code></td><td>the glass of the nav bar, the wide bar and the mini player. <code>MODULE</code> is <a href="#modules-glass">your own glass</a> and is picked for you when you bring one</td></tr>
 <tr><td><code>playerStyle</code></td><td><code>FLAGSHIP</code>, <code>CLASSIC</code>, <code>TURNTABLE</code>, <code>VIDEO</code>, <code>IPOD</code>, <code>POSTER</code>, <code>TIMELINE</code>, <code>LYRICS</code>, <code>BEDSIDE</code>, <code>BEDSIDE_TILES</code>, <code>MODULE</code></td><td>the now playing screen. <code>MODULE</code> is <a href="#modules-player">your own player</a>, picked for you when you bring one</td></tr>
-<tr><td><code>homeStyle</code></td><td><code>MOCHYY</code>, <code>LISTEN_NOW</code>, <code>HOP_IN</code></td><td>the home page layout</td></tr>
+<tr><td><code>homeStyle</code></td><td><code>CHORDWAVE</code>, <code>LISTEN_NOW</code>, <code>HOP_IN</code></td><td>the home page layout</td></tr>
 <tr><td><code>playlistStyle</code></td><td><code>FLOW</code>, <code>CLASSIC</code>, <code>MINIMAL</code></td><td>how playlists and albums are laid out</td></tr>
 <tr><td><code>thumbnailCornerRadius</code></td><td>0 to 45</td><td>how round covers are</td></tr>
 <tr><td><code>lyricsMotionStyle</code></td><td><code>MOTION</code>, <code>LEGACY</code>, <code>BORING</code>, <code>PLAIN</code></td><td>how lyrics animate</td></tr>
@@ -1985,7 +1985,7 @@ half4 main(float2 p) {
 <h1>Example: Neon Night</h1>
 <p class="sub">a full player that uses almost everything</p>
 <p>here's a whole player you can copy and pull apart. a shader background under a grain layer, a cover with a soft blurred glow behind it that kicks with the bass, a frosted glass panel with the song and controls, your own heart icon drawn as an svg path, a layout that switches when the song has lyrics, states for pause and like, and animations on new songs, likes and beats.</p>
-<pre><code>neon-night.mochyymodule.zip
+<pre><code>neon-night.chordwavemodule.zip
 ├── manifest.json
 ├── images/
 │   ├── icon.png
@@ -2546,7 +2546,7 @@ half4 main(float2 p) {
 <div class="tbl"><table>
 <tr><th>category</th><th>keys (type &amp; values)</th></tr>
 <tr><td><code>blur</code></td><td><code>blur</code> (toggle, alias <code>disableBlur</code>) · <code>progressiveBlur</code> (toggle) · <code>blurQuality</code> (choice: <code>LOW</code>, <code>HIGH</code>) · <code>blurStrength</code> (slider 10–50 px, alias <code>blurStrengthPx</code>) · <code>elementBlur</code> (toggle) · <code>bottomBar</code> (choice: <code>FROSTED</code>, <code>MODULE</code>)</td></tr>
-<tr><td><code>customisation</code><br><span class="aside">(includes <code>blur</code> when used as a category)</span></td><td><code>pureBlack</code> (toggle) · <code>dynamicTheme</code> (toggle) · <code>playerStyle</code> (choice: <code>FLAGSHIP</code>, <code>TURNTABLE</code>, <code>POSTER</code>, <code>TIMELINE</code>, <code>LYRICS</code>, <code>IPOD</code>, <code>BEDSIDE_TILES</code>, <code>MODULE</code>) · <code>homeStyle</code> (choice: <code>MOCHYY</code>, <code>LISTEN_NOW</code>, <code>HOP_IN</code>) · <code>playlistStyle</code> (choice: <code>FLOW</code>, <code>CLASSIC</code>, <code>MINIMAL</code>) · <code>coverRounding</code> (slider 0–45 dp, alias <code>thumbnailCornerRadius</code>) · <code>playerBackground</code> &amp; <code>flagshipBackground</code> (choice: <code>AMBIENT</code>, <code>APPLE_MUSIC</code>, <code>COVER_GRADIENT</code>, <code>DARK_GRADIENT</code>, <code>SOLID</code>) · <code>animations</code> (toggle) · <code>animationSpeed</code> (slider 0.5–2×) · <code>slimNavBar</code> (toggle) · <code>playerStatusBar</code> (toggle) · <code>playerNavBar</code> (toggle) · <code>swipeDownAnywhere</code> (toggle) · <code>swipeUpFollows</code> (toggle) · <code>highRefreshRate</code> (toggle)</td></tr>
+<tr><td><code>customisation</code><br><span class="aside">(includes <code>blur</code> when used as a category)</span></td><td><code>pureBlack</code> (toggle) · <code>dynamicTheme</code> (toggle) · <code>playerStyle</code> (choice: <code>FLAGSHIP</code>, <code>TURNTABLE</code>, <code>POSTER</code>, <code>TIMELINE</code>, <code>LYRICS</code>, <code>IPOD</code>, <code>BEDSIDE_TILES</code>, <code>MODULE</code>) · <code>homeStyle</code> (choice: <code>CHORDWAVE</code>, <code>LISTEN_NOW</code>, <code>HOP_IN</code>) · <code>playlistStyle</code> (choice: <code>FLOW</code>, <code>CLASSIC</code>, <code>MINIMAL</code>) · <code>coverRounding</code> (slider 0–45 dp, alias <code>thumbnailCornerRadius</code>) · <code>playerBackground</code> &amp; <code>flagshipBackground</code> (choice: <code>AMBIENT</code>, <code>APPLE_MUSIC</code>, <code>COVER_GRADIENT</code>, <code>DARK_GRADIENT</code>, <code>SOLID</code>) · <code>animations</code> (toggle) · <code>animationSpeed</code> (slider 0.5–2×) · <code>slimNavBar</code> (toggle) · <code>playerStatusBar</code> (toggle) · <code>playerNavBar</code> (toggle) · <code>swipeDownAnywhere</code> (toggle) · <code>swipeUpFollows</code> (toggle) · <code>highRefreshRate</code> (toggle)</td></tr>
 <tr><td><code>lyrics</code></td><td><code>lyricsMotion</code> (choice: <code>MOTION</code>, <code>LEGACY</code>, <code>BORING</code>, <code>PLAIN</code>) · <code>lyricsBloom</code> (toggle) · <code>lyricsSoftLight</code> (toggle) · <code>lyricsGlow</code> (toggle) · <code>lyricsTextSize</code> (slider 14–44 sp) · <code>lyricsLineSpacing</code> (slider 0.8–2×) · <code>floatingLyrics</code> (toggle — requires overlay permission) · <code>carLyrics</code> (toggle) · <code>romanizeAsMain</code> (toggle) · <code>translateLyrics</code> (toggle) · <code>youtubeCaptionTranslation</code> (toggle) · <code>syncLyricsToVideo</code> (toggle)</td></tr>
 <tr><td><code>now_playing</code><br><span class="aside">(includes <code>lyrics</code>, <code>canvas</code>, <code>video</code> as a category)</span></td><td><code>formatBadge</code> (toggle, alias <code>showFormatBadge</code>) · <code>formatSampleRate</code> (toggle)</td></tr>
 <tr><td><code>canvas</code></td><td><code>animatedCanvas</code> (toggle, alias <code>canvas</code>) · <code>canvasWifiOnly</code> (toggle) · <code>canvasBestQuality</code> (toggle)</td></tr>
@@ -2871,7 +2871,7 @@ half4 main(float2 p) {
 <article class="page" id="modules-recreate-app" data-group="Interfaces" data-title="Recreate the whole app">
 <h1>Recreate the whole app</h1>
 <p class="sub">step-by-step guide to rebuilding Home, Library, Artist, Playlist, Settings, Nav Bar, Player, Floating Lyrics &amp; Sheets as one module</p>
-<p>with custom takeovers, live media blocks, interactive settings blocks, and <a href="#modules-callers">every caller</a>, a single <code>.mochyymodule.zip</code> can replace virtually the entire mochy interface while staying 100% <a href="#modules-sandbox">sandboxed</a> and safe to switch off anytime.</p>
+<p>with custom takeovers, live media blocks, interactive settings blocks, and <a href="#modules-callers">every caller</a>, a single <code>.chordwavemodule.zip</code> can replace virtually the entire mochy interface while staying 100% <a href="#modules-sandbox">sandboxed</a> and safe to switch off anytime.</p>
 <div class="cards">
   <a class="press" href="#modules-page-blocks"><b>Media &amp; live blocks</b><span>nowPlaying, songs, albums, artists, speedDial, artistBanner, lyrics</span></a>
   <a class="press" href="#modules-custom-settings"><b>Custom Settings pages</b><span>settingsSearch, settingsCategories, and 70+ safe appSetting keys</span></a>
@@ -2897,7 +2897,7 @@ half4 main(float2 p) {
     └── bg.agsl</code></pre>
 
 <h2>Complete blueprint (<code>manifest.json</code>)</h2>
-<p>copy this template, swap in your colours/assets, zip the folder as <code>my-app-theme.mochyymodule.zip</code>, and add it under <b>Settings → Modules → Add from a file</b>:</p>
+<p>copy this template, swap in your colours/assets, zip the folder as <code>my-app-theme.chordwavemodule.zip</code>, and add it under <b>Settings → Modules → Add from a file</b>:</p>
 <pre><code class="json">{
   "id": "studio-os",
   "name": "Studio OS",
@@ -3116,7 +3116,7 @@ half4 main(float2 p) {
     }
   ]
 }</code></pre>
-<div class="note"><b>packaging tip:</b> zip the contents so <code>manifest.json</code> sits at the root of the archive (or one folder deep), and name the file <code>something.mochyymodule.zip</code> so both manual imports and GitHub release auto-updates recognize it immediately.</div>
+<div class="note"><b>packaging tip:</b> zip the contents so <code>manifest.json</code> sits at the root of the archive (or one folder deep), and name the file <code>something.chordwavemodule.zip</code> so both manual imports and GitHub release auto-updates recognize it immediately.</div>
 </article>
 
 <article class="page" id="modules-interface-example" data-group="Interfaces" data-title="Example: Liquid Glass">
@@ -3143,7 +3143,7 @@ rm -rf build &amp;&amp; mkdir -p build
 cd module
 zip -q -X -r ../build/liquid-glass.zip manifest.json glass.agsl icon.png banner.webp
 echo "built build/liquid-glass.zip"</code></pre>
-<p>to publish it so people get updates, rename the zip to <code>liquid-glass.mochyymodule.zip</code> and attach it to a github release (<a href="#modules-github">publishing</a>).</p>
+<p>to publish it so people get updates, rename the zip to <code>liquid-glass.chordwavemodule.zip</code> and attach it to a github release (<a href="#modules-github">publishing</a>).</p>
 <h2>manifest.json</h2>
 <pre><code class="json">{
   "id": "liquid-glass",
@@ -3622,7 +3622,7 @@ spl1 = tanh(spl1 * k) / k * (1 + t) * 0.5 + spl1 * (1 - t) * 0.5;</code></pre>
 <pre><code class="json">{ "id": "my-flac", "name": "My FLAC", "icon": "icon.png", "url": "https://my-flac.example", "resources": ["search", "stream"] }</code></pre>
 <h2>Zips with their own code</h2>
 <p>a zip can also bring a whole module written in kotlin against <code>:modules:api</code>, the same kind as a built-in one. mochy only runs that code when it's <b>signed with mochy's own key</b>, so only i can make one.</p>
-<pre><code>js-modules.mochyymodule.zip
+<pre><code>js-modules.chordwavemodule.zip
 ├── manifest.json     // says "code": "module.apk"
 └── module.apk        // the module's code, signed like mochy, never installed</code></pre>
 <pre><code class="json">{ "id": "addons", "name": "JS Modules",
@@ -3712,7 +3712,7 @@ module.exports = {
 <h1>Sharing</h1>
 <p class="sub">get it to other people</p>
 <div class="cards">
-  <a class="press" href="#modules-github"><b>GitHub releases</b><span>publish a zip named <code>*mochyymodule*</code>, people paste your project's link, and every new release reaches them as an update button</span></a>
+  <a class="press" href="#modules-github"><b>GitHub releases</b><span>publish a zip named <code>*chordwavemodule*</code>, people paste your project's link, and every new release reaches them as an update button</span></a>
   <a class="press" href="https://discord.gg/NTmqVphbRY"><b>Mochy's Bar</b><span>post the zip in the module forum and run /publish, then it's in the module browser at the top of the modules page</span></a>
 </div>
 <h2>The module browser</h2>
@@ -3758,7 +3758,7 @@ curl "https://my-flac.example/metadata?title=Eastside&amp;artist=benny%20blanco&
 
 # a zip: is the manifest valid json, and is everything where it says?
 python3 -c "import json; json.load(open('module/manifest.json'))"
-unzip -l neon-night.mochyymodule.zip</code></pre>
+unzip -l neon-night.chordwavemodule.zip</code></pre>
 <h2>In mochy</h2>
 <div class="shot">
   <div class="phone"><img src="../assets/img/app-module_page2.webp" alt="Testing a module" width="450" height="1000" loading="lazy"></div>
@@ -3806,12 +3806,12 @@ unzip -l neon-night.mochyymodule.zip</code></pre>
 <tr><td>"That's a website, not a module"</td><td>you pasted a website. use the module's link or its manifest.json. a monochrome site goes on monochrome's page under servers</td></tr>
 <tr><td>"That link answered, but it isn't a module"</td><td>the manifest has no <code>id</code> and no <code>name</code>, isn't valid json, or adds nothing</td></tr>
 <tr><td>"That GitHub project hasn't published a release"</td><td>publish a release (not a draft or pre-release) with the zip attached</td></tr>
-<tr><td>"The newest release has no module in it"</td><td>the zip's name needs <code>mochyymodule</code> in it and has to end in <code>.zip</code></td></tr>
+<tr><td>"The newest release has no module in it"</td><td>the zip's name needs <code>chordwavemodule</code> in it and has to end in <code>.zip</code></td></tr>
 <tr><td>"That file isn't a module"</td><td>no <code>manifest.json</code> at the zip's root or one folder in, or it isn't a zip</td></tr>
 <tr><td>"…its .zip doesn't say where from"</td><td>the zip lists <code>search</code>, <code>stream</code>, <code>lyrics</code> or <code>metadata</code> but has no <code>url</code></td></tr>
 <tr><td>"…signed with the same key as your Mochy"</td><td>the zip's code was built with another key, like a debug zip on a release mochy</td></tr>
 <tr><td>"This module's code didn't start"</td><td>built for another api version, or its module.apk has no entry meta-data. <code>adb logcat -s CodeModules</code> says which</td></tr>
-<tr><td>no update button after a release</td><td>mochy checks each module a few times a day, tap <b>check for updates</b> on its page. the module must have been added from that github project or link (not a file), and the release's zip must say <code>mochyymodule</code></td></tr>
+<tr><td>no update button after a release</td><td>mochy checks each module a few times a day, tap <b>check for updates</b> on its page. the module must have been added from that github project or link (not a file), and the release's zip must say <code>chordwavemodule</code></td></tr>
 <tr><td>"Couldn't update …"</td><td>the same reasons as adding it, the message says which. if your new manifest has another <code>id</code>, it's a different module: keep the id</td></tr>
 <tr><td>my icon or banner doesn't show</td><td>paths are relative to manifest.json and case sensitive. png/jpg/webp/gif under 8 MB</td></tr>
 <tr><td>my settings don't show</td><td><code>settings</code> must be a list of objects, each with a <code>key</code>. <code>quality</code> and <code>atmos</code> show as mochy's own choices instead</td></tr>
@@ -3887,7 +3887,7 @@ unzip -l neon-night.mochyymodule.zip</code></pre>
 <tr><td>the bridge to a zip's code</td><td><code>modules/bridge</code> (<code>shared/Shared.kt</code>, <code>Wire.kt</code>, <code>ModuleSide.kt</code>, <code>BridgedModule.kt</code>)</td></tr>
 <tr><td>checking, unpacking and starting a zip's code</td><td><code>app/…/modules/code/CodeModules.kt</code></td></tr>
 <tr><td>every module, its switch, choices, settings, order; adding from a link or a zip</td><td><code>app/…/modules/ModuleRegistry.kt</code></td></tr>
-<tr><td>github release links: finding and downloading the mochyymodule zip</td><td><code>app/…/modules/GitHubReleases.kt</code></td></tr>
+<tr><td>github release links: finding and downloading the chordwavemodule zip</td><td><code>app/…/modules/GitHubReleases.kt</code></td></tr>
 <tr><td>where each module came from, and whether a newer copy waits there (the update button)</td><td><code>app/…/modules/ModuleUpdates.kt</code>, used by <code>ModuleRegistry.checkUpdates</code> and <code>update</code></td></tr>
 <tr><td>provider order, download order, data saver's picks</td><td><code>app/…/modules/SourceModules.kt</code></td></tr>
 <tr><td>song info, merged for about song</td><td><code>app/…/modules/ModuleMetadata.kt</code>, read by <code>ui/player/info/SongAbout.kt</code></td></tr>
@@ -3923,7 +3923,7 @@ unzip -l neon-night.mochyymodule.zip</code></pre>
 <tr><td>downloads</td><td><code>app/…/playback/DownloadUtil.kt</code></td></tr>
 </table></div>
 <h2>The contract and its version</h2>
-<p><code>:modules:api</code> is plain kotlin on purpose: no android, no media3, no http library, so a module can be built as its own apk and loaded at runtime. it has a version, <code>MODULE_API_VERSION</code> (now 3). a module app built for another version is skipped with a log line, so it can't crash mochy.</p>
+<p><code>:modules:api</code> is plain kotlin on purpose: no android, no media3, no http library, so a module can be built as its own apk and loaded at runtime. it has a version, <code>MODULE_API_VERSION</code> (now 4). a module app built for another version is skipped with a log line, so it can't crash mochy.</p>
 <div class="tbl"><table>
 <tr><th>change</th><th>bump?</th></tr>
 <tr><td>add a new optional interface (like <code>ModuleArt</code>, <code>ModuleFields</code>, <code>MetadataModule</code>)</td><td>no</td></tr>
@@ -3993,12 +3993,12 @@ unzip -l neon-night.mochyymodule.zip</code></pre>
 <ol>
   <li>its <code>mochy-api</code> and <code>mochy-bridge</code> projects compile mochy's <code>modules/api</code> and <code>modules/bridge</code> straight from a mochy checkout (<code>mochyDir</code> in its gradle.properties), so the zip always matches.</li>
   <li><code>module/</code> is the module, written like a built-in one, with a no-argument constructor.</li>
-  <li><code>zip/</code> is an android app build depending on <code>:module</code> and <code>:mochy-bridge</code>, with <code>&lt;meta-data android:name="com.mochyy.mochymusic.module.entry"&gt;</code> naming the module class, and a manifest.json with <code>"code": "module.apk"</code>.</li>
-  <li><code>./gradlew :zip:moduleZipDebug</code> makes the zip for a debug mochy, <code>:zip:moduleZipRelease</code> (with the release key's environment set) for a release one. it lands in <code>zip/build/outputs/module/</code>. name the release assets <code>…-debug.mochyymodule.zip</code> and <code>….mochyymodule.zip</code> and <a href="#modules-github">github links</a> pick the right one.</li>
+  <li><code>zip/</code> is an android app build depending on <code>:module</code> and <code>:mochy-bridge</code>, with <code>&lt;meta-data android:name="com.riki.chordwave.module.entry"&gt;</code> naming the module class, and a manifest.json with <code>"code": "module.apk"</code>.</li>
+  <li><code>./gradlew :zip:moduleZipDebug</code> makes the zip for a debug mochy, <code>:zip:moduleZipRelease</code> (with the release key's environment set) for a release one. it lands in <code>zip/build/outputs/module/</code>. name the release assets <code>…-debug.chordwavemodule.zip</code> and <code>….chordwavemodule.zip</code> and <a href="#modules-github">github links</a> pick the right one.</li>
 </ol>
-<p>keep r8 off in the packing project: mochy makes <code>ModuleSide</code> and your module class by name. only <code>com.mochyy.mochymusic.module.bridge.shared</code> crosses between the two class loaders. it's kept by name in mochy's r8 rules, and changing it means bumping <code>MODULE_API_VERSION</code>.</p>
+<p>keep r8 off in the packing project: mochy makes <code>ModuleSide</code> and your module class by name. only <code>com.riki.chordwave.module.bridge.shared</code> crosses between the two class loaders. it's kept by name in mochy's r8 rules, and changing it means bumping <code>MODULE_API_VERSION</code>.</p>
 <h2>Module apps</h2>
-<p>an apk whose code runs inside mochy. it needs a <code>&lt;service&gt;</code> answering <code>com.mochyy.mochymusic.SOURCE_MODULE</code>, <code>&lt;meta-data android:name="com.mochyy.mochymusic.module.entry" android:value="your.module.EntryClass" /&gt;</code> on it, an entry class with a no-argument constructor implementing <code>MochyModule</code>, and to be <b>signed with mochy's own key</b> and built for the same api version. build against <code>:modules:api</code> as <code>compileOnly</code>. a module app replaces the built-in module with the same id.</p>
+<p>an apk whose code runs inside mochy. it needs a <code>&lt;service&gt;</code> answering <code>com.riki.chordwave.SOURCE_MODULE</code>, <code>&lt;meta-data android:name="com.riki.chordwave.module.entry" android:value="your.module.EntryClass" /&gt;</code> on it, an entry class with a no-argument constructor implementing <code>MochyModule</code>, and to be <b>signed with mochy's own key</b> and built for the same api version. build against <code>:modules:api</code> as <code>compileOnly</code>. a module app replaces the built-in module with the same id.</p>
 <h2>Checking your change</h2>
 <pre><code>./gradlew :app:compileArm64FossDebugKotlin
 ./gradlew :modules:bridge:test

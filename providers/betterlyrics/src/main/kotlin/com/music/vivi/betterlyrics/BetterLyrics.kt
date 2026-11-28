@@ -1,6 +1,6 @@
-package com.mochyy.mochymusic.betterlyrics
+package com.riki.chordwave.betterlyrics
 
-import com.mochyy.mochymusic.betterlyrics.models.TTMLResponse
+import com.riki.chordwave.betterlyrics.models.TTMLResponse
 import io.ktor.client.HttpClient
 import io.ktor.client.call.body
 import io.ktor.client.engine.cio.CIO
