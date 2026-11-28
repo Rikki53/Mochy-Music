@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Mochy Wiki</title>
+<title>ChordWave Wiki</title>
 <meta name="description" content="Mochy Music's wiki: how the app works, and how to make modules for it.">
 <meta name="theme-color" content="#0e0e0f">
 <link rel="icon" href="../assets/img/logo.svg" type="image/svg+xml">
@@ -565,7 +565,7 @@ echo "built build/neon-night.chordwavemodule.zip"</code></pre>
   { "key": "style", "label": "Glass", "type": "select", "default": "liquid", "options": [
     { "value": "liquid", "label": "Liquid glass", "glass": { "blur": 7, "uniforms": { "tintAlpha": 0.42 } } },
     { "value": "clear",  "label": "Clear glass",  "glass": { "blur": 2.5, "uniforms": { "tintAlpha": 0.16 } } },
-    { "value": "frost",  "label": "Mochy's frost", "look": { "bottomBar": "FROSTED" } }
+    { "value": "frost",  "label": "ChordWave's frost", "look": { "bottomBar": "FROSTED" } }
   ] },
   { "key": "fringe", "label": "Colour fringe", "type": "toggle", "default": "true",
     "glass": { "uniforms": { "spread": 0.06 } } },
@@ -2103,7 +2103,7 @@ half4 main(float2 p) {
 <p class="sub">an agsl shader for the nav bar, the wide bar and the mini player</p>
 <p>mochy's floating bars are glass: what's under them, blurred. a module can swap mochy's frost for a glass of its own, written as an <b>agsl shader</b> in your zip. mochy captures what's under each bar (with some room around it), blurs it, runs your shader over it and clips the result to the bar. your shader decides the rest: how it bends, tints, shines and lights its rim. compare them here:</p>
 <div class="demo">
-  <div class="demo-row" data-group="g"><button class="opt on press" type="button" data-bar="frost">Mochy's frost</button><button class="opt press" type="button" data-bar="liquid">Liquid</button><button class="opt press" type="button" data-bar="clear">Clear</button></div>
+  <div class="demo-row" data-group="g"><button class="opt on press" type="button" data-bar="frost">ChordWave's frost</button><button class="opt press" type="button" data-bar="liquid">Liquid</button><button class="opt press" type="button" data-bar="clear">Clear</button></div>
   <div class="glass-stage"><div class="bar frost" id="glassBar"></div></div>
 </div>
 <div class="flow"><div>what's under the bar</div><i>→</i><div>blur<small>glass.blur</small></div><i>→</i><div>your shader<small>glass.agsl</small></div><i>→</i><div>clipped to the bar</div></div>
@@ -3163,7 +3163,7 @@ echo "built build/liquid-glass.zip"</code></pre>
         "glass": { "blur": 7, "uniforms": { "tintAlpha": 0.42, "bevel": 18, "strength": 14, "saturation": 1.35, "rimAlpha": 0.55 } } },
       { "value": "clear", "label": "Clear glass", "description": "Almost no tint, lovely over bright covers.",
         "glass": { "blur": 2.5, "uniforms": { "tintAlpha": 0.16, "bevel": 22, "strength": 18, "saturation": 1.2, "rimAlpha": 0.7 } } },
-      { "value": "frost", "label": "Mochy's frost", "description": "The usual frosted bars, keeping the rest of this look.",
+      { "value": "frost", "label": "ChordWave's frost", "description": "The usual frosted bars, keeping the rest of this look.",
         "look": { "bottomBar": "FROSTED" } }
     ] },
     { "key": "fringe", "label": "Colour fringe", "type": "toggle", "default": "true",

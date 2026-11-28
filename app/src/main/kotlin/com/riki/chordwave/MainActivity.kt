@@ -1544,7 +1544,7 @@ class MainActivity : ComponentActivity() {
                 }
             }
             com.riki.chordwave.ui.component.TopToaster.show(
-                if (done == 0) "Couldn't import that" else "Imported $done song${if (done != 1) "s" else ""} to Mochy",
+                if (done == 0) "Couldn't import that" else "Imported $done song${if (done != 1) "s" else ""} to ChordWave",
             )
         }
         return true
