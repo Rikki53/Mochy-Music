@@ -114,6 +114,12 @@ private data class ContributorEntry(
 private val LeadDevs =
     listOf(
         LeadDevEntry(
+            name = "Riki",
+            githubUser = "Rikki53",
+            devSpaceIndex = 2,
+            fallbackAvatar = R.drawable.ic_launcher_mark,
+        ),
+        LeadDevEntry(
             name = "Roo",
             githubUser = "realidkroo",
             devSpaceIndex = 0,
@@ -124,12 +130,6 @@ private val LeadDevs =
             githubUser = "realkeichi",
             devSpaceIndex = 1,
             fallbackAvatar = R.drawable.dev_keycii,
-        ),
-        LeadDevEntry(
-            name = "Riki",
-            githubUser = "Rikki53",
-            devSpaceIndex = 2,
-            fallbackAvatar = R.drawable.ic_launcher_mark,
         ),
     )
 
