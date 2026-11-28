@@ -82,6 +82,11 @@ internal val DevPeople = listOf(
         bio = "Hi hello hi",
         avatar = R.drawable.dev_keycii,
     ),
+    DevPerson(
+        name = "Rikki53",
+        bio = "Lead dev of ChordWave",
+        avatar = R.drawable.ic_launcher_mark,
+    ),
 )
 
 /** someone's picture, round, on the mock's light grey */

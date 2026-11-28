@@ -125,6 +125,12 @@ private val LeadDevs =
             devSpaceIndex = 1,
             fallbackAvatar = R.drawable.dev_keycii,
         ),
+        LeadDevEntry(
+            name = "Riki",
+            githubUser = "Rikki53",
+            devSpaceIndex = 2,
+            fallbackAvatar = R.drawable.ic_launcher_mark,
+        ),
     )
 
 private val BaseCredits =
