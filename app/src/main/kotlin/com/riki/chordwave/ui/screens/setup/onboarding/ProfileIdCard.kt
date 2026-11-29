@@ -49,6 +49,7 @@ import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.layout.LayoutCoordinates
 import androidx.compose.ui.layout.onPlaced
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.TextLayoutResult
 import androidx.compose.ui.text.TextStyle
@@ -269,31 +270,49 @@ internal fun MarqueeStrip(
     val style = remember(color, fontSizeSp, fontFamily) {
         TextStyle(color = color, fontFamily = fontFamily, fontSize = fontSizeSp.sp, fontWeight = FontWeight.Bold, letterSpacing = 0.5.sp)
     }
-    val layout = remember(text, style) { measurer.measure("$text   ·   ", style) }
-    var progress by remember { mutableFloatStateOf(0f) }
-    val isRunning by rememberUpdatedState(running)
-    LaunchedEffect(Unit) {
-        var last = 0L
-        while (true) {
-            if (!isRunning()) {
-                snapshotFlow { isRunning() }.first { it }
-                last = 0L
-            }
-            withInfiniteAnimationFrameNanos { now ->
-                if (last != 0L) progress = (progress + (now - last) / MarqueePeriodNanos) % 1f
-                last = now
+    // the strip is vertical, so the text's width is its vertical length: a name too long
+    // for the strip is cut off with an ellipsis instead of scrolling the whole thing,
+    // so it never clashes with the card; the strip itself keeps sliding
+    BoxWithConstraints(modifier = modifier) {
+        val density = LocalDensity.current
+        val maxW = with(density) { maxHeight.toPx() }
+        val shown = remember(text, style, maxW) {
+            val full = "$text   ·   "
+            if (measurer.measure(full, style).size.width <= maxW) full
+            else {
+                var t = text
+                while (t.length > 1 && measurer.measure("$t...   ·   ", style).size.width > maxW) {
+                    t = t.dropLast(1)
+                }
+                "$t...   ·   "
             }
         }
-    }
-    Canvas(modifier = modifier.background(background)) {
-        val step = layout.size.width.toFloat().coerceAtLeast(1f)
-        // rotated 90 degrees so the text's x-axis runs down the strip, moving it +x scrolls it downward
-        rotate(90f, pivot = Offset.Zero) {
-            translate(left = 0f, top = -size.width / 2f - layout.size.height / 2f) {
-                var x = -step + progress * step
-                while (x < size.height) {
-                    drawText(layout, topLeft = Offset(x, 0f))
-                    x += step
+        val layout = remember(shown, style) { measurer.measure(shown, style) }
+        var progress by remember { mutableFloatStateOf(0f) }
+        val isRunning by rememberUpdatedState(running)
+        LaunchedEffect(Unit) {
+            var last = 0L
+            while (true) {
+                if (!isRunning()) {
+                    snapshotFlow { isRunning() }.first { it }
+                    last = 0L
+                }
+                withInfiniteAnimationFrameNanos { now ->
+                    if (last != 0L) progress = (progress + (now - last) / MarqueePeriodNanos) % 1f
+                    last = now
+                }
+            }
+        }
+        Canvas(modifier = Modifier.fillMaxSize().background(background)) {
+            val step = layout.size.width.toFloat().coerceAtLeast(1f)
+            // rotated 90 degrees so the text's x-axis runs down the strip, moving it +x scrolls it downward
+            rotate(90f, pivot = Offset.Zero) {
+                translate(left = 0f, top = -size.width / 2f - layout.size.height / 2f) {
+                    var x = -step + progress * step
+                    while (x < size.height) {
+                        drawText(layout, topLeft = Offset(x, 0f))
+                        x += step
+                    }
                 }
             }
         }

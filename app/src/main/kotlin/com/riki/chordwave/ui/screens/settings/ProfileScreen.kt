@@ -710,10 +710,7 @@ fun ProfileScreen(navController: NavController) {
                                     showIdCardOf = true,
                                     anchors = profile.card,
                                     partsAlpha = { if (profile.coversCard) 0f else 1f },
-                                    // the side strip's scrolling name reads as flicker/glitch for a long
-                                    // name, so keep it still here; the name is already cut off with an
-                                    // ellipsis in the card itself
-                                    marqueeRunning = { false },
+                                    marqueeRunning = { !profile.holdsPage && !profileSheet.isOpen && !obscured.value },
                                     showEditHint = true,
                                     pressed = { cardPressed && stage == HeaderStage.Collapsed && !profileSheet.isOpen },
                                 )
