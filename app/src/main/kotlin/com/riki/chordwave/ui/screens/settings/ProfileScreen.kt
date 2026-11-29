@@ -260,15 +260,21 @@ fun ProfileScreen(navController: NavController) {
     val profileViewModel: UserProfileViewModel = hiltViewModel()
 
     var liveAccountName by remember { mutableStateOf<String?>(null) }
+    var liveAccountPhoto by remember { mutableStateOf<String?>(null) }
     LaunchedEffect(innerTubeCookie) {
         if (innerTubeCookie.isBlank()) {
             liveAccountName = null
+            liveAccountPhoto = null
             return@LaunchedEffect
         }
         com.music.innertube.YouTube.cookie = innerTubeCookie
-        com.music.innertube.YouTube.accountInfo().onSuccess { liveAccountName = it.name }
+        com.music.innertube.YouTube.accountInfo().onSuccess {
+            liveAccountName = it.name
+            liveAccountPhoto = it.thumbnailUrl
+        }
     }
-    val accountName = localUsername.ifBlank { liveAccountName.orEmpty() }
+    // when signed in with Google, the name and photo follow the Google account
+    val accountName = liveAccountName ?: localUsername
     val totalListeningMs by remember(database) { database.totalListeningTimeMs() }.collectAsState(initial = 0L)
 
     // the onboarding writes the card's number and join date; an install from before it gets them once, here
@@ -279,7 +285,9 @@ fun ProfileScreen(navController: NavController) {
     val cardNumber = cardNumberPref.ifBlank { "00000000000" }
     val joinedDate = if (joinedEpochDay >= 0L) LocalDate.ofEpochDay(joinedEpochDay) else LocalDate.now()
     val joinedText = stringResource(R.string.profile_joined_at, joinedDate.format(DateLong))
-    val photo: Any? = profilePicUri.takeIf { it.isNotBlank() }?.let { if (it.contains("://")) it else "file://$it" }
+    // the Google account photo when signed in, else the photo picked on the phone
+    val photo: Any? = liveAccountPhoto
+        ?: profilePicUri.takeIf { it.isNotBlank() }?.let { if (it.contains("://")) it else "file://$it" }
 
     // ---- header state -------------------------------------------------------------------------
     var stage by remember { mutableStateOf(HeaderStage.Collapsed) }

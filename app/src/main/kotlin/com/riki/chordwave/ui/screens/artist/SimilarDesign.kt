@@ -83,6 +83,7 @@ import com.riki.chordwave.LocalDetailAccentColor
 import com.riki.chordwave.LocalPlayerAwareWindowInsets
 import com.riki.chordwave.LocalPlayerConnection
 import com.riki.chordwave.R
+import com.riki.chordwave.constants.InnerTubeCookieKey
 import com.riki.chordwave.constants.ProfilePicUriKey
 import com.riki.chordwave.models.toMediaMetadata
 import com.riki.chordwave.playback.queues.YouTubeQueue
@@ -164,6 +165,18 @@ internal fun SimilarPage(
     val isPlaying by playerConnection.isEffectivelyPlaying.collectAsState()
     val mediaMetadata by playerConnection.mediaMetadata.collectAsState()
     val profilePic by rememberPreference(ProfilePicUriKey, defaultValue = "")
+    // when signed in with Google, the top-bar avatar follows the Google account photo
+    val (innerTubeCookie) = rememberPreference(InnerTubeCookieKey, "")
+    var liveAccountPhoto by remember { mutableStateOf<String?>(null) }
+    LaunchedEffect(innerTubeCookie) {
+        if (innerTubeCookie.isBlank()) {
+            liveAccountPhoto = null
+            return@LaunchedEffect
+        }
+        com.music.innertube.YouTube.cookie = innerTubeCookie
+        com.music.innertube.YouTube.accountInfo().onSuccess { liveAccountPhoto = it.thumbnailUrl }
+    }
+    val avatarUrl = liveAccountPhoto ?: profilePic.ifBlank { null }
 
     val themeColor by rememberCoverThemeColor(bandImageUrl)
     val background = animateColorAsState(
@@ -389,7 +402,7 @@ internal fun SimilarPage(
             morph = { morph.value },
             title = bigLine,
             background = background,
-            profileImage = profilePic.ifBlank { null },
+            profileImage = avatarUrl,
             onBackClick = { navController.navigateUp() },
             onBackLongClick = { navController.backToMain() },
             onProfileClick = { navController.navigateToTab("settings") },

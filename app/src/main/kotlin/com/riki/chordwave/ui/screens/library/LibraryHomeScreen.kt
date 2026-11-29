@@ -22,6 +22,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -39,6 +40,7 @@ import com.riki.chordwave.LocalPlayerAwareWindowInsets
 import com.riki.chordwave.R
 import com.riki.chordwave.LocalPlayerConnection
 import com.riki.chordwave.constants.HideLibraryImportBannerKey
+import com.riki.chordwave.constants.InnerTubeCookieKey
 import com.riki.chordwave.constants.ProfilePicUriKey
 import com.riki.chordwave.db.entities.Song
 import com.riki.chordwave.extensions.toMediaItem
@@ -112,6 +114,18 @@ fun LibraryHomeScreen(
     }
 
     val profilePicStr by rememberPreference(ProfilePicUriKey, defaultValue = "")
+    // when signed in with Google, the avatar follows the Google account photo
+    val (innerTubeCookie) = rememberPreference(InnerTubeCookieKey, "")
+    var liveAccountPhoto by remember { mutableStateOf<String?>(null) }
+    LaunchedEffect(innerTubeCookie) {
+        if (innerTubeCookie.isBlank()) {
+            liveAccountPhoto = null
+            return@LaunchedEffect
+        }
+        com.music.innertube.YouTube.cookie = innerTubeCookie
+        com.music.innertube.YouTube.accountInfo().onSuccess { liveAccountPhoto = it.thumbnailUrl }
+    }
+    val avatarUrl = liveAccountPhoto ?: profilePicStr.ifBlank { null }
     val (hideImportBanner, onHideImportBannerChange) = rememberPreference(HideLibraryImportBannerKey, defaultValue = false)
 
     var query by remember { mutableStateOf(TextFieldValue()) }
@@ -154,7 +168,7 @@ fun LibraryHomeScreen(
             pureBlack = pureBlack,
             trailing = {
                 SearchAvatar(
-                    imageUrl = profilePicStr.ifBlank { null },
+                    imageUrl = avatarUrl,
                     onClick = { navController.navigateToTab("settings") },
                 )
             },

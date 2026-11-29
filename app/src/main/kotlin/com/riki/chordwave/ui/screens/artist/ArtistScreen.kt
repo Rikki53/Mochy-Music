@@ -80,6 +80,7 @@ import com.riki.chordwave.LocalPlayerConnection
 import com.riki.chordwave.R
 import com.riki.chordwave.canvas.appleArtworkUrl
 import com.riki.chordwave.constants.HideExplicitKey
+import com.riki.chordwave.constants.InnerTubeCookieKey
 import com.riki.chordwave.constants.ProfilePicUriKey
 import com.riki.chordwave.constants.ShowArtistBackgroundVideoKey
 import com.riki.chordwave.constants.ShowArtistDescriptionKey
@@ -201,6 +202,18 @@ fun ArtistScreen(
     val showMonthlyListeners by rememberPreference(key = ShowMonthlyListenersKey, defaultValue = true)
     val showBackgroundVideo by rememberPreference(key = ShowArtistBackgroundVideoKey, defaultValue = true)
     val profilePic by rememberPreference(ProfilePicUriKey, defaultValue = "")
+    // when signed in with Google, the top-bar avatar follows the Google account photo
+    val (innerTubeCookie) = rememberPreference(InnerTubeCookieKey, "")
+    var liveAccountPhoto by remember { mutableStateOf<String?>(null) }
+    LaunchedEffect(innerTubeCookie) {
+        if (innerTubeCookie.isBlank()) {
+            liveAccountPhoto = null
+            return@LaunchedEffect
+        }
+        com.music.innertube.YouTube.cookie = innerTubeCookie
+        com.music.innertube.YouTube.accountInfo().onSuccess { liveAccountPhoto = it.thumbnailUrl }
+    }
+    val avatarUrl = liveAccountPhoto ?: profilePic.ifBlank { null }
     val signedIn = rememberYouTubeSignedIn()
 
     val name = header?.name ?: page?.artist?.title ?: libraryArtist?.artist?.name.orEmpty()
@@ -564,7 +577,7 @@ fun ArtistScreen(
             morph = { morph.value },
             title = name,
             background = background,
-            profileImage = profilePic.ifBlank { null },
+            profileImage = avatarUrl,
             onBackClick = { navController.navigateUp() },
             onBackLongClick = { navController.backToMain() },
             onProfileClick = { navController.navigateToTab("settings") },
