@@ -197,7 +197,7 @@
     <string name="rc_new_export_saved">Saved to gallery</string>
     <string name="rc_new_export_failed">Couldn\'t make that one. Try again in a moment.</string>
     <string name="rc_new_export_cancel">Cancel</string>
-    <string name="rc_new_share_chooser">Share your Mochy Recap</string>
+    <string name="rc_new_share_chooser">Share your ChordWave Recap</string>
 
     <!-- Yearly Rewrap story -->
     <string name="rw_brand_name">Rewrap</string>
