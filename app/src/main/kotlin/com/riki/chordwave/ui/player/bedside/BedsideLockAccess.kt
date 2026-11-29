@@ -42,22 +42,13 @@ import com.riki.chordwave.constants.BedsideLockPromptDismissedKey
 import com.riki.chordwave.constants.BedsideLockScreenKey
 import com.riki.chordwave.ui.theme.InterFontFamily
 import com.riki.chordwave.utils.rememberPreference
+import com.riki.chordwave.utils.isMiui
 
 // miui and hyperos keep a "show on lock screen" switch of their own per app, off until someone turns it on, and while it's off setShowWhenLocked does nothing at all
 private const val MiuiShowWhenLockedOp = 10020
 
 private val PromptShape = RoundedCornerShape(24.dp)
 private val PromptFill = Color(0xFF1C1C1E)
-
-private fun systemProperty(key: String): String? = try {
-    Class.forName("android.os.SystemProperties").getMethod("get", String::class.java).invoke(null, key) as? String
-} catch (e: Exception) {
-    null
-}
-
-private val isMiui: Boolean by lazy {
-    !systemProperty("ro.miui.ui.version.name").isNullOrEmpty() || !systemProperty("ro.mi.os.version.name").isNullOrEmpty()
-}
 
 // whether the phone lets mochy stand over the lock screen; only miui and hyperos ever say no
 internal fun canShowOnLockScreen(context: Context): Boolean {

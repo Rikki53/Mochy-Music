@@ -74,6 +74,8 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
@@ -106,7 +108,6 @@ import androidx.navigation.NavController
 import coil3.compose.AsyncImage
 import coil3.request.CachePolicy
 import coil3.request.ImageRequest
-import androidx.compose.animation.core.tween
 import com.music.innertube.models.AlbumItem
 import com.music.innertube.models.ArtistItem
 import com.music.innertube.models.PlaylistItem
@@ -159,6 +160,7 @@ import com.riki.chordwave.utils.FeedVideoKind
 import com.riki.chordwave.utils.HomeVideo
 import com.riki.chordwave.utils.rememberEnumPreference
 import com.riki.chordwave.viewmodels.HomeCategory
+import com.riki.chordwave.ui.screens.recap.showRewrapCard
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LifecycleEventEffect
 import kotlinx.coroutines.flow.drop
@@ -981,6 +983,13 @@ fun HomeScreen(
         }
     }
 
+    // the year's story leads the hero from the 1st of december to the 6th of january, and opens from it
+    val rewrapCard = com.riki.chordwave.ui.component.rememberRewrapHero()
+    var showRewrap by remember { mutableStateOf(false) }
+    if (showRewrap) {
+        com.riki.chordwave.ui.screens.recap.RewarpStoryHost(onClosed = { showRewrap = false })
+    }
+
     // the speed dial's covers for the hero card, and the sheet it summons
     val speedDialCovers = remember(speedDialItems) {
         speedDialItems.mapNotNull { it.thumbnail?.takeIf(String::isNotEmpty) }.distinct().take(16)
@@ -1373,6 +1382,9 @@ fun HomeScreen(
                                 forgottenFavorites = forgottenFavorites,
                                 speedDialCovers = speedDialCovers,
                                 onSummonSpeedDial = openSpeedDial,
+                                rewrap = rewrapCard,
+                                onOpenRewrap = { showRewrap = true },
+                                onShareRewrap = { card -> menuState.showRewrapCard(card.bundle) },
                                 modifier = Modifier.launchRise(order = 1),
                             )
                         }

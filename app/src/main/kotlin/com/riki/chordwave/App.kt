@@ -67,6 +67,12 @@ class App : Application(), SingletonImageLoader.Factory {
     @Inject
     lateinit var phoneLink: dagger.Lazy<com.riki.chordwave.link.phone.PhoneLinkHost>
 
+    override fun attachBaseContext(base: Context) {
+        super.attachBaseContext(base)
+        // a profile switch moves the data folders, so it happens before any content provider or preference opens a file
+        com.riki.chordwave.profiles.ProfileSwap.applyPending(this)
+    }
+
     override fun onCreate() {
         // init random-key vault first so transfer restore and settings can use it right away
         com.riki.chordwave.utils.SecretVault.init(this)
@@ -87,6 +93,7 @@ class App : Application(), SingletonImageLoader.Factory {
         }
 
         PreferencesCache.start(this, applicationScope)
+        com.riki.chordwave.profiles.ProfileIdentity.start(this, applicationScope)
         if (!isTelevision() && isMainProcess(this)) AppFonts.start(this, applicationScope)
         // tokens saved before the vault existed are sealed on the first start after the update
         applicationScope.launch(kotlinx.coroutines.Dispatchers.IO) { (dataStore as? com.riki.chordwave.utils.SecretPreferences)?.sealLeftovers() }

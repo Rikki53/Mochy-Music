@@ -88,6 +88,7 @@ import com.riki.chordwave.core.updater.apkFileFor
 import com.riki.chordwave.core.updater.downloadApk
 import com.riki.chordwave.core.updater.formatBytes
 import com.riki.chordwave.core.updater.getLatestRelease
+import com.riki.chordwave.core.updater.getNewMochyRelease
 import com.riki.chordwave.core.updater.getPreviousRelease
 import com.riki.chordwave.core.updater.installApk
 import com.riki.chordwave.core.updater.isDownloaded
@@ -181,12 +182,15 @@ private fun ColumnScope.UpdateSheetContent(
     // the newest plain release, which decides the badge and whether a nightly may switch back
     var latestRelease by remember { mutableStateOf<GithubRelease?>(null) }
     var previous by remember { mutableStateOf<GithubRelease?>(null) }
+    // the new mochy (10.0.0 on) once it's out on this channel, a separate app this one moves people to
+    var newMochy by remember { mutableStateOf<GithubRelease?>(null) }
 
     suspend fun refresh(force: Boolean) {
         state = checkUpdate(channel, force)
         // a failed check keeps what it knew, so the rows don't vanish when offline
         getLatestRelease(UpdateChannel.Release).onSuccess { latestRelease = it }
         getPreviousRelease(channel).onSuccess { previous = it }
+        getNewMochyRelease(channel).onSuccess { newMochy = it }
     }
     // the shared copy answers instantly when the app already checked on launch, and again after a channel switch
     LaunchedEffect(channel) { refresh(force = false) }
@@ -208,7 +212,7 @@ private fun ColumnScope.UpdateSheetContent(
     Box(Modifier.fillMaxWidth()) {
         // centred just inside the sheet's top-right corner so its edge cuts the ring off, no size of its own so it never pushes content around
         VersionRing(
-            text = "MOCHY $installed",
+            text = "CHORDWAVE $installed",
             modifier = Modifier
                 .align(Alignment.TopEnd)
                 .layout { measurable, constraints ->
@@ -279,6 +283,19 @@ private fun ColumnScope.UpdateSheetContent(
                             icon = R.drawable.history,
                             label = stringResource(R.string.update_downgrade_to, shortVersion(older.version)),
                             onClick = { popup.showUpdateDetailSheet(older) },
+                        )
+                    }
+                }
+                AnimatedVisibility(
+                    visible = newMochy != null,
+                    enter = expandVertically(spring(dampingRatio = 0.85f, stiffness = 420f)) + fadeIn(),
+                    exit = shrinkVertically() + fadeOut(),
+                ) {
+                    newMochy?.let { release ->
+                        ActionRow(
+                            icon = R.drawable.deployed_app_update,
+                            label = stringResource(R.string.move_version_row, parseFullVersion(release.version).major),
+                            onClick = { popup.showNewMochySheet(release) },
                         )
                     }
                 }

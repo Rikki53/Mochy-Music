@@ -4,14 +4,18 @@ package com.riki.chordwave.viewmodels
 
 import android.content.Context
 import android.net.Uri
+import android.provider.OpenableColumns
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.datastore.preferences.core.edit
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.riki.chordwave.constants.AppTermsAcceptedKey
 import com.riki.chordwave.constants.ProfileCardNumberKey
 import com.riki.chordwave.constants.ProfileJoinedEpochDayKey
+import com.riki.chordwave.constants.ProfilePicUriKey
+import com.riki.chordwave.constants.UsernameKey
 import com.riki.chordwave.constants.SelectedYtmPlaylistsKey
 import com.riki.chordwave.constants.YtPullHistoryKey
 import com.riki.chordwave.constants.YtReportPlaysKey
@@ -26,10 +30,12 @@ import com.riki.chordwave.importer.account.AccountService
 import com.riki.chordwave.importer.parseImportCsv
 import com.riki.chordwave.ui.screens.setup.onboarding.BlurCapability
 import com.riki.chordwave.utils.dataStore
+
 import dagger.hilt.android.lifecycle.HiltViewModel
 import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import timber.log.Timber
@@ -41,6 +47,9 @@ import java.time.format.DateTimeFormatter
 import java.time.format.FormatStyle
 import javax.inject.Inject
 import kotlin.random.Random
+
+/** the profile a restored backup brought, for the card at the end of setup */
+data class RestoredProfile(val username: String, val photo: String?, val cardNumber: String?, val joinedEpochDay: Long?)
 
 /** What the "Import & sync" options page sets. */
 data class YouTubeSyncChoices(
@@ -160,6 +169,54 @@ class OnboardingViewModel @Inject constructor(
         }
     }
 
+    // ---- terms ----
+
+    fun acceptTerms(version: Int) {
+        viewModelScope.launch(Dispatchers.IO) { context.dataStore.edit { it[AppTermsAcceptedKey] = version } }
+    }
+
+    // ---- carrying on after a restore ----
+
+    // a restore restarts mochy, and this file says setup should carry on where it left off instead of starting over; it lives where backups never reach
+    private val resumeMarker get() = File(context.noBackupFilesDir, ResumeMarkerName)
+
+    /** true when the last run restored a backup and restarted */
+    suspend fun resumingAfterRestore(): Boolean = withContext(Dispatchers.IO) { resumeMarker.exists() }
+
+    /** called once a restore is unpacked, just before the restart */
+    fun markResumeAfterRestore() {
+        viewModelScope.launch(Dispatchers.IO) { runCatching { resumeMarker.createNewFile() } }
+    }
+
+    fun finishResume() {
+        viewModelScope.launch(Dispatchers.IO) { runCatching { resumeMarker.delete() } }
+    }
+
+    suspend fun restoredProfile(): RestoredProfile = withContext(Dispatchers.IO) {
+        val prefs = context.dataStore.data.first()
+        RestoredProfile(
+            username = prefs[UsernameKey].orEmpty(),
+            photo = prefs[ProfilePicUriKey]?.takeIf { it.isNotBlank() },
+            cardNumber = prefs[ProfileCardNumberKey]?.takeIf { it.isNotBlank() },
+            joinedEpochDay = prefs[ProfileJoinedEpochDayKey],
+        )
+    }
+
+    fun joinedText(epochDay: Long?): String =
+        epochDay?.let { LocalDate.ofEpochDay(it).format(DateTimeFormatter.ofLocalizedDate(FormatStyle.MEDIUM)) } ?: joinedDateText
+
+    /** true for a picked playlist .csv, so "import from local" knows it isn't a backup zip */
+    suspend fun isCsv(uri: Uri): Boolean = withContext(Dispatchers.IO) {
+        val type = runCatching { context.contentResolver.getType(uri) }.getOrNull().orEmpty()
+        if ("csv" in type || "comma-separated" in type) return@withContext true
+        val name = runCatching {
+            context.contentResolver.query(uri, arrayOf(OpenableColumns.DISPLAY_NAME), null, null, null)?.use { cursor ->
+                if (cursor.moveToFirst()) cursor.getString(0) else null
+            }
+        }.getOrNull().orEmpty()
+        name.endsWith(".csv", ignoreCase = true)
+    }
+
     // ---- blur ----
 
     fun onBlurProbe(probe: BlurCapability.Probe) {
@@ -168,5 +225,12 @@ class OnboardingViewModel @Inject constructor(
 
     override fun onCleared() {
         session?.cancel()
+    }
+
+    companion object {
+        private const val ResumeMarkerName = "onboarding_after_restore"
+
+        /** true when a restore from setup just restarted mochy, so the app opens setup again to finish it */
+        fun isResumingAfterRestore(context: Context): Boolean = File(context.noBackupFilesDir, ResumeMarkerName).exists()
     }
 }

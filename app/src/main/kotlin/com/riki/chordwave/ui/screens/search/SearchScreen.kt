@@ -53,6 +53,7 @@ import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.res.painterResource
@@ -89,6 +90,8 @@ import com.riki.chordwave.utils.rememberPreference
 import com.riki.chordwave.viewmodels.MoodAndGenresViewModel
 import com.riki.chordwave.viewmodels.coverKey
 import com.riki.chordwave.viewmodels.OnlineSearchSuggestionViewModel
+import com.riki.chordwave.extensions.toMediaItem
+import com.riki.chordwave.playback.queues.ListQueue
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import com.riki.chordwave.ui.component.navigateToTab
@@ -451,7 +454,26 @@ internal fun SearchActiveContent(
     topPadding: Dp = searchTopBarHeight(withTitle = false),
 ) {
     val playerConnection = LocalPlayerConnection.current
+    val database = LocalDatabase.current
+    val context = LocalContext.current
+    val coroutineScope = rememberCoroutineScope()
     val offlineMode by rememberPreference(com.riki.chordwave.constants.OfflineModeKey, defaultValue = false)
+    // offline the matches are library songs: they play from the phone, a youtube radio can't find their files and stopped at the first pause
+    val playFromLibrary: (SongItem) -> Unit = { picked ->
+        coroutineScope.launch {
+            val ids = state.items.filterIsInstance<SongItem>().map { it.id }
+            val found = database.getSongsByIds(ids).associateBy { it.id }
+            val items = ids.mapNotNull { found[it]?.toMediaItem() }
+            val start = items.indexOfFirst { it.mediaId == picked.id }
+            if (start < 0) {
+                playerConnection?.playQueue(YouTubeQueue.radio(picked.toMediaMetadata()))
+            } else {
+                playerConnection?.playQueue(
+                    ListQueue(title = context.getString(R.string.queue_searched_songs), items = items, startIndex = start),
+                )
+            }
+        }
+    }
     val bottomInset = LocalPlayerAwareWindowInsets.current
         .asPaddingValues()
         .calculateBottomPadding()
@@ -521,9 +543,11 @@ internal fun SearchActiveContent(
                         item = item,
                         onClick = {
                             when (item) {
-                                is SongItem -> playerConnection?.playQueue(
-                                    YouTubeQueue.radio(item.toMediaMetadata())
-                                )
+                                is SongItem -> if (offlineMode) {
+                                    playFromLibrary(item)
+                                } else {
+                                    playerConnection?.playQueue(YouTubeQueue.radio(item.toMediaMetadata()))
+                                }
 
                                 is AlbumItem -> navController.navigate("album/${item.id}")
                                 is ArtistItem -> navController.navigate("artist/${item.id}")

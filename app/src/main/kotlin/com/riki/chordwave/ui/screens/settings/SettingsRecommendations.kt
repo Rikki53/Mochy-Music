@@ -55,6 +55,7 @@ import com.riki.chordwave.constants.HomeStyleKey
 import com.riki.chordwave.constants.LarpModeKey
 import com.riki.chordwave.constants.LastFMSessionKey
 import com.riki.chordwave.constants.LibreFmSessionKey
+import com.riki.chordwave.constants.ListenBrainzTokenKey
 import com.riki.chordwave.constants.LyricsMotionStyleKey
 import com.riki.chordwave.constants.PauseOnMute
 import com.riki.chordwave.constants.PlayerStyleKey
@@ -73,6 +74,7 @@ import com.riki.chordwave.ui.screens.settings.integrations.scrobbleServiceRoute
 import com.riki.chordwave.ui.theme.InterFontFamily
 import com.riki.chordwave.utils.PreferencesCache
 import com.riki.chordwave.utils.dataStore
+
 import dagger.hilt.android.EntryPointAccessors
 
 // what the tips look at before they show; settings and audio lab are already in memory, the network and outputs are one quick ask each
@@ -280,7 +282,11 @@ private val RecommendedOptions = listOf(
         pageRes = R.string.integrations,
         route = scrobbleServiceRoute(ScrobbleSite.LASTFM),
         icon = { painterResource(R.drawable.music_history) },
-        applies = { it.prefs[LastFMSessionKey].isNullOrEmpty() && it.prefs[LibreFmSessionKey].isNullOrEmpty() },
+        applies = {
+            it.prefs[LastFMSessionKey].isNullOrEmpty() &&
+                it.prefs[LibreFmSessionKey].isNullOrEmpty() &&
+                it.prefs[ListenBrainzTokenKey].isNullOrEmpty()
+        },
     ),
     RecommendedSetting(
         titleRes = R.string.settings_rec_import,

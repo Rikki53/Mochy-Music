@@ -518,9 +518,6 @@ fun NavGraphBuilder.navigationBuilder(
         com.riki.chordwave.ui.screens.settings.importsync.AccountImportScreen(navController = navController)
     }
 
-    composable(com.riki.chordwave.ui.screens.settings.importsync.YouTubeLoginRoute) {
-        com.riki.chordwave.ui.screens.settings.importsync.YouTubeLoginScreen(navController = navController)
-    }
 
     composable("equalizer") {
         com.riki.chordwave.ui.screens.equalizer.EqualizerScreen(navController = navController)
