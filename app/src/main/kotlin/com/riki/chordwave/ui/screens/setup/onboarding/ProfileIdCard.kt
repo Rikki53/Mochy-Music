@@ -29,7 +29,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableFloatStateOf
-import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
@@ -49,7 +48,6 @@ import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.layout.LayoutCoordinates
 import androidx.compose.ui.layout.onPlaced
-import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.TextLayoutResult
 import androidx.compose.ui.text.TextStyle
@@ -185,8 +183,10 @@ internal fun ProfileIdCard(
                             )
                         }
                         Row(verticalAlignment = Alignment.CenterVertically) {
-                            // the pencil is dropped when the name is cut off, so it never squeezes a long name
-                            var nameCut by remember { mutableStateOf(false) }
+                            // Mochy's rule: no pencil on the name itself (the pencil only sits
+                            // next to the PROFILE USR# number above). The pencil used to appear
+                            // and vanish with the name's overflow, which squeezed the name and
+                            // read as a flickering, overlapping name for a long name
                             Text(
                                 text = name,
                                 color = bodyText,
@@ -194,15 +194,11 @@ internal fun ProfileIdCard(
                                 fontWeight = FontWeight.Bold,
                                 maxLines = 1,
                                 overflow = TextOverflow.Ellipsis,
-                                onTextLayout = {
-                                    anchors?.nameLayout = it
-                                    nameCut = it.hasVisualOverflow
-                                },
+                                onTextLayout = { anchors?.nameLayout = it },
                                 modifier = Modifier
                                     .weight(1f, fill = false)
                                     .flyingPart(anchors, nameAlpha) { this.name = it },
                             )
-                            if (showEditHint && !nameCut) EditHint(bodyText.copy(alpha = 0.7f), unit * 12f, nameAlpha)
                         }
                         Text(
                             text = joinedText,
@@ -270,49 +266,33 @@ internal fun MarqueeStrip(
     val style = remember(color, fontSizeSp, fontFamily) {
         TextStyle(color = color, fontFamily = fontFamily, fontSize = fontSizeSp.sp, fontWeight = FontWeight.Bold, letterSpacing = 0.5.sp)
     }
-    // the strip is vertical, so the text's width is its vertical length: a name too long
-    // for the strip is cut off with an ellipsis instead of scrolling the whole thing,
-    // so it never clashes with the card; the strip itself keeps sliding
-    BoxWithConstraints(modifier = modifier) {
-        val density = LocalDensity.current
-        val maxW = with(density) { maxHeight.toPx() }
-        val shown = remember(text, style, maxW) {
-            val full = "$text   ·   "
-            if (measurer.measure(full, style).size.width <= maxW) full
-            else {
-                var t = text
-                while (t.length > 1 && measurer.measure("$t...   ·   ", style).size.width > maxW) {
-                    t = t.dropLast(1)
-                }
-                "$t...   ·   "
+    // Mochy's rule: the strip scrolls the full long name, no ellipsis here; the
+    // card's own name is the one that cuts off with "..." when it is too long
+    val layout = remember(text, style) { measurer.measure("$text   ·   ", style) }
+    var progress by remember { mutableFloatStateOf(0f) }
+    val isRunning by rememberUpdatedState(running)
+    LaunchedEffect(Unit) {
+        var last = 0L
+        while (true) {
+            if (!isRunning()) {
+                snapshotFlow { isRunning() }.first { it }
+                last = 0L
+            }
+            withInfiniteAnimationFrameNanos { now ->
+                if (last != 0L) progress = (progress + (now - last) / MarqueePeriodNanos) % 1f
+                last = now
             }
         }
-        val layout = remember(shown, style) { measurer.measure(shown, style) }
-        var progress by remember { mutableFloatStateOf(0f) }
-        val isRunning by rememberUpdatedState(running)
-        LaunchedEffect(Unit) {
-            var last = 0L
-            while (true) {
-                if (!isRunning()) {
-                    snapshotFlow { isRunning() }.first { it }
-                    last = 0L
-                }
-                withInfiniteAnimationFrameNanos { now ->
-                    if (last != 0L) progress = (progress + (now - last) / MarqueePeriodNanos) % 1f
-                    last = now
-                }
-            }
-        }
-        Canvas(modifier = Modifier.fillMaxSize().background(background)) {
-            val step = layout.size.width.toFloat().coerceAtLeast(1f)
-            // rotated 90 degrees so the text's x-axis runs down the strip, moving it +x scrolls it downward
-            rotate(90f, pivot = Offset.Zero) {
-                translate(left = 0f, top = -size.width / 2f - layout.size.height / 2f) {
-                    var x = -step + progress * step
-                    while (x < size.height) {
-                        drawText(layout, topLeft = Offset(x, 0f))
-                        x += step
-                    }
+    }
+    Canvas(modifier = modifier.background(background)) {
+        val step = layout.size.width.toFloat().coerceAtLeast(1f)
+        // rotated 90 degrees so the text's x-axis runs down the strip, moving it +x scrolls it downward
+        rotate(90f, pivot = Offset.Zero) {
+            translate(left = 0f, top = -size.width / 2f - layout.size.height / 2f) {
+                var x = -step + progress * step
+                while (x < size.height) {
+                    drawText(layout, topLeft = Offset(x, 0f))
+                    x += step
                 }
             }
         }
