@@ -139,7 +139,7 @@ internal fun WelcomeGirl(
                         drawIntoCanvas { painter.drawBody(it.nativeCanvas, scale, motion.pose, loaded) }
                     },
             )
-            PhoneBody(motion, seconds, scale, screen)
+            // the chordwave girl holds her own phone, so the coded phone is not drawn
             Spacer(
                 Modifier
                     .fillMaxSize()
