@@ -53,7 +53,7 @@ object ApkVerifier {
             .trimStart('.')
             .take(120)
         val withExt = when {
-            base.isEmpty() -> "mochy-update.apk"
+            base.isEmpty() -> "chordwave-update.apk"
             base.endsWith(".apk", ignoreCase = true) -> base
             else -> "$base.apk"
         }

@@ -1,4 +1,4 @@
-// storage → export downloaded songs: copies them as plain files into a mochy-preserve folder, sorted by playlist or by album
+// storage → export downloaded songs: copies them as plain files into a ChordWave-preserve folder, sorted by playlist or by album
 
 package com.riki.chordwave.ui.screens.settings.storage
 
