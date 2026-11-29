@@ -58,7 +58,6 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.CompositingStrategy
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.graphicsLayer
-import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.layout
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.res.painterResource
@@ -417,7 +416,8 @@ private fun noteLookOf(page: Int, task: TutorialTask?): NoteLook = when (task) {
     )
 }
 
-// the note covers the whole phone, what to do in the middle of it; nothing under it can be touched while it's up
+// the note covers the whole phone, what to do in the middle of it; it never blocks touches,
+// so the control it points at stays tappable even while the note is still up
 @Composable
 private fun TutorialNote(page: Int, task: TutorialTask?, shown: Boolean, contentShiftY: Density.() -> Float) {
     val visible = animateFloatAsState(
@@ -433,8 +433,7 @@ private fun TutorialNote(page: Int, task: TutorialTask?, shown: Boolean, content
         modifier = Modifier
             .fillMaxSize()
             .graphicsLayer { alpha = visible.value }
-            .background(Onb.Card)
-            .then(if (shown) Modifier.pointerInput(Unit) { awaitPointerEventScope { while (true) awaitPointerEvent().changes.forEach { it.consume() } } } else Modifier),
+            .background(Onb.Card),
     ) {
         AnimatedContent(
             targetState = noteLookOf(page, task),
