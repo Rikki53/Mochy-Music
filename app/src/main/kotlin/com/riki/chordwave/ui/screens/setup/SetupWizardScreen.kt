@@ -69,8 +69,6 @@ import com.riki.chordwave.ui.screens.setup.onboarding.CurtainTravel
 import com.riki.chordwave.ui.screens.setup.onboarding.DoneStep
 import com.riki.chordwave.ui.screens.setup.onboarding.HelloCardStep
 import com.riki.chordwave.ui.screens.setup.onboarding.ImportAskPage
-import com.riki.chordwave.ui.screens.setup.onboarding.ImportModePage
-import com.riki.chordwave.ui.screens.setup.onboarding.LastOnePage
 import com.riki.chordwave.ui.screens.setup.onboarding.Onb
 import com.riki.chordwave.ui.screens.setup.onboarding.OnboardingBrowserSheet
 import com.riki.chordwave.ui.screens.setup.onboarding.ProfilePage
