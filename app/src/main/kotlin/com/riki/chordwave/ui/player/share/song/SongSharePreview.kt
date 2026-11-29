@@ -4,6 +4,9 @@ package com.riki.chordwave.ui.player.share.song
 
 import android.view.TextureView
 import android.view.ViewGroup
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.tween
+import androidx.compose.foundation.background
 import androidx.compose.foundation.gestures.detectTransformGestures
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxScope
@@ -12,19 +15,23 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.requiredSize
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableFloatStateOf
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.clipToBounds
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.LocalContext
@@ -225,7 +232,8 @@ internal fun ShareMusicVideo.trackFor(maxShortSide: Int): VideoTrack? {
         ?: streams.tracks.minByOrNull { it.shortSide }
 }
 
-// a clip that loops on the canvas thread, cropped to fill, so loading and releasing it never stall the sheet
+// a clip that loops on the canvas thread, cropped to fill, so loading and releasing it never stall the sheet.
+// until its first frame renders, a spinner on black: the bare TextureView hole would show the window's white background.
 @Composable
 private fun LoopingVideo(item: MediaItem, headers: Map<String, String>, playing: Boolean, restartKey: Int, modifier: Modifier) {
     val context = LocalContext.current
@@ -238,17 +246,29 @@ private fun LoopingVideo(item: MediaItem, headers: Map<String, String>, playing:
         AspectRatioFrameLayout(context).apply {
             layoutParams = ViewGroup.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT)
             resizeMode = AspectRatioFrameLayout.RESIZE_MODE_ZOOM
+            // black under the video, so the hole never flashes the window's white before the first frame
+            setBackgroundColor(android.graphics.Color.BLACK)
         }
     }
     val texture = remember { CanvasTexture() }
     val currentPlaying by rememberUpdatedState(playing)
     val player = remember(factory) { CanvasVideoSession(context, factory, currentPlaying).also { texture.session = it } }
+    var isVideoReady by remember { mutableStateOf(false) }
+    val videoAlpha by animateFloatAsState(
+        targetValue = if (isVideoReady) 1f else 0f,
+        animationSpec = tween(durationMillis = 300),
+        label = "shareVideoAlpha",
+    )
     DisposableEffect(player) {
         val listener = object : Player.Listener {
             override fun onVideoSizeChanged(videoSize: VideoSize) {
                 if (videoSize.width > 0 && videoSize.height > 0) {
                     frame.post { frame.setAspectRatio(videoSize.width.toFloat() / videoSize.height) }
                 }
+            }
+
+            override fun onRenderedFirstFrame() {
+                isVideoReady = true
             }
         }
         player.addListener(listener)
@@ -257,22 +277,30 @@ private fun LoopingVideo(item: MediaItem, headers: Map<String, String>, playing:
             player.release()
         }
     }
-    LaunchedEffect(player, item) { player.load(item, currentPlaying) }
+    LaunchedEffect(player, item) {
+        isVideoReady = false
+        player.load(item, currentPlaying)
+    }
     LaunchedEffect(player, playing) { player.setPlaying(playing) }
     LaunchedEffect(player, restartKey) { if (restartKey > 0) player.restart() }
-    AndroidView(
-        factory = { viewContext ->
-            frame.apply {
-                if (childCount == 0) {
-                    addView(
-                        TextureView(viewContext).apply {
-                            layoutParams = ViewGroup.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT)
-                            surfaceTextureListener = texture
-                        },
-                    )
+    Box(modifier.background(Color.Black), contentAlignment = Alignment.Center) {
+        AndroidView(
+            factory = { viewContext ->
+                frame.apply {
+                    if (childCount == 0) {
+                        addView(
+                            TextureView(viewContext).apply {
+                                layoutParams = ViewGroup.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT)
+                                surfaceTextureListener = texture
+                            },
+                        )
+                    }
                 }
-            }
-        },
-        modifier = modifier,
-    )
+            },
+            modifier = Modifier.fillMaxSize().alpha(videoAlpha),
+        )
+        if (!isVideoReady) {
+            CircularProgressIndicator(color = Color.White, strokeWidth = 2.dp, modifier = Modifier.size(28.dp))
+        }
+    }
 }

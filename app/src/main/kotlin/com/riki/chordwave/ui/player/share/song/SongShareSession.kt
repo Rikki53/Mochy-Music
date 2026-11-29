@@ -324,13 +324,11 @@ internal class SongShareSession(val song: MediaMetadata) {
         background = video
     }
 
-    // the song position for this frame: the preview's, or a loop of the window while there's no sound yet
-    private var freeRunStart = Long.MIN_VALUE
-
+    // the song position for this frame: the preview's own position. While the song is still
+    // buffering (no position reported yet) hold at the window's start, so the lyrics wait for
+    // the music instead of running ahead of it on wall-clock time and then jumping back.
     fun previewPositionMs(): Long {
         val now = AnimationUtils.currentAnimationTimeMillis()
-        preview?.positionMs(now)?.let { return it }
-        if (freeRunStart == Long.MIN_VALUE) freeRunStart = now
-        return windowStartMs + (now - freeRunStart).mod(windowLengthMs)
+        return preview?.positionMs(now) ?: windowStartMs
     }
 }
