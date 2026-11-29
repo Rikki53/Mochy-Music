@@ -285,9 +285,9 @@ private class MarkFrame {
 fun LaunchIntroOverlay(state: LaunchIntroState, essentialsReady: Boolean) {
     if (state.done) return
     val ready by rememberUpdatedState(essentialsReady)
+    val context = LocalContext.current
     val art = remember { LaunchMarkArt(context) }
     val frame = remember { MarkFrame() }
-    val context = LocalContext.current
     // read once for the first frame: it has to match what the splash showed
     val iconArt = remember { state.icon?.let { LaunchIconArt(context, it) } }
 
