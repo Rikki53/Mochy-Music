@@ -320,13 +320,8 @@ private fun TutorialStage(
                         hintScale = hintScale,
                         chevronHint = GestureHint.Tap.takeIf { task == TutorialTask.TapChevron },
                         otherMenuHint = GestureHint.Tap.takeIf { task == TutorialTask.TapOtherMenu },
-                        // the chevron must always open the menu, even when the current task is
-                        // TapOtherMenu: otherwise, if the menu is closed while the task is
-                        // TapOtherMenu (recreated process, went back a page), the chevron does
-                        // nothing and the tutorial can never proceed. onTaskDone only counts a
-                        // tap when it matches the current task, so opening the menu early is safe
-                        onChevronOpened = { onTaskDone(TutorialTask.TapChevron) },
-                        onOtherMenuOpened = { onTaskDone(TutorialTask.TapOtherMenu) },
+                        onChevronOpened = { onTaskDone(TutorialTask.TapChevron) }.takeIf { task == TutorialTask.TapChevron },
+                        onOtherMenuOpened = { onTaskDone(TutorialTask.TapOtherMenu) }.takeIf { task == TutorialTask.TapOtherMenu },
                     )
                 }
             }
