@@ -116,20 +116,8 @@ private val LeadDevs =
         LeadDevEntry(
             name = "Riki",
             githubUser = "Rikki53",
-            devSpaceIndex = 2,
-            fallbackAvatar = R.drawable.ic_launcher_mark,
-        ),
-        LeadDevEntry(
-            name = "Roo",
-            githubUser = "realidkroo",
             devSpaceIndex = 0,
-            fallbackAvatar = R.drawable.frame_51_3,
-        ),
-        LeadDevEntry(
-            name = "key",
-            githubUser = "realkeichi",
-            devSpaceIndex = 1,
-            fallbackAvatar = R.drawable.dev_keycii,
+            fallbackAvatar = R.drawable.ic_launcher_mark,
         ),
     )
 

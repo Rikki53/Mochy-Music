@@ -47,8 +47,6 @@ import coil3.compose.AsyncImage
 import coil3.request.ImageRequest
 import coil3.request.transformations
 import com.riki.chordwave.R
-import com.riki.chordwave.core.updater.InstagramUrl
-import com.riki.chordwave.core.updater.ThreadsUrl
 import com.riki.chordwave.ui.component.LocalZoomOutOverlayState
 import com.riki.chordwave.ui.component.pressBounce
 import com.riki.chordwave.ui.utils.SoftBlurTransformation
@@ -67,20 +65,6 @@ internal data class DevPerson(
 )
 
 internal val DevPeople = listOf(
-    DevPerson(
-        name = "idkroo",
-        bio = "ui ux guy here uhh idk what to write here, pls star the repo",
-        avatar = R.drawable.frame_51_3,
-        socials = listOf(
-            DevSocial("Instagram", InstagramUrl),
-            DevSocial("Threads", ThreadsUrl),
-        ).filter { it.url.isNotBlank() },
-    ),
-    DevPerson(
-        name = "Keycii",
-        bio = "Hi hello hi",
-        avatar = R.drawable.dev_keycii,
-    ),
     DevPerson(
         name = "Rikki53",
         bio = "Lead dev of ChordWave",
