@@ -1,4 +1,4 @@
-// the curtain between the welcome and the terms: a light panel with mochy's name in outline riding its right edge, sweeping in from the left and on off the right in one unbroken move
+// the curtain between the welcome and the terms: a light panel with chordwave's name in outline riding its right edge, sweeping in from the left and on off the right in one unbroken move
 
 package com.riki.chordwave.ui.screens.setup.onboarding
 
@@ -23,7 +23,7 @@ import com.riki.chordwave.ui.theme.InterFontFamily
 
 private val CurtainFill = Color(0xFFD9D9D9)
 private val CurtainOutline = Color(0xFFB4B4B4)
-private const val CurtainWord = "MOCHYMOCHYMOCHY"
+private const val CurtainWord = "CHORDWAVECHORDWAVE"
 
 /** the curtain's width in screens: wider than the page, so it covers everything for a moment without ever stopping */
 internal const val CurtainSpan = 1.45f
