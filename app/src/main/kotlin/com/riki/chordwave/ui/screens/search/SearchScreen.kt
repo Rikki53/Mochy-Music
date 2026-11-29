@@ -78,6 +78,7 @@ import com.riki.chordwave.LocalPlayerAwareWindowInsets
 import com.riki.chordwave.LocalPlayerConnection
 import com.riki.chordwave.R
 import com.riki.chordwave.constants.PauseSearchHistoryKey
+import com.riki.chordwave.constants.InnerTubeCookieKey
 import com.riki.chordwave.constants.ProfilePicUriKey
 import com.riki.chordwave.db.entities.SearchHistory
 import com.riki.chordwave.models.toMediaMetadata
@@ -132,6 +133,18 @@ fun SearchScreen(
     val pauseSearchHistory by rememberPreference(PauseSearchHistoryKey, defaultValue = false)
     val offlineMode by rememberPreference(com.riki.chordwave.constants.OfflineModeKey, defaultValue = false)
     val profilePicStr by rememberPreference(ProfilePicUriKey, defaultValue = "")
+    // when signed in with Google, the avatar follows the Google account photo
+    val (innerTubeCookie) = rememberPreference(InnerTubeCookieKey, "")
+    var liveAccountPhoto by remember { mutableStateOf<String?>(null) }
+    LaunchedEffect(innerTubeCookie) {
+        if (innerTubeCookie.isBlank()) {
+            liveAccountPhoto = null
+            return@LaunchedEffect
+        }
+        com.music.innertube.YouTube.cookie = innerTubeCookie
+        com.music.innertube.YouTube.accountInfo().onSuccess { liveAccountPhoto = it.thumbnailUrl }
+    }
+    val avatarUrl = liveAccountPhoto ?: profilePicStr.ifBlank { null }
 
     var query by rememberSaveable(stateSaver = TextFieldValue.Saver) {
         mutableStateOf(TextFieldValue())
@@ -287,7 +300,7 @@ fun SearchScreen(
             pureBlack = pureBlack,
             title = stringResource(R.string.search),
             trailing = {
-                SearchAvatar(imageUrl = profilePicStr.ifBlank { null }, onClick = { navController.navigateToTab("settings") })
+                SearchAvatar(imageUrl = avatarUrl, onClick = { navController.navigateToTab("settings") })
             },
         ) {
             SearchField(

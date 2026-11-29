@@ -32,6 +32,7 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -55,6 +56,7 @@ import com.riki.chordwave.R
 import com.riki.chordwave.modules.skin.ActiveSkin
 import com.riki.chordwave.ui.screens.devices.showDeviceIntegration
 import com.riki.chordwave.ui.screens.settings.integrations.IntegrationsRoute
+import com.riki.chordwave.constants.InnerTubeCookieKey
 import com.riki.chordwave.constants.ProfilePicUriKey
 import com.riki.chordwave.ui.component.GlassState
 import com.riki.chordwave.ui.component.SettingsHighlight
@@ -93,6 +95,18 @@ fun MochySettingsScreen(navController: NavController, pane: SettingsPane? = null
     val glassState = remember { GlassState() }
 
     val (profilePicUri) = rememberPreference(ProfilePicUriKey, "")
+    // when signed in with Google, the avatar follows the Google account photo
+    val (innerTubeCookie) = rememberPreference(InnerTubeCookieKey, "")
+    var liveAccountPhoto by remember { mutableStateOf<String?>(null) }
+    LaunchedEffect(innerTubeCookie) {
+        if (innerTubeCookie.isBlank()) {
+            liveAccountPhoto = null
+            return@LaunchedEffect
+        }
+        com.music.innertube.YouTube.cookie = innerTubeCookie
+        com.music.innertube.YouTube.accountInfo().onSuccess { liveAccountPhoto = it.thumbnailUrl }
+    }
+    val avatarUrl = liveAccountPhoto ?: profilePicUri.ifBlank { null }
 
     var query by remember { mutableStateOf(TextFieldValue()) }
     var isSearchFocused by remember { mutableStateOf(false) }
@@ -359,7 +373,7 @@ fun MochySettingsScreen(navController: NavController, pane: SettingsPane? = null
                         val lift = (SettingsTitleBlockHeight / 2 - SettingsMarkSize / 2).toPx()
                         translationY = -(1f - collapseProgress) * lift
                     },
-                    imageUrl = profilePicUri.ifBlank { null },
+                    imageUrl = avatarUrl,
                     onClick = {
                         // back to the profile page these were opened from, not a second copy of it on top
                         if (!navController.popBackStack("settings", inclusive = false)) navController.navigateToTab("settings")

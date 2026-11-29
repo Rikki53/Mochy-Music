@@ -97,6 +97,7 @@ import com.riki.chordwave.constants.AccountNameKey
 import com.riki.chordwave.constants.CrossfadeDurationKey
 import com.riki.chordwave.constants.CrossmixModeKey
 import com.riki.chordwave.constants.DefaultTransitionMode
+import com.riki.chordwave.constants.InnerTubeCookieKey
 import com.riki.chordwave.constants.PlaylistEditLockKey
 import com.riki.chordwave.constants.PlaylistSongSortDescendingKey
 import com.riki.chordwave.constants.PlaylistSongSortType
@@ -205,6 +206,17 @@ fun LocalPlaylistScreen(
     var isMixItMode by rememberSaveable { mutableStateOf(viewModel.startInMixIt) }
     val (accountName) = rememberPreference(AccountNameKey, "")
     val (profilePicUri) = rememberPreference(ProfilePicUriKey, "")
+    // when signed in with Google, the creator avatar follows the Google account photo
+    val (innerTubeCookie) = rememberPreference(InnerTubeCookieKey, "")
+    var liveAccountPhoto by remember { mutableStateOf<String?>(null) }
+    LaunchedEffect(innerTubeCookie) {
+        if (innerTubeCookie.isBlank()) {
+            liveAccountPhoto = null
+            return@LaunchedEffect
+        }
+        com.music.innertube.YouTube.cookie = innerTubeCookie
+        com.music.innertube.YouTube.accountInfo().onSuccess { liveAccountPhoto = it.thumbnailUrl }
+    }
 
     val mixItEnabled = playlist?.playlist?.mixItEnabled == true
     val mixItFallback = remember(playlist?.playlist?.mixItFallback) {
@@ -439,7 +451,8 @@ fun LocalPlaylistScreen(
             ?: songs.firstOrNull { !it.song.song.thumbnailUrl.isNullOrEmpty() }?.song?.song?.thumbnailUrl
     }
     val featuredArtists = rememberFeaturedArtists(songs, { songs.flatMap { it.song.artists } }, id = { it.id }, name = { it.name })
-    val creatorAvatar = profilePicUri.takeIf { it.isNotBlank() }?.let { if (it.contains("://")) it else "file://$it" }
+    val creatorAvatar = liveAccountPhoto
+        ?: profilePicUri.takeIf { it.isNotBlank() }?.let { if (it.contains("://")) it else "file://$it" }
     val uriHandler = LocalUriHandler.current
     // a playlist imported from a service credits whoever made it there, the rest are the user's own
     val creators = remember(imported, accountName, creatorAvatar) {

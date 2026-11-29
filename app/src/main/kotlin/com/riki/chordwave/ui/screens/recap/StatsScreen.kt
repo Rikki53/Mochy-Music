@@ -83,6 +83,7 @@ import androidx.navigation.NavController
 import coil3.compose.AsyncImage
 import com.riki.chordwave.LocalDatabase
 import com.riki.chordwave.R
+import com.riki.chordwave.constants.InnerTubeCookieKey
 import com.riki.chordwave.constants.ProfilePicUriKey
 import com.riki.chordwave.ui.component.BlurDirection
 import com.riki.chordwave.ui.component.BlurEffectCache
@@ -125,6 +126,19 @@ fun StatsScreen(navController: NavController) {
     val density = LocalDensity.current
     val sheets = LocalBottomSheetPageState.current
     val (profilePicUri) = rememberPreference(ProfilePicUriKey, "")
+    // when signed in with Google, the recap photo follows the Google account photo
+    val (innerTubeCookie) = rememberPreference(InnerTubeCookieKey, "")
+    var liveAccountPhoto by remember { mutableStateOf<String?>(null) }
+    LaunchedEffect(innerTubeCookie) {
+        if (innerTubeCookie.isBlank()) {
+            liveAccountPhoto = null
+            return@LaunchedEffect
+        }
+        com.music.innertube.YouTube.cookie = innerTubeCookie
+        com.music.innertube.YouTube.accountInfo().onSuccess { liveAccountPhoto = it.thumbnailUrl }
+    }
+    val avatarUrl = liveAccountPhoto
+        ?: profilePicUri.takeIf { it.isNotBlank() }?.let { if (it.contains("://")) it else "file://$it" }
     val today = remember { LocalDate.now() }
 
     var kind by rememberSaveable { mutableStateOf(StatsRange.Kind.Month) }
@@ -408,7 +422,7 @@ fun StatsScreen(navController: NavController) {
             }
             Spacer(Modifier.weight(1f))
             AsyncImage(
-                model = profilePicUri.takeIf { it.isNotBlank() }?.let { if (it.contains("://")) it else "file://$it" },
+                model = avatarUrl,
                 contentDescription = stringResource(R.string.rc_stats_cd_profile),
                 contentScale = ContentScale.Crop,
                 placeholder = painterResource(R.drawable.person),
