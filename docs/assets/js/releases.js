@@ -2,11 +2,11 @@
 (function () {
   "use strict";
 
-  var API = "https://api.github.com/repos/realidkroo/Mochy-Music/releases?per_page=30";
-  var COMMITS_API = "https://api.github.com/repos/realidkroo/Mochy-Music/commits/";
-  var REPO = "https://github.com/realidkroo/Mochy-Music";
+  var API = "https://api.github.com/repos/Rikki53/Mochy-Music/releases?per_page=30";
+  var COMMITS_API = "https://api.github.com/repos/Rikki53/Mochy-Music/commits/";
+  var REPO = "https://github.com/Rikki53/Mochy-Music";
   var FALLBACK = REPO + "/releases/latest";
-  var KEY = "mochy_releases_v1";
+  var KEY = "chordwave_releases_v1";
   var TTL = 60 * 60 * 1000;
   var LIMIT_TEXT = "Release data is unavailable right now.";
   var GH_PROFILE_SRC = "(?:https?:\\/\\/)?(?:www\\.)?github\\.com\\/([A-Za-z0-9-]+)(?:\\/)?(?![A-Za-z0-9_/-])";
@@ -74,7 +74,7 @@
   }
 
   function version(r) {
-    return String((r && r.tag_name) || "").replace(/^(mochy|musicfy)-/i, "");
+    return String((r && r.tag_name) || "").replace(/^(chordwave|musicfy)-/i, "");
   }
   function isNightly(r) {
     return !!(r && !r.draft && r.prerelease && /nightly/i.test(String(r.name || "") + " " + String(r.tag_name || "")));
@@ -368,10 +368,10 @@
       setMeta(meta, "Nightly build from " + buildDate(r) + ", commit " + sha);
     } else {
       meta = version(r) + " · " + dateOf(r.published_at);
-      setMeta(meta, "Mochy " + version(r) + ", published " + dateOf(r.published_at));
+      setMeta(meta, "ChordWave " + version(r) + ", published " + dateOf(r.published_at));
     }
     if (nightlyOn) resolveCommit(r);
-    text("dlTitle", nightlyOn ? "Mochy Nightly" : "Download Mochy");
+    text("dlTitle", nightlyOn ? "ChordWave Nightly" : "Download ChordWave");
     var pre = nightlyOn ? null : stable(dl.list).filter(isPre)[0];
     var preNote = byId("dlPre");
     if (preNote) {
@@ -379,7 +379,7 @@
       if (pre) {
         text("dlPreText", preLabel(pre) + " · " + version(pre) + " is out to test. it's a pre-release, so expect rough edges.");
         var l = byId("dlPreLink");
-        if (l) l.href = pre.html_url || "https://github.com/realidkroo/Mochy-Music/releases";
+        if (l) l.href = pre.html_url || "https://github.com/Rikki53/Mochy-Music/releases";
       }
     }
     text("dlIntro", nightlyOn
