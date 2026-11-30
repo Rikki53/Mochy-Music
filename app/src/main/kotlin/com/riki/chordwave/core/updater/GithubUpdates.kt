@@ -84,8 +84,10 @@ fun parseFullVersion(text: String): FullVersion {
 
 private const val CacheTtlMillis = 15L * 60L * 1000L
 
-// older releases in this repo are the app under its old id, so "downgrade" to one would add a second app instead
-private val FirstReleaseWithThisId = FullVersion(major = 8, minor = 2, patch = 3)
+// ChordWave's first release in this repo is 1.5.29 (all under com.riki.chordwave), so
+// releases from 1.5.29 on count — the upstream Mochy cutoff 8.2.3 would throw away every
+// ChordWave release (1.5.x < 8.2.3) and hide both the update check and "Downgrade to".
+private val FirstReleaseWithThisId = FullVersion(major = 1, minor = 5, patch = 29)
 
 // from 10.0.0 on the releases are the new mochy (byos, com.mochy.mochymusic), a separate app this one can't update into, so only the migration sheet looks at them
 private val FirstNewMochyRelease = FullVersion(major = 10, minor = 0, patch = 0)
