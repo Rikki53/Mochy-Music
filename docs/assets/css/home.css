@@ -167,7 +167,7 @@ a.card.end:hover { background: #ececf0; }
   .hero .cta { margin-top: 36px; }
   .hero .pill { font-size: 18px; padding: 13px 22px 13px 14px; }
   .hero .pill i { width: 22px; height: 22px; }
-  .mascot-wrap { left: 0; right: 0; margin-inline: auto; bottom: -14svh; width: min(400px, 84vw, 36svh); }
+  .mascot-wrap { left: 0; right: 0; margin-inline: auto; bottom: -8svh; width: min(400px, 88vw, 50svh); }
   .cue { display: none; }
   .rail { position: relative; z-index: 1; height: auto !important; border-radius: 28px 28px 0 0; }
   .rail-pin { position: relative; height: auto; padding: 72px 0 56px; gap: 32px; }
