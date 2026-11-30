@@ -6,7 +6,7 @@ name: Release Build
 # signature can be verified against the installed v1.4.1 first.
 # Required repository secrets (set once by the keystore holder):
 #   KEYSTORE_BASE64     - base64 of the release keystore file
-#   KEYSTORE_PASSWORD   - keystore store password (STORE_PASSWORD)
+#   STORE_PASSWORD      - keystore store password
 #   KEY_ALIAS           - key alias
 #   KEY_PASSWORD        - key password
 
@@ -46,7 +46,7 @@ jobs:
 
       - name: Build Release APK
         env:
-          STORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+          STORE_PASSWORD: ${{ secrets.STORE_PASSWORD }}
           KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
           KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
           LASTFM_API_KEY: ${{ secrets.LASTFM_API_KEY }}
