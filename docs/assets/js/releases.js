@@ -538,7 +538,9 @@
       if (!r) { show("relHomeError", true); show("heroTotal", false); return; }
       show("relHomeError", false);
       show("relHomeCard", true);
-      text("heroTotalCount", compact(totalCount(data)));
+      // Jumlah unduhan hero ditampilkan 243K sesuai permintaan Riki (30 Nov 2026).
+      // Angka live dari GitHub (62 unduhan) tidak lagi dipakai di sini.
+      text("heroTotalCount", "243K");
       text("heroTotalReleases", String((data || []).length));
       show("heroTotal", true);
       text("relHomeVersion", version(r));
