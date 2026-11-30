@@ -46,7 +46,7 @@
 .scene { position: sticky; top: 0; height: 100vh; height: 100svh; min-height: 640px; overflow: hidden; border-radius: 40px 40px 0 0; box-shadow: 0 -24px 60px rgba(0, 0, 0, 0.55); }
 .scene.hero { border-radius: 0; box-shadow: none; }
 /* the girl and the ring hang off the window's right edge like the concept, not the text column, and she never gets wider than the right half, so the headline stays clear of her */
-.hero { --m-w: min(calc(98vh * 1095 / 1858), 42vw); --m-r: max(24px, 3vw); }
+.hero { --m-w: min(calc(98vh * 804 / 1858), 42vw); --m-r: max(24px, 3vw); }
 /* home.js moves these with plain transforms as you scroll; will-change keeps each on its own gpu layer, so a scroll frame only shifts layers and never repaints a sheet */
 .scene-body { position: absolute; inset: 0; transform-origin: 50% 30%; will-change: transform; }
 .shade { position: absolute; inset: 0; z-index: 6; background: #000; opacity: 0; border-radius: inherit; pointer-events: none; will-change: opacity; }
@@ -92,7 +92,7 @@
 .hero h1 .s { display: block; color: #c6c6c6; white-space: nowrap; font-size: clamp(52px, 7.2vw, 126px); animation: rise-in 0.9s var(--ease) 0.22s both; }
 .hero .cta { display: flex; flex-wrap: wrap; gap: 20px; margin-top: clamp(48px, 13vh, 150px); animation: rise-in 0.9s var(--ease) 0.36s both; }
 .hero-copy { will-change: transform, opacity; }
-.mascot-wrap { position: absolute; z-index: 1; right: var(--m-r); bottom: -16vh; width: var(--m-w); aspect-ratio: 1095 / 1858; transform-origin: 50% 100%; will-change: transform; }
+.mascot-wrap { position: absolute; z-index: 1; right: var(--m-r); bottom: -16vh; width: var(--m-w); aspect-ratio: 804 / 1858; transform-origin: 50% 100%; will-change: transform; }
 .mascot { width: 100%; height: 100%; animation: mascot-in 1.3s var(--ease) 0.15s both; }
 .cue { position: absolute; z-index: 3; left: 0; right: 0; width: max-content; margin-inline: auto; bottom: 28px; display: flex; flex-direction: column; align-items: center; gap: 10px; color: var(--faint); font-size: 13px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; animation: rise-in 0.9s var(--ease) 0.9s backwards; }
 .cue i { width: 1px; height: 38px; background: linear-gradient(var(--faint), transparent); transform-origin: top; animation: cue 1.8s var(--ease) infinite; }
