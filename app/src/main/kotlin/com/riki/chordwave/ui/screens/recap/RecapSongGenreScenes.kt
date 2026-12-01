@@ -53,7 +53,7 @@ private const val GenreFocusLine = 10
 private const val GenreLineMockH = 66f
 private const val GenreStartBottomY = 900f
 private const val GenreRestY = 226f
-private const val GenreEdgeX = -22f
+private const val GenreEdgeX = 20f
 // how many lines have already scrolled up from bottom-left by TOP_SONG t = 1.0
 private const val GenreBridgeRoll = 7.2f
 // total roll where GenreFocusLine lands at GenreRestY
