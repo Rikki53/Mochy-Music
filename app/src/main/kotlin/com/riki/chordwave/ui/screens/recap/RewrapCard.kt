@@ -23,6 +23,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -34,6 +35,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawWithContent
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.GraphicsLayer
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.layer.drawLayer
 import androidx.compose.ui.graphics.rememberGraphicsLayer
@@ -174,18 +176,58 @@ private fun CardRow(picture: String?, round: Boolean, text: String, style: TextS
     }
 }
 
-/** the year card in a sheet, with one button that shares exactly the card on screen as a picture */
+/** state shared by the card (which records into [capture]) and the pinned share button below it */
+private class RewrapCardShareState {
+    var capture: GraphicsLayer? by mutableStateOf(null)
+    var busy by mutableStateOf(false)
+    var status by mutableStateOf<Int?>(null)
+}
+
+/** the year card in a sheet, with the share button pinned to the sheet's bottom bar so it is always visible */
 internal fun PopupSheetState.showRewrapCard(bundle: RewarpBundle) {
-    show { RewrapCardSheet(bundle) }
+    val share = RewrapCardShareState()
+    show(
+        buttonBar = {
+            val context = LocalContext.current
+            val scope = rememberCoroutineScope()
+            Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                SheetPillButton(
+                    text = stringResource(if (share.busy) R.string.rw_card_sharing else R.string.rw_card_share),
+                    enabled = !share.busy && share.capture != null,
+                    onClick = {
+                        val layer = share.capture ?: return@SheetPillButton
+                        share.busy = true
+                        share.status = null
+                        scope.launch {
+                            val saved = try {
+                                exportRecapPhoto(context, layer, "rewrap-${bundle.year}-card")
+                            } catch (e: CancellationException) {
+                                throw e
+                            } catch (_: Throwable) {
+                                share.status = R.string.rc_new_export_failed
+                                false
+                            }
+                            if (saved) share.status = R.string.rc_new_export_saved
+                            share.busy = false
+                        }
+                    },
+                )
+                share.status?.let {
+                    Spacer(Modifier.height(10.dp))
+                    Text(stringResource(it), color = Color.White.copy(alpha = 0.6f), fontFamily = InterFontFamily, fontSize = 13.sp)
+                }
+            }
+        },
+    ) {
+        RewrapCardSheet(bundle, share)
+    }
 }
 
 @Composable
-private fun RewrapCardSheet(bundle: RewarpBundle) {
-    val context = LocalContext.current
-    val scope = rememberCoroutineScope()
+private fun RewrapCardSheet(bundle: RewarpBundle, share: RewrapCardShareState) {
     val capture = rememberGraphicsLayer()
-    var busy by remember { mutableStateOf(false) }
-    var status by remember { mutableStateOf<Int?>(null) }
+    // publish the layer for the pinned button, which lives outside this content
+    SideEffect { share.capture = capture }
     Column(Modifier.fillMaxWidth().padding(bottom = 12.dp), horizontalAlignment = Alignment.CenterHorizontally) {
         Box(Modifier.fillMaxWidth(0.78f).widthIn(max = 320.dp).clip(RoundedCornerShape(26.dp))) {
             RewrapShareCard(
@@ -198,31 +240,6 @@ private fun RewrapCardSheet(bundle: RewarpBundle) {
                         drawLayer(capture)
                     },
             )
-        }
-        Spacer(Modifier.height(18.dp))
-        SheetPillButton(
-            text = stringResource(if (busy) R.string.rw_card_sharing else R.string.rw_card_share),
-            enabled = !busy,
-            onClick = {
-                busy = true
-                status = null
-                scope.launch {
-                    val saved = try {
-                        exportRecapPhoto(context, capture, "rewrap-${bundle.year}-card")
-                    } catch (e: CancellationException) {
-                        throw e
-                    } catch (_: Throwable) {
-                        status = R.string.rc_new_export_failed
-                        false
-                    }
-                    if (saved) status = R.string.rc_new_export_saved
-                    busy = false
-                }
-            },
-        )
-        status?.let {
-            Spacer(Modifier.height(10.dp))
-            Text(stringResource(it), color = Color.White.copy(alpha = 0.6f), fontFamily = InterFontFamily, fontSize = 13.sp)
         }
     }
 }
