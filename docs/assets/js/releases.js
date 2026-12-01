@@ -19,7 +19,7 @@
   function setMeta(value, label) { var n = byId("dlMeta"); if (!n) return; n.textContent = value; n.setAttribute("aria-label", label); }
   function show(id, on) { var n = byId(id); if (n) n.hidden = !on; }
 
-  var REVEAL = ".rel-head > *, .rel-grid > *, .rel-cta, .rel-nightly, .rel-cmp, .rel-sections > *, .rel-older, .rel-timeline > article, .rel-bottom";
+  var REVEAL = ".rel-head > *, .rel-grid > *, .rel-nightly, .rel-cmp, .rel-sections > *, .rel-older, .rel-timeline > article, .rel-bottom";
   var revealIO = null;
   function observeReveals() {
     if (!("IntersectionObserver" in window)) return;
