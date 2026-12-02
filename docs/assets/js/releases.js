@@ -79,11 +79,16 @@
   function isNightly(r) {
     return !!(r && !r.draft && r.prerelease && /nightly/i.test(String(r.name || "") + " " + String(r.tag_name || "")));
   }
+  // a dev/debug build (chordwave-debug-N): only shown on the nightly channel,
+  // never on the stable page or the download button
+  function isDev(r) {
+    return /debug/i.test(String((r && r.name) || "") + " " + String((r && r.tag_name) || ""));
+  }
   function isMusicfy(r) {
     return /musicfy/i.test(String((r && r.name) || "") + " " + String((r && r.tag_name) || ""));
   }
   function stable(list) {
-    return (list || []).filter(function (r) { return r && !r.draft && !isNightly(r); });
+    return (list || []).filter(function (r) { return r && !r.draft && !isNightly(r) && !isDev(r); });
   }
   // a release marked pre-release on github that isn't a nightly: an rc or a beta
   function isPre(r) {
@@ -104,7 +109,7 @@
     return stable(list).filter(function (r) { return !isPre(r); })[0] || null;
   }
   function nightlyOf(list) {
-    return (list || []).filter(isNightly)[0] || null;
+    return (list || []).filter(function (r) { return isNightly(r) || isDev(r); })[0] || null;
   }
   function apks(r) {
     return ((r && r.assets) || []).filter(function (a) {
@@ -131,6 +136,9 @@
     return String(n);
   }
   function renderTotal() {
+    // no downloader count on the stable page; nightly keeps it
+    show("dlTotal", dl.channel !== "stable");
+    if (dl.channel === "stable") return;
     text("dlTotal", totalCount(dl.list).toLocaleString("en-GB") + " downloads across " + dl.list.length + " releases shown");
   }
   function dateOf(value) {
@@ -295,7 +303,7 @@
   function fillVariant(kind, r) {
     var a = pickAsset(r, kind);
     text("file-" + kind, a ? a.name : "no apk in this release");
-    text("meta-" + kind, a ? sizeOf(a) + " · " + Number(a.download_count || 0).toLocaleString("en-GB") + " downloads" : "");
+    text("meta-" + kind, a ? sizeOf(a) + (dl.channel === "stable" ? "" : " · " + Number(a.download_count || 0).toLocaleString("en-GB") + " downloads") : "");
     var card = byId("variant-" + kind);
     if (card) {
       var on = dl.selected === kind;
@@ -345,9 +353,11 @@
 
   function renderDownload(data) {
     dl.list = data || [];
-    var list = stable(dl.list);
-    var r = currentRelease();
     var nightlyOn = dl.channel === "nightly";
+    var list = nightlyOn
+      ? (dl.list || []).filter(function (r) { return isNightly(r) || isDev(r); })
+      : stable(dl.list);
+    var r = currentRelease();
     if (!r || (!nightlyOn && !list.length)) {
       text("dlErrorText", !r && nightlyOn ? "No nightly build is published right now." : LIMIT_TEXT);
       show("dlSkeleton", false);
@@ -385,6 +395,11 @@
     text("dlIntro", nightlyOn
       ? "Test builds made from the newest code. You get new things first, and new bugs too."
       : "two builds. pick the one that fits. not sure? take arm64. it fits most phones from the last 8 years.");
+    // dev builds ship a single universal apk; pick the variant that has a file
+    // so the download button works instead of showing "no apk in this release"
+    if (r && isDev(r) && !pickAsset(r, dl.selected)) {
+      dl.selected = dl.selected === "arm64" ? "universal" : "arm64";
+    }
     fillVariant("arm64", r);
     fillVariant("universal", r);
     renderSelected(r);
@@ -433,7 +448,9 @@
     if (more) more.addEventListener("click", function () {
       var next = dl.page + 1;
       fetchPage(next).then(function (data) {
-        var list = stable(data);
+        var list = dl.channel === "nightly"
+          ? (data || []).filter(function (r) { return isNightly(r) || isDev(r); })
+          : stable(data);
         var older = byId("olderList");
         list.forEach(function (old) { if (older) older.appendChild(olderRow(old)); });
         dl.list = dl.list.concat(data || []);
