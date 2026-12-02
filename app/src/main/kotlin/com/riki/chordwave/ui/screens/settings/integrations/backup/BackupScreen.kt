@@ -23,10 +23,12 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import androidx.core.content.FileProvider
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LifecycleEventEffect
 import androidx.navigation.NavController
+import com.riki.chordwave.BuildConfig
 import com.riki.chordwave.R
 import com.riki.chordwave.backup.CloudAccount
 import com.riki.chordwave.backup.CloudBackupStep
@@ -43,6 +45,7 @@ import com.riki.chordwave.ui.screens.settings.storage.StorageDanger
 import com.riki.chordwave.ui.screens.settings.storage.StorageMuted
 import com.riki.chordwave.ui.screens.settings.storage.formatSize
 import com.riki.chordwave.ui.screens.settings.storage.storageText
+import com.riki.chordwave.utils.FileLogTree
 import com.riki.chordwave.viewmodels.CloudBackupViewModel
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
@@ -126,6 +129,22 @@ fun BackupScreen(
         overlay.show { RestoreBackupContent(viewModel) }
     }
 
+    // dev builds only: share the log file, so a backup that fails can be read without a computer attached
+    fun exportLog() {
+        val file = FileLogTree.logFile(context)
+        if (!file.exists() || file.length() == 0L) {
+            Toast.makeText(context, context.getString(R.string.backup_no_log), Toast.LENGTH_SHORT).show()
+            return
+        }
+        val uri = FileProvider.getUriForFile(context, "${context.packageName}.FileProvider", file)
+        val send = Intent(Intent.ACTION_SEND).apply {
+            type = "text/plain"
+            putExtra(Intent.EXTRA_STREAM, uri)
+            addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
+        }
+        context.startActivity(Intent.createChooser(send, context.getString(R.string.backup_share_log)).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
+    }
+
     SubSettingsScaffold(
         title = stringResource(R.string.integration_backup_name),
         onBack = { navController.navigateUp() },
@@ -140,7 +159,7 @@ fun BackupScreen(
             onDisconnect = viewModel::disconnect,
         )
         Spacer(Modifier.height(16.dp))
-        BackupsGroup(account = account, step = step, onBackUp = viewModel::backUpNow, onRestore = ::openRestore)
+        BackupsGroup(account = account, step = step, onBackUp = viewModel::backUpNow, onRestore = ::openRestore, onExportLog = ::exportLog)
         account?.lastProblem?.takeIf { step == CloudBackupStep.Idle }?.let { problem ->
             Text(
                 stringResource(R.string.backup_last_failed, viewModel.messageOf(problem)),
@@ -227,6 +246,7 @@ private fun BackupsGroup(
     step: CloudBackupStep,
     onBackUp: () -> Unit,
     onRestore: () -> Unit,
+    onExportLog: () -> Unit,
 ) {
     val resting = step == CloudBackupStep.Idle
     val status = stepText(step) ?: when {
@@ -260,6 +280,16 @@ private fun BackupsGroup(
                 enabled = account != null && resting,
                 onClick = onRestore,
             ),
+        ) + listOfNotNull(
+            // dev builds only: the log file is only written in debug builds
+            if (BuildConfig.DEBUG) SettingsItem(
+                title = { Text(stringResource(R.string.backup_export_log)) },
+                highlightKey = "Export log",
+                descriptionText = stringResource(R.string.backup_export_log_desc),
+                icon = painterResource(R.drawable.share),
+                iconShape = CircleShape,
+                onClick = onExportLog,
+            ) else null,
         ),
     )
 }

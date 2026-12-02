@@ -49,6 +49,7 @@ import kotlinx.coroutines.withContext
 import timber.log.Timber
 import javax.inject.Inject
 import com.riki.chordwave.link.isTelevision
+import com.riki.chordwave.utils.FileLogTree
 
 // one character from each system fallback font titles commonly reach for: japanese, chinese, korean, emoji
 private const val FallbackFontWarmup = "あ漢한😀"
@@ -90,6 +91,8 @@ class App : Application(), SingletonImageLoader.Factory {
 
         if (BuildConfig.DEBUG || BuildConfig.BUILD_TYPE == "fast") {
             Timber.plant(Timber.DebugTree())
+            // the log file the dev build can export, so a bug can be sent in without a computer attached
+            Timber.plant(FileLogTree(this))
         }
 
         PreferencesCache.start(this, applicationScope)

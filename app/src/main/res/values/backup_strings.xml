@@ -37,6 +37,12 @@
     <string name="backup_restore_title">Restore a backup</string>
     <string name="backup_restore_desc">Bring your library, stats and settings back from the cloud</string>
 
+    <!-- dev builds only: share the app log so a backup that fails can be read -->
+    <string name="backup_export_log">Export log</string>
+    <string name="backup_export_log_desc">Share the app log to help fix a problem</string>
+    <string name="backup_no_log">No log file yet</string>
+    <string name="backup_share_log">Share log</string>
+
     <!-- the schedule -->
     <string name="backup_auto_title">Back up automatically</string>
     <string name="backup_auto_desc">Runs in the background whenever there\'s a connection, and skips a turn when nothing changed</string>

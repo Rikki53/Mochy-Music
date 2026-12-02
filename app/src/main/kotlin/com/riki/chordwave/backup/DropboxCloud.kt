@@ -34,7 +34,13 @@ internal class DropboxCloud(private val session: OAuthSession) : BackupCloud {
 
     override suspend fun list(): List<CloudBackupFile> {
         val found = mutableListOf<CloudBackupFile>()
-        var page = JSONObject(rpc("files/list_folder", JSONObject().put("path", "")))
+        var page = try {
+            JSONObject(rpc("files/list_folder", JSONObject().put("path", "")))
+        } catch (e: CloudException) {
+            // the app folder doesn't exist yet (no backup ever uploaded): no backups, not an error
+            if (e.problem == CloudProblem.NotFound) return emptyList()
+            throw e
+        }
         while (true) {
             val entries = page.optJSONArray("entries")
             for (i in 0 until (entries?.length() ?: 0)) {
