@@ -2,6 +2,8 @@
 
 package com.riki.chordwave.backup
 
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
 import okhttp3.HttpUrl.Companion.toHttpUrl
 import okhttp3.Request
 import okhttp3.RequestBody.Companion.toRequestBody
@@ -78,8 +80,11 @@ internal class OneDriveCloud(private val session: OAuthSession) : BackupCloud {
         session.send { token ->
             Request.Builder().url("$Drive/items/${backup.id}/content").header("Authorization", "Bearer $token").build()
         }.use { response ->
-            if (!response.isSuccessful) CloudHttp.fail(response.code)
-            response.saveTo(into, backup.bytes, onProgress)
+            // the body is read off the main thread: a restore started from a button runs there, and reading a body on it crashes
+            withContext(Dispatchers.IO) {
+                if (!response.isSuccessful) CloudHttp.fail(response.code)
+                response.saveTo(into, backup.bytes, onProgress)
+            }
         }
     }
 

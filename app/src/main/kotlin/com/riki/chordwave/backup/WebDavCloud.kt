@@ -4,6 +4,8 @@ package com.riki.chordwave.backup
 
 import android.net.Uri
 import android.util.Xml
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
 import okhttp3.Credentials
 import okhttp3.HttpUrl
 import okhttp3.HttpUrl.Companion.toHttpUrlOrNull
@@ -41,8 +43,11 @@ internal class WebDavCloud(account: CloudAccount) : BackupCloud {
 
     override suspend fun download(backup: CloudBackupFile, into: File, onProgress: (Float) -> Unit) {
         CloudHttp.send(request(fileUrl(backup.id)).build()).use { response ->
-            if (!response.isSuccessful) throw CloudException(problemOf(response.code))
-            response.saveTo(into, backup.bytes, onProgress)
+            // the body is read off the main thread: a restore started from a button runs there, and reading a body on it crashes
+            withContext(Dispatchers.IO) {
+                if (!response.isSuccessful) throw CloudException(problemOf(response.code))
+                response.saveTo(into, backup.bytes, onProgress)
+            }
         }
     }
 

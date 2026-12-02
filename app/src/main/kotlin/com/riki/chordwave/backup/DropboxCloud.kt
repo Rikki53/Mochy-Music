@@ -2,6 +2,8 @@
 
 package com.riki.chordwave.backup
 
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
 import okhttp3.Request
 import okhttp3.RequestBody
 import okhttp3.RequestBody.Companion.toRequestBody
@@ -13,6 +15,7 @@ import java.time.Instant
 internal class DropboxCloud(private val session: OAuthSession) : BackupCloud {
     // dropbox takes at most 150 mb in one request, so every backup goes up in pieces through an upload session
     override suspend fun upload(file: File, name: String, onProgress: (Float) -> Unit) {
+        ensureAppFolder()
         val size = file.length()
         val report = { sent: Long -> onProgress((sent.toDouble() / size).toFloat().coerceIn(0f, 1f)) }
         var sessionId = ""
@@ -68,13 +71,23 @@ internal class DropboxCloud(private val session: OAuthSession) : BackupCloud {
                 .post(ByteArray(0).toRequestBody(null))
                 .build()
         }.use { response ->
-            if (!response.isSuccessful) throw CloudException(problemOf(response.code, response.body.string()))
-            response.saveTo(into, backup.bytes, onProgress)
+            // the body is read off the main thread: a restore started from a button runs there, and reading a body on it crashes
+            withContext(Dispatchers.IO) {
+                if (!response.isSuccessful) throw CloudException(problemOf(response.code, response.body.string()))
+                response.saveTo(into, backup.bytes, onProgress)
+            }
         }
     }
 
     override suspend fun delete(backup: CloudBackupFile) {
         rpc("files/delete_v2", JSONObject().put("path", backup.id))
+    }
+
+    // the app folder may not exist until the first backup: make it, and carry on whether it was already there or not
+    private suspend fun ensureAppFolder() {
+        runCatching {
+            rpc("files/create_folder_v2", JSONObject().put("path", "").put("autorename", false))
+        }
     }
 
     // the calls that take json and answer json
