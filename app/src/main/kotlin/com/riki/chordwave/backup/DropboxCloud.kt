@@ -11,11 +11,11 @@ import org.json.JSONObject
 import java.io.File
 import java.time.Instant
 
-/** backups in mochy's app folder on dropbox (apps/<app name>), the only folder the app can see */
+/** backups in the backup folder inside mochy's app folder on dropbox (apps/<app name>/backup), the only folder the app can see */
 internal class DropboxCloud(private val session: OAuthSession) : BackupCloud {
     // dropbox takes at most 150 mb in one request, so every backup goes up in pieces through an upload session
     override suspend fun upload(file: File, name: String, onProgress: (Float) -> Unit) {
-        ensureAppFolder()
+        ensureBackupFolder()
         val size = file.length()
         val report = { sent: Long -> onProgress((sent.toDouble() / size).toFloat().coerceIn(0f, 1f)) }
         var sessionId = ""
@@ -31,16 +31,16 @@ internal class DropboxCloud(private val session: OAuthSession) : BackupCloud {
             }
             offset += length
         }
-        val commit = JSONObject().put("path", "/$name").put("mode", "add").put("autorename", true).put("mute", true)
+        val commit = JSONObject().put("path", "/backup/$name").put("mode", "add").put("autorename", true).put("mute", true)
         content("upload_session/finish", JSONObject().put("cursor", cursor(sessionId, size)).put("commit", commit), ByteArray(0).toRequestBody(CloudHttp.Binary))
     }
 
     override suspend fun list(): List<CloudBackupFile> {
         val found = mutableListOf<CloudBackupFile>()
         var page = try {
-            JSONObject(rpc("files/list_folder", JSONObject().put("path", "")))
+            JSONObject(rpc("files/list_folder", JSONObject().put("path", "/backup")))
         } catch (e: CloudException) {
-            // the app folder doesn't exist yet (no backup ever uploaded): no backups, not an error
+            // the backup folder doesn't exist yet (no backup ever uploaded): no backups, not an error
             if (e.problem == CloudProblem.NotFound) return emptyList()
             throw e
         }
@@ -83,10 +83,10 @@ internal class DropboxCloud(private val session: OAuthSession) : BackupCloud {
         rpc("files/delete_v2", JSONObject().put("path", backup.id))
     }
 
-    // the app folder may not exist until the first backup: make it, and carry on whether it was already there or not
-    private suspend fun ensureAppFolder() {
+    // the backup folder may not exist until the first backup: make it inside the app folder, and carry on whether it was already there or not
+    private suspend fun ensureBackupFolder() {
         runCatching {
-            rpc("files/create_folder_v2", JSONObject().put("path", "").put("autorename", false))
+            rpc("files/create_folder_v2", JSONObject().put("path", "/backup").put("autorename", false))
         }
     }
 
