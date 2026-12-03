@@ -93,6 +93,8 @@ class App : Application(), SingletonImageLoader.Factory {
             Timber.plant(Timber.DebugTree())
             // the log file the dev build can export, so a bug can be sent in without a computer attached
             Timber.plant(FileLogTree(this))
+            // the version first, so an exported log always says which build made it
+            Timber.i("ChordWave ${BuildConfig.VERSION_NAME} (vc${BuildConfig.VERSION_CODE}) started")
         }
 
         PreferencesCache.start(this, applicationScope)

@@ -4,8 +4,11 @@ package com.riki.chordwave.ui.screens.settings.integrations.backup
 
 import android.content.ActivityNotFoundException
 import android.content.Intent
+import android.os.Build
 import android.text.format.DateUtils
 import android.widget.Toast
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
@@ -30,6 +33,7 @@ import androidx.lifecycle.compose.LifecycleEventEffect
 import androidx.navigation.NavController
 import com.riki.chordwave.BuildConfig
 import com.riki.chordwave.R
+import com.riki.chordwave.backup.BackupNames
 import com.riki.chordwave.backup.CloudAccount
 import com.riki.chordwave.backup.CloudBackupStep
 import com.riki.chordwave.backup.CloudKind
@@ -40,15 +44,20 @@ import com.riki.chordwave.ui.component.SettingsGroup
 import com.riki.chordwave.ui.component.SettingsGroupStyle
 import com.riki.chordwave.ui.component.SettingsItem
 import com.riki.chordwave.ui.component.SubSettingsScaffold
+import com.riki.chordwave.ui.screens.library.showConfirm
 import com.riki.chordwave.ui.screens.settings.integrations.IntegrationPageSubtitle
 import com.riki.chordwave.ui.screens.settings.storage.StorageDanger
 import com.riki.chordwave.ui.screens.settings.storage.StorageMuted
 import com.riki.chordwave.ui.screens.settings.storage.formatSize
 import com.riki.chordwave.ui.screens.settings.storage.storageText
 import com.riki.chordwave.utils.FileLogTree
+import com.riki.chordwave.viewmodels.BackupRestoreViewModel
 import com.riki.chordwave.viewmodels.CloudBackupViewModel
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
+import java.time.LocalDateTime
+import java.time.format.DateTimeFormatter
 
 const val BackupRoute = "integrations_settings/backup"
 
@@ -59,6 +68,7 @@ private val ShownClouds = listOf(CloudKind.Dropbox, CloudKind.WebDav)
 fun BackupScreen(
     navController: NavController,
     viewModel: CloudBackupViewModel = hiltViewModel(),
+    localViewModel: BackupRestoreViewModel = hiltViewModel(),
 ) {
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
@@ -66,6 +76,26 @@ fun BackupScreen(
     val account by viewModel.account.collectAsState()
     val login by viewModel.login.collectAsState()
     val step by viewModel.step.collectAsState()
+
+    // local backup first: a file on this phone, no cloud account needed
+    val localExportPicker = rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument("application/zip")) { uri ->
+        if (uri != null) scope.launch(Dispatchers.IO) { localViewModel.backup(context, uri) }
+    }
+    val localImportPicker = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
+        if (uri == null) return@rememberLauncherForActivityResult
+        overlay.showConfirm(
+            title = context.getString(R.string.backup_local_restore_confirm_title),
+            message = context.getString(R.string.backup_local_restore_confirm_message),
+            action = context.getString(R.string.backup_local_restore_confirm_action),
+        ) {
+            scope.launch(Dispatchers.IO) { localViewModel.restore(context, uri) }
+        }
+    }
+    fun localBackupFileName(): String {
+        val device = BackupNames.thisDevice(Build.MODEL)
+        val stamp = LocalDateTime.now().format(DateTimeFormatter.ofPattern("yyyyMMdd-HHmmss"))
+        return BackupNames.newName(device, stamp)
+    }
 
     LaunchedEffect(login) {
         (login as? CloudLogin.Failed)?.let {
@@ -151,6 +181,11 @@ fun BackupScreen(
         backLabel = stringResource(R.string.integrations),
     ) {
         IntegrationPageSubtitle(stringResource(R.string.backup_page_subtitle))
+        LocalBackupGroup(
+            onBackUp = { localExportPicker.launch(localBackupFileName()) },
+            onRestore = { localImportPicker.launch(arrayOf("application/zip", "application/x-zip-compressed", "application/octet-stream")) },
+        )
+        Spacer(Modifier.height(16.dp))
         CloudGroup(
             account = account,
             login = login,
@@ -171,6 +206,36 @@ fun BackupScreen(
         BackupScheduleCards(connected = account != null)
         Spacer(Modifier.height(140.dp))
     }
+}
+
+/** local backup first: a file on this phone, no cloud account needed */
+@Composable
+private fun LocalBackupGroup(
+    onBackUp: () -> Unit,
+    onRestore: () -> Unit,
+) {
+    SettingsGroup(
+        title = stringResource(R.string.backup_group_local),
+        style = SettingsGroupStyle.Grouped,
+        items = listOf(
+            SettingsItem(
+                title = { Text(stringResource(R.string.backup_local_now)) },
+                highlightKey = "Back up now local",
+                descriptionText = stringResource(R.string.backup_local_now_desc),
+                icon = painterResource(R.drawable.backup),
+                iconShape = CircleShape,
+                onClick = onBackUp,
+            ),
+            SettingsItem(
+                title = { Text(stringResource(R.string.backup_local_restore_title)) },
+                highlightKey = "Restore from file",
+                descriptionText = stringResource(R.string.backup_local_restore_desc),
+                icon = painterResource(R.drawable.restore),
+                iconShape = CircleShape,
+                onClick = onRestore,
+            ),
+        ),
+    )
 }
 
 /** a row per cloud, the connected one ticked, and a way to disconnect */

@@ -10,6 +10,7 @@ import okhttp3.RequestBody.Companion.toRequestBody
 import org.json.JSONObject
 import java.io.File
 import java.time.Instant
+import timber.log.Timber
 
 /** backups in the backup folder inside mochy's app folder on dropbox (apps/<app name>/backup), the only folder the app can see */
 internal class DropboxCloud(private val session: OAuthSession) : BackupCloud {
@@ -87,6 +88,10 @@ internal class DropboxCloud(private val session: OAuthSession) : BackupCloud {
     private suspend fun ensureBackupFolder() {
         runCatching {
             rpc("files/create_folder_v2", JSONObject().put("path", "/backup").put("autorename", false))
+        }.onSuccess {
+            Timber.tag("DropboxBackup").i("Backup folder /backup ready")
+        }.onFailure {
+            Timber.tag("DropboxBackup").w(it, "Could not make backup folder /backup, upload will try anyway")
         }
     }
 
@@ -113,7 +118,11 @@ internal class DropboxCloud(private val session: OAuthSession) : BackupCloud {
                 .post(body)
                 .build()
         }
-        if (!reply.ok) throw CloudException(problemOf(reply.code, reply.body))
+        if (!reply.ok) {
+            // the raw answer, so a failed upload says exactly which step and why instead of just NotFound
+            Timber.tag("DropboxBackup").w("Dropbox $path failed: HTTP ${reply.code}, body: ${reply.body}")
+            throw CloudException(problemOf(reply.code, reply.body))
+        }
         return reply.body
     }
 

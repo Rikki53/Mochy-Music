@@ -21,6 +21,16 @@
     <string name="backup_disconnect_desc">Stop backing up to %1$s. Backups already there stay.</string>
     <string name="backup_connected_toast">Connected. Your backups go to %1$s now.</string>
 
+    <!-- local backup: a file on this phone, no cloud needed -->
+    <string name="backup_group_local">On this phone</string>
+    <string name="backup_local_now">Back up now</string>
+    <string name="backup_local_now_desc">Save a backup file on this phone</string>
+    <string name="backup_local_restore_title">Restore from a file</string>
+    <string name="backup_local_restore_desc">Bring your library, stats and settings back from a backup file</string>
+    <string name="backup_local_restore_confirm_title">Restore this backup?</string>
+    <string name="backup_local_restore_confirm_message">Your library, stats and settings are swapped for the ones in this file, then ChordWave restarts. Downloaded songs stay as they are.</string>
+    <string name="backup_local_restore_confirm_action">Restore and restart</string>
+
     <!-- backing up and restoring -->
     <string name="backup_group_backups">Backups</string>
     <string name="backup_now">Back up now</string>
