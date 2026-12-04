@@ -40,9 +40,9 @@ jobs:
 
       - name: Write release keystore from secret
         run: |
-          mkdir -p keystore
-          echo "${{ secrets.KEYSTORE_BASE64 }}" | base64 -d > keystore/release.keystore
-          ls -l keystore/release.keystore
+          mkdir -p app/keystore
+          echo "${{ secrets.KEYSTORE_BASE64 }}" | base64 -d > app/keystore/release.keystore
+          ls -l app/keystore/release.keystore
 
       - name: Build Release APK
         env:
