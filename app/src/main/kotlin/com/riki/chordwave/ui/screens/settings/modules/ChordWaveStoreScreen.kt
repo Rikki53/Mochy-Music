@@ -279,8 +279,8 @@ fun ChordWaveStoreScreen(navController: NavController, viewModel: ModulesViewMod
             navController.navigate(modulStoreDetailRoute(module.id))
         }
     }
-    val openFeed = remember(open, byId) { { feedModule: FeedModule -> byId[feedModule.id]?.let(open) } }
-    val act = remember(downloads, byId) { { feedModule: FeedModule -> byId[feedModule.id]?.let { downloads.start(it) } } }
+    val openFeed: (FeedModule) -> Unit = remember(open, byId) { { feedModule: FeedModule -> byId[feedModule.id]?.let(open) } }
+    val act: (FeedModule) -> Unit = remember(downloads, byId) { { feedModule: FeedModule -> byId[feedModule.id]?.let { downloads.start(it) } } }
     val fetchingId = downloads.states.entries.firstOrNull { it.value is StoreDownload.Running || it.value is StoreDownload.Checking }?.key
 
     Box(Modifier.fillMaxSize().background(Color.Black), contentAlignment = Alignment.TopCenter) {
