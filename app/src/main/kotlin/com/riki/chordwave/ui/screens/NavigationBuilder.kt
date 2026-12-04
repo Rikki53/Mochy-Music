@@ -116,7 +116,7 @@ import kotlinx.coroutines.withContext
 import java.time.LocalDateTime
 import java.util.UUID
 
-private val CoverRoutes = listOf("album/", "local_playlist/", "online_playlist/", "auto_playlist/", "module_store/")
+private val CoverRoutes = listOf("album/", "local_playlist/", "online_playlist/", "auto_playlist/", "module_store/", "modul_store/")
 
 private fun String?.opensFromCover(): Boolean = this != null && CoverRoutes.any { startsWith(it) }
 
@@ -566,8 +566,24 @@ fun NavGraphBuilder.navigationBuilder(
     composable(com.riki.chordwave.ui.screens.settings.modules.ModulesRoute) {
         com.riki.chordwave.ui.screens.settings.modules.ModulesScreen(navController = navController)
     }
-    composable(com.riki.chordwave.ui.screens.settings.modules.ModulStoreRoute) {
+    // a store card grows into its module's page like a playlist's cover, and the store recedes behind it
+    coverSourceComposable(com.riki.chordwave.ui.screens.settings.modules.ModulStoreRoute) {
         com.riki.chordwave.ui.screens.settings.modules.ChordWaveStoreScreen(navController = navController)
+    }
+    composable(
+        route = com.riki.chordwave.ui.screens.settings.modules.ModulStoreDetailRoutePattern,
+        arguments = listOf(navArgument("id") { type = NavType.StringType }),
+        enterTransition = { fadeIn(tween(300)) },
+        popExitTransition = {
+            scaleOut(animationSpec = tween(260), targetScale = 0.82f, transformOrigin = TransformOrigin(0.5f, 0.22f)) + fadeOut(tween(180))
+        },
+    ) { entry ->
+        CompositionLocalProvider(LocalNavAnimatedContentScope provides this) {
+            com.riki.chordwave.ui.screens.settings.modules.ChordWaveStoreDetailScreen(
+                navController = navController,
+                id = entry.arguments?.getString("id").orEmpty(),
+            )
+        }
     }
     // a module's card grows into its store page like a playlist's cover, and the store recedes behind it
     coverSourceComposable(com.riki.chordwave.ui.screens.settings.modules.ModuleBrowserRoute) {

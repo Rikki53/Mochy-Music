@@ -97,10 +97,10 @@ import java.util.Locale
 const val ModuleStoreRoutePattern = "module_store/{post}"
 fun moduleStoreRoute(post: String) = "module_store/$post"
 
-private val StoreBannerHeight = 330.dp
+internal val StoreBannerHeight = 330.dp
 // how far the icon row climbs into the banner's faded bottom
-private val HeaderOverlap = 118.dp
-private val StorePageMaxWidth = 760.dp
+internal val HeaderOverlap = 118.dp
+internal val StorePageMaxWidth = 760.dp
 // the page's own cards: a light glass over whatever colour the banner gave the page
 private val PageCard = Color.White.copy(alpha = 0.16f)
 private val PageInk = Color.White.copy(alpha = 0.88f)
@@ -210,7 +210,7 @@ fun ModuleStoreScreen(navController: NavController, post: String, viewModel: Mod
 
 /** the banner with a progressive blur along its bottom like home's hero, melting into the page below */
 @Composable
-private fun StoreBannerArt(picture: String?) {
+internal fun StoreBannerArt(picture: String?) {
     val recorded = rememberGraphicsLayer()
     val blur = rememberElementBlurAvailable()
     // high quality on android 13+ grows the blur toward the bottom in one pass; a faded fixed blur bloomed around bright parts
@@ -252,7 +252,7 @@ private fun StoreBannerArt(picture: String?) {
 
 /** icon, name and maker, with the round button that gets it, or takes it out again, at the end */
 @Composable
-private fun StoreHeader(module: FeedModule, action: BrowserAction, fetching: Boolean, onAction: () -> Unit, onRemove: () -> Unit) {
+internal fun StoreHeader(module: FeedModule, action: BrowserAction, fetching: Boolean, onAction: () -> Unit, onRemove: () -> Unit) {
     Row(verticalAlignment = Alignment.CenterVertically) {
         ModuleLogo(module.moduleId ?: module.id, module.name, size = 96, art = module.icon, corner = 0.26f, fromStore = true)
         Spacer(Modifier.width(16.dp))
@@ -276,7 +276,7 @@ private fun StoreHeader(module: FeedModule, action: BrowserAction, fetching: Boo
 
 /** a newer copy than the one that's in: from which version to which when both are known, with the button that brings it in */
 @Composable
-private fun UpdateNotice(module: FeedModule, installed: String?, fetching: Boolean, onUpdate: () -> Unit) {
+internal fun UpdateNotice(module: FeedModule, installed: String?, fetching: Boolean, onUpdate: () -> Unit) {
     Row(
         Modifier.fillMaxWidth().clip(CardShape).background(PageCard).padding(start = 20.dp, end = 14.dp, top = 14.dp, bottom = 14.dp),
         verticalAlignment = Alignment.CenterVertically,
@@ -332,7 +332,7 @@ private fun GetButton(action: BrowserAction, fetching: Boolean, onClick: () -> U
 
 // flairs | size | how it's added | date updated, split by thin lines, each part only when there's something to say
 @Composable
-private fun StoreFacts(module: FeedModule) {
+internal fun StoreFacts(module: FeedModule) {
     val context = LocalContext.current
     val size = remember(module.size) { module.size?.let { Formatter.formatShortFileSize(context, it) } }
     val date = remember(module.updated) { module.updated?.let { DayMonthYear.format(Date(it)) } }
@@ -431,7 +431,7 @@ private fun PackRow(item: PackItem, action: BrowserAction, fetching: Boolean, on
 
 // what the maker wrote, with discord's bold, links, emoji and the rest kept
 @Composable
-private fun AboutCard(module: FeedModule) {
+internal fun AboutCard(module: FeedModule) {
     Column(Modifier.fillMaxWidth().clip(CardShape).background(PageCard).padding(horizontal = 22.dp, vertical = 18.dp)) {
         Text(stringResource(R.string.module_store_about), color = Color.White, fontFamily = InterFontFamily, fontWeight = FontWeight.Bold, fontSize = 21.sp, letterSpacing = (-0.5).sp)
         Spacer(Modifier.height(6.dp))
@@ -445,7 +445,7 @@ private fun AboutCard(module: FeedModule) {
 
 /** the maker's screenshots, tall and side by side; bigger on a tablet */
 @Composable
-private fun StorePreviews(module: FeedModule, column: Modifier, wide: Boolean) {
+internal fun StorePreviews(module: FeedModule, column: Modifier, wide: Boolean) {
     val width: Dp = if (wide) 220.dp else 170.dp
     Text(stringResource(R.string.module_store_previews), color = Color.White, fontFamily = InterFontFamily, fontWeight = FontWeight.Bold, fontSize = 21.sp, letterSpacing = (-0.5).sp, modifier = column)
     Spacer(Modifier.height(12.dp))

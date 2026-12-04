@@ -1,110 +1,166 @@
-// settings -> modules -> modul store: chordwave's own catalog in mochy's module store dress (black page, grey cards, banner melting into the card, white get pill), downloaded with progress, hash-checked, then handed to the same installer every other module gets
+// settings -> modules -> modul store: chordwave's own catalog dressed exactly like mochy's module store (top picks under the focused pick's glow, the updates row, categories with their sticky chips and search, and a card per module), with the catalog read live from the admin page's file instead of mochy's feed
 
 package com.riki.chordwave.ui.screens.settings.modules
 
+import android.content.Context
 import android.net.Uri
+import androidx.activity.compose.BackHandler
+import androidx.compose.animation.core.FastOutSlowInEasing
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
-import androidx.compose.foundation.clickable
-import androidx.compose.foundation.pager.HorizontalPager
-import androidx.compose.foundation.pager.rememberPagerState
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.asPaddingValues
-import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
-import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.CircularProgressIndicator
-import androidx.compose.material3.Icon
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateMapOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.min
 import androidx.compose.ui.unit.sp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.navigation.NavController
-import coil3.compose.AsyncImage
 import com.riki.chordwave.R
 import com.riki.chordwave.modules.ChordWaveStoreCatalog
+import com.riki.chordwave.modules.ModuleRegistry.LinkCheck
 import com.riki.chordwave.modules.StoreModule
-import com.riki.chordwave.ui.component.ActionPromptDialog
+import com.riki.chordwave.modules.browser.FeedInstall
+import com.riki.chordwave.modules.browser.FeedKind
+import com.riki.chordwave.modules.browser.FeedModule
+import com.riki.chordwave.ui.component.GlassState
 import com.riki.chordwave.ui.component.LocalZoomOutOverlayState
+import com.riki.chordwave.ui.component.PopupSheetState
+import com.riki.chordwave.ui.component.glassRoot
 import com.riki.chordwave.ui.theme.InterFontFamily
 import com.riki.chordwave.ui.utils.stableStatusBars
 import com.riki.chordwave.viewmodels.ModulesViewModel
+import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.launch
+import java.text.SimpleDateFormat
 import java.util.Locale
 
 const val ModulStoreRoute = "modul_store"
+const val ModulStoreDetailRoutePattern = "modul_store/{id}"
+fun modulStoreDetailRoute(id: String) = "modul_store/${Uri.encode(id)}"
 
-// the banner's foot turns into the card's grey over this short stretch, like the mochy store's cards
-private val BannerCut = 30.dp
-private val BannerCutBrush = Brush.verticalGradient(0f to Color.Transparent, 0.4f to BrowserCard.copy(alpha = 0.55f), 1f to BrowserCard)
-private const val ListBannerRatio = 2f
-// the same red as removing a module on its own page
-private val RemoveFill = Color(0x33FF453A)
-private val RemoveInk = Color(0xFFFF8A80)
-private val InstalledPill = Color(0xFF5C5C5C)
+// where the list hands its module to the detail page, so opening one never waits on the catalog again
+internal const val StoreModuleHandKey = "store_module"
 
-private sealed interface StoreDownload {
+// on a tablet the store stays this wide in the middle, so cards don't stretch edge to edge
+private val StoreMaxWidth = 1100.dp
+// the next top pick peeks in from the right so it's clear there's more to swipe to
+private val FeaturedPeek = 72.dp
+private val FeaturedGap = 17.dp
+private val FeaturedMaxWidth = 420.dp
+// the catalog has no chart of its own; its newest modules stand in as the top picks
+private const val TopPicksCount = 10
+
+private val StoreDatePatterns = listOf(
+    "yyyy-MM-dd'T'HH:mm:ss.SSSXXX",
+    "yyyy-MM-dd'T'HH:mm:ssXXX",
+    "yyyy-MM-dd'T'HH:mm:ss.SSS",
+    "yyyy-MM-dd'T'HH:mm:ss",
+    "yyyy-MM-dd HH:mm:ss",
+    "yyyy-MM-dd",
+)
+
+private fun storeDateMillis(raw: String): Long? {
+    val text = raw.trim().takeIf { it.isNotEmpty() } ?: return null
+    for (pattern in StoreDatePatterns) {
+        val parsed = runCatching {
+            SimpleDateFormat(pattern, Locale.ROOT).apply { isLenient = false }.parse(text)?.time
+        }.getOrNull()
+        if (parsed != null) return parsed
+    }
+    return null
+}
+
+/**
+ * one catalog entry in the shape mochy's store pieces draw. the catalog carries no maker, tags or icon of
+ * its own: the maker line stays out, the flairs stay out, and the first screenshot stands in as icon and banner.
+ * [installedEntryId] is the installed module this entry became, so the store's own added/update logic finds it.
+ */
+internal fun StoreModule.asFeedModule(installedEntryId: String?): FeedModule = FeedModule(
+    id = id,
+    name = title,
+    moduleId = installedEntryId,
+    version = version.takeIf { it.isNotBlank() },
+    author = null,
+    description = description,
+    blurb = description,
+    kind = FeedKind.Other,
+    tags = emptyList(),
+    paid = false,
+    locked = false,
+    icon = screenshotUrl,
+    banner = screenshotUrl,
+    previews = screenshotUrls,
+    install = FeedInstall.Zip,
+    pack = emptyList(),
+    size = sizeBytes.takeIf { it > 0 },
+    updated = storeDateMillis(updatedAt) ?: storeDateMillis(uploadedAt),
+    link = null,
+    postUrl = "",
+)
+
+internal sealed interface StoreDownload {
     data object Idle : StoreDownload
     data class Running(val progress: Float) : StoreDownload
     data object Checking : StoreDownload
     data class Failed(val message: String) : StoreDownload
 }
 
-@Composable
-fun ChordWaveStoreScreen(navController: NavController, viewModel: ModulesViewModel = hiltViewModel()) {
-    val context = LocalContext.current
-    val overlay = LocalZoomOutOverlayState.current
-    val scope = rememberCoroutineScope()
-    val entries by viewModel.entries.collectAsState()
-    var catalog by remember { mutableStateOf<Result<List<StoreModule>>?>(null) }
-    var reloadTick by remember { mutableStateOf(0) }
-    val downloads = remember { mutableStateMapOf<String, StoreDownload>() }
-    var removing by remember { mutableStateOf<StoreModule?>(null) }
-    val statusTop = WindowInsets.stableStatusBars.asPaddingValues().calculateTopPadding()
+/** downloads with progress and the hash check, then the same checked sheet every other module gets; one per store page, shared by its cards */
+internal class StoreDownloadState(
+    private val viewModel: ModulesViewModel,
+    private val navController: NavController,
+    private val overlay: PopupSheetState,
+    private val context: Context,
+    private val scope: CoroutineScope,
+) {
+    val states = mutableStateMapOf<String, StoreDownload>()
 
-    LaunchedEffect(reloadTick) { catalog = viewModel.storeCatalog() }
+    fun fetching(id: String): Boolean = states[id] is StoreDownload.Running || states[id] is StoreDownload.Checking
 
-    fun download(module: StoreModule) {
-        if (downloads[module.id] is StoreDownload.Running) return
-        downloads[module.id] = StoreDownload.Running(0f)
+    fun start(module: StoreModule) {
+        if (states[module.id] is StoreDownload.Running) return
+        states[module.id] = StoreDownload.Running(0f)
         scope.launch {
             val file = viewModel.downloadStoreModule(module) { progress ->
-                downloads[module.id] = StoreDownload.Running(progress)
+                states[module.id] = StoreDownload.Running(progress)
             }.getOrElse { error ->
-                downloads[module.id] = StoreDownload.Failed(
+                states[module.id] = StoreDownload.Failed(
                     context.getString(
                         if (error is ChordWaveStoreCatalog.HashMismatchException) R.string.modul_store_hash_mismatch
                         else R.string.modul_store_download_failed
@@ -112,232 +168,220 @@ fun ChordWaveStoreScreen(navController: NavController, viewModel: ModulesViewMod
                 )
                 return@launch
             }
-            downloads[module.id] = StoreDownload.Checking
+            states[module.id] = StoreDownload.Checking
             when (val checked = viewModel.checkZip(Uri.fromFile(file))) {
-                is com.riki.chordwave.modules.ModuleRegistry.LinkCheck.Ready -> {
-                    downloads[module.id] = StoreDownload.Idle
+                is LinkCheck.Ready -> {
+                    states[module.id] = StoreDownload.Idle
                     overlay.showAddCheckedSheet(checked, viewModel) { moduleId ->
                         viewModel.rememberStoreInstall(module.id, moduleId)
                         navController.navigate(moduleRoute(moduleId))
                     }
                 }
-                else -> downloads[module.id] = StoreDownload.Failed(
+                else -> states[module.id] = StoreDownload.Failed(
                     linkProblem(context, checked) ?: context.getString(R.string.modul_store_download_failed)
                 )
             }
         }
     }
+}
 
-    Box(Modifier.fillMaxSize().background(Color.Black)) {
-        Column(
-            Modifier
-                .fillMaxSize()
-                .verticalScroll(rememberScrollState())
-                .padding(horizontal = StorePadding),
-        ) {
-            // room for the floating back button, like the mochy store's content top
-            Spacer(Modifier.height(statusTop + 66.dp))
-            BrowserSectionTitle(stringResource(R.string.modul_store_title))
-            Spacer(Modifier.height(6.dp))
-            Text(
-                stringResource(R.string.modul_store_subtitle),
-                color = BrowserSoft, fontFamily = InterFontFamily, fontSize = 14.sp, lineHeight = 20.sp,
-            )
-            Spacer(Modifier.height(22.dp))
-            val result = catalog
-            val modules = result?.getOrNull()
-            when {
-                result == null -> repeat(3) {
-                    BrowserBoneCard(Modifier.padding(vertical = 7.dp))
-                }
-                modules == null -> {
-                    Text(stringResource(R.string.modul_store_error), color = BrowserSoft, fontFamily = InterFontFamily, fontSize = 14.sp, lineHeight = 20.sp)
-                    Spacer(Modifier.height(14.dp))
-                    StorePill(text = stringResource(R.string.modul_store_retry), bright = true, fetching = false) { reloadTick++ }
-                }
-                modules.isEmpty() -> Text(
-                    stringResource(R.string.modul_store_empty),
-                    color = BrowserSoft, fontFamily = InterFontFamily, fontSize = 14.sp, lineHeight = 20.sp,
-                )
-                else -> modules.forEach { module ->
-                    val installedId = viewModel.storeInstalledId(module.id)
-                    StoreCard(
-                        module = module,
-                        installed = installedId != null,
-                        download = downloads[module.id] ?: StoreDownload.Idle,
-                        onDownload = { download(module) },
-                        onRemove = { removing = module },
-                    )
-                    Spacer(Modifier.height(14.dp))
-                }
-            }
-            Spacer(Modifier.height(140.dp))
-        }
-        BackButton(onClick = { navController.navigateUp() })
-    }
-
-    removing?.let { module ->
-        ActionPromptDialog(
-            title = stringResource(R.string.module_remove_title, module.title),
-            onDismiss = { removing = null },
-            onCancel = { removing = null },
-            onConfirm = {
-                viewModel.storeInstalledId(module.id)?.let { viewModel.remove(it) }
-                viewModel.forgetStoreInstall(module.id)
-                removing = null
-            },
-        ) {
-            Text(stringResource(R.string.module_remove_body), fontFamily = InterFontFamily, fontSize = 14.sp, lineHeight = 20.sp)
-        }
+@Composable
+internal fun rememberStoreDownloads(viewModel: ModulesViewModel, navController: NavController): StoreDownloadState {
+    val context = LocalContext.current
+    val overlay = LocalZoomOutOverlayState.current
+    val scope = rememberCoroutineScope()
+    return remember(viewModel, navController, overlay, context, scope) {
+        StoreDownloadState(viewModel, navController, overlay, context, scope)
     }
 }
 
-/** one module in the list: its screenshot banner cut into the card's grey, then its icon, name, description, facts and the get pill */
+/** the download's progress under a card or a page header: a bar while it comes down, a line while it's checked, the reason when it fails */
 @Composable
-private fun StoreCard(
-    module: StoreModule,
-    installed: Boolean,
-    download: StoreDownload,
-    onDownload: () -> Unit,
-    onRemove: () -> Unit,
-) {
-    Column(
-        Modifier
-            .fillMaxWidth()
-            .clip(RoundedCornerShape(CardRadius))
-            .background(BrowserCard),
-    ) {
-        if (module.screenshotUrls.isNotEmpty()) {
-            StoreBannerGallery(module.screenshotUrls)
+internal fun StoreDownloadProgress(state: StoreDownload, modifier: Modifier = Modifier) {
+    when (state) {
+        is StoreDownload.Running -> Column(modifier) {
+            LinearProgressIndicator(progress = { state.progress }, color = Color.White, trackColor = Color.White.copy(alpha = 0.2f), modifier = Modifier.fillMaxWidth())
+            Spacer(Modifier.height(6.dp))
+            Text(stringResource(R.string.modul_store_downloading), color = BrowserSoft, fontFamily = InterFontFamily, fontSize = 12.sp)
         }
-        Row(
-            Modifier.padding(start = 13.dp, end = 18.dp, top = if (module.screenshotUrl != null) 4.dp else 10.dp, bottom = 10.dp),
-            verticalAlignment = Alignment.CenterVertically,
-        ) {
-            ModuleLogo(module.id, module.title, size = 49, art = module.screenshotUrl, corner = 0.23f, fromStore = true)
-            Spacer(Modifier.width(12.dp))
-            Column(Modifier.weight(1f)) {
-                Text(module.title, color = Color.White, fontFamily = InterFontFamily, fontWeight = FontWeight.Bold, fontSize = 15.sp, letterSpacing = (-0.3).sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
-                if (module.description.isNotBlank()) {
-                    Text(module.description, color = BrowserSoft, fontFamily = InterFontFamily, fontWeight = FontWeight.Medium, fontSize = 12.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
-                }
-                val factsContext = LocalContext.current
-                val facts = listOfNotNull(
-                    module.version.takeIf { it.isNotBlank() },
-                    module.sizeBytes.takeIf { it > 0 }?.let { android.text.format.Formatter.formatShortFileSize(factsContext, it) },
-                )
-                if (facts.isNotEmpty()) {
-                    Text(facts.joinToString(" · "), color = BrowserSoft, fontFamily = InterFontFamily, fontWeight = FontWeight.Medium, fontSize = 10.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
-                }
-            }
-            Spacer(Modifier.width(6.dp))
-            when {
-                installed -> Row(verticalAlignment = Alignment.CenterVertically) {
-                    StoreCardPill(text = stringResource(R.string.modul_store_installed), installed = true, fetching = false, onClick = null)
-                    Spacer(Modifier.width(8.dp))
-                    Box(
-                        Modifier.size(28.dp).clip(CircleShape).background(RemoveFill).clickable(onClick = onRemove),
-                        contentAlignment = Alignment.Center,
-                    ) {
-                        Icon(painterResource(R.drawable.delete), stringResource(R.string.modul_store_remove), tint = RemoveInk, modifier = Modifier.size(14.dp))
+        StoreDownload.Checking -> Text(
+            stringResource(R.string.modul_store_checking),
+            color = BrowserSoft, fontFamily = InterFontFamily, fontSize = 12.sp, modifier = modifier,
+        )
+        is StoreDownload.Failed -> Text(
+            state.message,
+            color = Color(0xFFFF8A80), fontFamily = InterFontFamily, fontSize = 12.sp, lineHeight = 16.sp, modifier = modifier,
+        )
+        StoreDownload.Idle -> Unit
+    }
+}
+
+// the catalog has no categories of its own; its one chip is every module there is, and the search reads name and words
+private fun List<FeedModule>.matchingStore(query: String, category: String?, chip: String): List<FeedModule> {
+    val words = query.trim().lowercase().split(Regex("\\s+")).filter { it.isNotBlank() }
+    return filter { module ->
+        val fits = category == null || category == chip
+        val text = "${module.name} ${module.blurb}".lowercase()
+        fits && words.all { it in text }
+    }
+}
+
+@Composable
+fun ChordWaveStoreScreen(navController: NavController, viewModel: ModulesViewModel = hiltViewModel()) {
+    val entries by viewModel.entries.collectAsState()
+    var catalog by remember { mutableStateOf<Result<List<StoreModule>>?>(null) }
+    var reloadTick by remember { mutableStateOf(0) }
+    var query by rememberSaveable { mutableStateOf("") }
+    var category by rememberSaveable { mutableStateOf<String?>(null) }
+    var searching by rememberSaveable { mutableStateOf(false) }
+    val downloads = rememberStoreDownloads(viewModel, navController)
+    val list = rememberLazyListState()
+    val picks = rememberLazyListState()
+    val glass = remember { GlassState() }
+    val statusTop = WindowInsets.stableStatusBars.asPaddingValues().calculateTopPadding()
+    val pageWidth = min(LocalConfiguration.current.screenWidthDp.dp, StoreMaxWidth)
+    val columns = when {
+        pageWidth >= 900.dp -> 3
+        pageWidth >= 600.dp -> 2
+        else -> 1
+    }
+    val modules = catalog?.getOrNull()
+    val added = remember(entries) { addedModules(entries) }
+    val feed = remember(modules, entries) { modules.orEmpty().map { it.asFeedModule(viewModel.storeInstalledId(it.id)) } }
+    val byId = remember(modules) { modules.orEmpty().associateBy { it.id } }
+    val topPicks = remember(feed) { feed.sortedByDescending { it.updated ?: Long.MIN_VALUE }.take(TopPicksCount) }
+    val chip = stringResource(R.string.modul_store_chip)
+    val filtered = remember(feed, query, category, chip) { feed.matchingStore(query, category, chip) }
+    val rows = remember(filtered, columns) { filtered.chunked(columns) }
+    val pending = remember(feed, entries, added) { pendingUpdates(feed, entries, added).filter { it.post != null } }
+    val featuredWidth = min(pageWidth - StorePadding - FeaturedPeek, FeaturedMaxWidth)
+    val halfPick = with(LocalDensity.current) { ((featuredWidth + FeaturedGap) / 2).toPx() }
+    val focused by remember(picks, halfPick) {
+        derivedStateOf { picks.firstVisibleItemIndex + if (picks.firstVisibleItemScrollOffset > halfPick) 1 else 0 }
+    }
+    val glow = topPicks.getOrNull(focused)?.let { it.banner ?: it.icon }
+    // the chips' slot follows the top picks' title and row, the updates row, and the categories title
+    val chipsIndex = (if (topPicks.isEmpty()) 0 else 2) + (if (pending.isEmpty()) 0 else 1) + 1
+    val stick = rememberStick(list, chipsIndex, statusTop)
+    val veil = rememberVeil(list)
+    val searchShown = animateFloatAsState(if (searching) 1f else 0f, tween(300, easing = FastOutSlowInEasing), label = "search")
+    val closeSearch = {
+        query = ""
+        searching = false
+    }
+    BackHandler(enabled = searching) { closeSearch() }
+
+    LaunchedEffect(reloadTick) { catalog = viewModel.storeCatalog() }
+
+    val open = remember(navController) {
+        { module: StoreModule ->
+            navController.currentBackStackEntry?.savedStateHandle?.set(StoreModuleHandKey, module)
+            navController.navigate(modulStoreDetailRoute(module.id))
+        }
+    }
+    val openFeed = remember(open, byId) { { feedModule: FeedModule -> byId[feedModule.id]?.let(open) } }
+    val act = remember(downloads, byId) { { feedModule: FeedModule -> byId[feedModule.id]?.let { downloads.start(it) } } }
+    val fetchingId = downloads.states.entries.firstOrNull { it.value is StoreDownload.Running || it.value is StoreDownload.Checking }?.key
+
+    Box(Modifier.fillMaxSize().background(Color.Black), contentAlignment = Alignment.TopCenter) {
+        if (modules != null) TopPicksGlow(glow, list)
+        Box(Modifier.fillMaxSize().widthIn(max = StoreMaxWidth)) {
+            LazyColumn(
+                state = list,
+                modifier = Modifier.fillMaxSize().glassRoot(glass, isActive = { veil.value > 0f }),
+                contentPadding = PaddingValues(top = storeContentTop(statusTop), bottom = 140.dp),
+            ) {
+                when {
+                    catalog == null -> items(3, key = { "bone$it" }, contentType = { "bone" }) {
+                        BrowserBoneCard(Modifier.padding(horizontal = StorePadding, vertical = 7.dp))
+                    }
+                    modules == null -> item(key = "note", contentType = "note") {
+                        BrowserNote(
+                            title = null,
+                            body = stringResource(R.string.modul_store_error),
+                            modifier = Modifier.padding(horizontal = StorePadding),
+                            primary = stringResource(R.string.modul_store_retry),
+                            onPrimary = { reloadTick++ },
+                        )
+                    }
+                    modules.isEmpty() -> item(key = "note", contentType = "note") {
+                        BrowserNote(null, stringResource(R.string.modul_store_empty), Modifier.padding(horizontal = StorePadding))
+                    }
+                    else -> {
+                        if (topPicks.isNotEmpty()) {
+                            item(key = "best-title", contentType = "title") {
+                                BrowserSectionTitle(stringResource(R.string.module_store_best), Modifier.padding(start = StorePadding, end = StorePadding, bottom = 16.dp))
+                            }
+                            item(key = "best", contentType = "best") {
+                                TopPicks(topPicks, picks, featuredWidth, added, fetchingId, openFeed, act)
+                            }
+                        }
+                        if (pending.isNotEmpty()) {
+                            item(key = "updates", contentType = "updates") {
+                                UpdatesRow(
+                                    pending,
+                                    onClick = { pending.firstOrNull()?.post?.let(openFeed) },
+                                    modifier = Modifier.padding(start = StorePadding, end = StorePadding, bottom = 26.dp),
+                                )
+                            }
+                        }
+                        item(key = CategoriesKey, contentType = "title") {
+                            Box(
+                                Modifier
+                                    .fillMaxWidth()
+                                    .height(StoreTitleHeight)
+                                    .padding(horizontal = StorePadding)
+                                    .graphicsLayer { alpha = 1f - searchShown.value * (1f - stick.value) },
+                                contentAlignment = Alignment.CenterStart,
+                            ) {
+                                BrowserSectionTitle(stringResource(R.string.module_store_categories), Modifier.padding(end = StoreButton + 12.dp))
+                            }
+                        }
+                        // the chips themselves float over this gap, so they can stick under the bar once it reaches it
+                        item(key = ChipsKey, contentType = "chips") { Spacer(Modifier.height(StoreChipsHeight + 18.dp)) }
+                        if (rows.isEmpty()) {
+                            item(key = "nothing", contentType = "note") {
+                                BrowserNote(null, stringResource(R.string.module_browser_nothing), Modifier.padding(horizontal = StorePadding))
+                            }
+                        }
+                        items(rows, key = { "row-${it.first().id}" }, contentType = { "row" }) { row ->
+                            Row(Modifier.padding(horizontal = StorePadding, vertical = 7.dp), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                                row.forEach { module ->
+                                    Column(Modifier.weight(1f)) {
+                                        BrowserModuleCard(module, actionFor(module, added), fetchingId == module.id, openFeed, act, Modifier.fillMaxWidth())
+                                        val state = downloads.states[module.id] ?: StoreDownload.Idle
+                                        if (state != StoreDownload.Idle) {
+                                            Spacer(Modifier.height(8.dp))
+                                            StoreDownloadProgress(state, Modifier.padding(horizontal = 4.dp))
+                                        }
+                                    }
+                                }
+                                repeat(columns - row.size) { Spacer(Modifier.weight(1f)) }
+                            }
+                        }
                     }
                 }
-                download is StoreDownload.Running || download is StoreDownload.Checking ->
-                    StoreCardPill(text = stringResource(R.string.modul_store_download), installed = false, fetching = true, onClick = null)
-                else -> StoreCardPill(text = stringResource(R.string.modul_store_download), installed = false, fetching = false, onClick = onDownload)
             }
-        }
-        when (download) {
-            is StoreDownload.Running -> Column(Modifier.padding(start = 13.dp, end = 18.dp, bottom = 12.dp)) {
-                LinearProgressIndicator(progress = { download.progress }, color = Color.White, trackColor = Color.White.copy(alpha = 0.2f), modifier = Modifier.fillMaxWidth())
-                Spacer(Modifier.height(6.dp))
-                Text(stringResource(R.string.modul_store_downloading), color = BrowserSoft, fontFamily = InterFontFamily, fontSize = 12.sp)
-            }
-            is StoreDownload.Checking -> Text(
-                stringResource(R.string.modul_store_checking),
-                color = BrowserSoft, fontFamily = InterFontFamily, fontSize = 12.sp,
-                modifier = Modifier.padding(start = 13.dp, end = 18.dp, bottom = 12.dp),
+            StoreChrome(
+                statusTop = statusTop,
+                person = null,
+                glass = glass,
+                list = list,
+                chipsIndex = chipsIndex,
+                veil = veil,
+                stick = stick,
+                searchShown = searchShown,
+                showStore = modules != null,
+                categories = listOf(chip),
+                category = category,
+                onCategory = { category = it },
+                searching = searching,
+                query = query,
+                onQuery = { query = it },
+                onSearch = { searching = true },
+                onCloseSearch = closeSearch,
+                onBack = { navController.navigateUp() },
             )
-            is StoreDownload.Failed -> Text(
-                download.message,
-                color = RemoveInk, fontFamily = InterFontFamily, fontSize = 12.sp, lineHeight = 16.sp,
-                modifier = Modifier.padding(start = 13.dp, end = 18.dp, bottom = 12.dp),
-            )
-            StoreDownload.Idle -> Unit
-        }
-    }
-}
-
-/** a module's screenshots as its card banner: one image plain, several as a swipeable gallery with page dots over the melting foot */
-@Composable
-private fun StoreBannerGallery(shots: List<String>) {
-    Box(Modifier.fillMaxWidth().aspectRatio(ListBannerRatio)) {
-        if (shots.size == 1) {
-            AsyncImage(model = shots[0], contentDescription = null, contentScale = ContentScale.Crop, modifier = Modifier.fillMaxSize())
-            Box(Modifier.align(Alignment.BottomCenter).fillMaxWidth().height(BannerCut).background(BannerCutBrush))
-        } else {
-            val pagerState = rememberPagerState(pageCount = { shots.size })
-            HorizontalPager(state = pagerState, modifier = Modifier.fillMaxSize()) { page ->
-                AsyncImage(model = shots[page], contentDescription = null, contentScale = ContentScale.Crop, modifier = Modifier.fillMaxSize())
-            }
-            Box(Modifier.align(Alignment.BottomCenter).fillMaxWidth().height(BannerCut).background(BannerCutBrush))
-            Row(
-                Modifier.align(Alignment.BottomCenter).padding(bottom = 8.dp),
-                horizontalArrangement = androidx.compose.foundation.layout.Arrangement.spacedBy(5.dp),
-            ) {
-                shots.indices.forEach { index ->
-                    Box(
-                        Modifier
-                            .size(if (index == pagerState.currentPage) 7.dp else 5.dp)
-                            .clip(CircleShape)
-                            .background(if (index == pagerState.currentPage) Color.White else Color.White.copy(alpha = 0.45f))
-                    )
-                }
-            }
-        }
-    }
-}
-
-/** the card's small pill, drawn 20dp tall like mochy's store cards but taking taps a little around it: grey for get, quieter once it's in, a spinner while it works */
-@Composable
-private fun StoreCardPill(text: String, installed: Boolean, fetching: Boolean, onClick: (() -> Unit)?) {
-    val fill = if (installed) Color(0xFF3A3A3A) else Color(0xFF5C5C5C)
-    val ink = if (installed) BrowserSoft else Color.White.copy(alpha = 0.85f)
-    Box(
-        Modifier
-            .clip(RoundedCornerShape(14.dp))
-            .then(if (onClick != null) Modifier.clickable(enabled = !fetching, onClick = onClick) else Modifier)
-            .padding(vertical = 10.dp, horizontal = 4.dp),
-    ) {
-        Box(
-            Modifier.height(20.dp).widthIn(min = 49.dp).clip(RoundedCornerShape(10.dp)).background(fill).padding(horizontal = 12.dp),
-            contentAlignment = Alignment.Center,
-        ) {
-            if (fetching) {
-                CircularProgressIndicator(color = ink, strokeWidth = 1.5.dp, modifier = Modifier.size(11.dp))
-            } else {
-                Text(text, color = ink, fontFamily = InterFontFamily, fontWeight = FontWeight.Bold, fontSize = 10.sp, maxLines = 1)
-            }
-        }
-    }
-}
-
-/** the store's pill: white with black words for what it can do, grey once it's in, a spinner while it works */
-@Composable
-private fun StorePill(text: String, bright: Boolean, fetching: Boolean, onClick: (() -> Unit)?) {
-    Box(
-        modifier = Modifier
-            .height(40.dp)
-            .clip(RoundedCornerShape(20.dp))
-            .background(if (bright) Color.White else InstalledPill)
-            .then(if (onClick != null) Modifier.clickable(enabled = !fetching, onClick = onClick) else Modifier)
-            .padding(horizontal = 18.dp),
-        contentAlignment = Alignment.Center,
-    ) {
-        if (fetching) {
-            CircularProgressIndicator(color = Color.Black, strokeWidth = 2.dp, modifier = Modifier.size(16.dp))
-        } else {
-            Text(text, color = if (bright) Color.Black else Color.White.copy(alpha = 0.8f), fontFamily = InterFontFamily, fontWeight = FontWeight.Bold, fontSize = 13.sp)
         }
     }
 }

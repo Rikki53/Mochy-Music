@@ -30,6 +30,8 @@ data class StoreModule(
     /** hex sha256 of the zip, checked before the module is handed to the installer */
     val sha256: String,
     val uploadedAt: String,
+    /** when the entry last changed on the admin page, empty while it never has */
+    val updatedAt: String,
 ) {
     /** the first screenshot, used for the card's logo art */
     val screenshotUrl: String? get() = screenshotUrls.firstOrNull()
@@ -68,6 +70,7 @@ class ChordWaveStoreCatalog @Inject constructor(
                     sizeBytes = item.optLong("size_bytes"),
                     sha256 = item.optString("sha256").lowercase(),
                     uploadedAt = item.optString("uploaded_at"),
+                    updatedAt = item.optString("updated_at"),
                 )
             }
         }

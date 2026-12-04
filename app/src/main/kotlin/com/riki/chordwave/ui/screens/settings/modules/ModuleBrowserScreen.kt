@@ -304,7 +304,7 @@ private fun LazyListScope.storeItems(
 }
 
 @Composable
-private fun TopPicks(chart: List<FeedModule>, state: LazyListState, cardWidth: Dp, added: AddedModules, fetching: String?, onOpen: (FeedModule) -> Unit, onAction: (FeedModule) -> Unit) {
+internal fun TopPicks(chart: List<FeedModule>, state: LazyListState, cardWidth: Dp, added: AddedModules, fetching: String?, onOpen: (FeedModule) -> Unit, onAction: (FeedModule) -> Unit) {
     LazyRow(
         state = state,
         flingBehavior = rememberSnapFlingBehavior(state, SnapPosition.Start),
@@ -320,7 +320,7 @@ private fun TopPicks(chart: List<FeedModule>, state: LazyListState, cardWidth: D
 // the focused pick's banner blurred far out and darkened, glowing behind the top of the store; it fades to the next pick
 // as the row is swiped, and drifts up and away as the list scrolls, read in the layer so scrolling never recomposes
 @Composable
-private fun TopPicksGlow(banner: String?, list: LazyListState) {
+internal fun TopPicksGlow(banner: String?, list: LazyListState) {
     val context = LocalContext.current
     Crossfade(
         targetState = banner,
