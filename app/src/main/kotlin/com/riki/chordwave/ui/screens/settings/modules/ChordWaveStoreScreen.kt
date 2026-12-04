@@ -111,8 +111,9 @@ private fun storeDateMillis(raw: String): Long? {
 }
 
 /**
- * one catalog entry in the shape mochy's store pieces draw. the catalog carries no maker, tags or icon of
- * its own: the maker line stays out, the flairs stay out, and the first screenshot stands in as icon and banner.
+ * one catalog entry in the shape mochy's store pieces draw. the catalog carries no maker of its own, so the
+ * maker line stays out; its icon picture stands as the module's icon while it lists one, else the first
+ * screenshot does, and its category becomes the module's one tag (the store's chips and the page's flairs).
  * [installedEntryId] is the installed module this entry became, so the store's own added/update logic finds it.
  */
 internal fun StoreModule.asFeedModule(installedEntryId: String?): FeedModule = FeedModule(
@@ -124,10 +125,10 @@ internal fun StoreModule.asFeedModule(installedEntryId: String?): FeedModule = F
     description = description,
     blurb = description,
     kind = FeedKind.Other,
-    tags = emptyList(),
+    tags = listOfNotNull(category.takeIf { it.isNotBlank() }),
     paid = false,
     locked = false,
-    icon = screenshotUrl,
+    icon = iconUrl ?: screenshotUrl,
     banner = screenshotUrl,
     // the previews row keys its pictures by url, so the same shot twice would clash
     previews = screenshotUrls.distinct(),
@@ -221,12 +222,12 @@ internal fun StoreDownloadProgress(state: StoreDownload, modifier: Modifier = Mo
     }
 }
 
-// the catalog has no categories of its own; its one chip is every module there is, and the search reads name and words
-private fun List<FeedModule>.matchingStore(query: String, category: String?, chip: String): List<FeedModule> {
+// a null category is every module there is; a picked one keeps only its own shelf, and the search reads name, words and shelf
+private fun List<FeedModule>.matchingStore(query: String, category: String?): List<FeedModule> {
     val words = query.trim().lowercase().split(Regex("\\s+")).filter { it.isNotBlank() }
     return filter { module ->
-        val fits = category == null || category == chip
-        val text = "${module.name} ${module.blurb}".lowercase()
+        val fits = category == null || category in module.tags
+        val text = "${module.name} ${module.blurb} ${module.tags.joinToString(" ")}".lowercase()
         fits && words.all { it in text }
     }
 }
@@ -255,8 +256,11 @@ fun ChordWaveStoreScreen(navController: NavController, viewModel: ModulesViewMod
     val feed = remember(modules, entries) { modules.orEmpty().map { it.asFeedModule(viewModel.storeInstalledId(it.id)) } }
     val byId = remember(modules) { modules.orEmpty().associateBy { it.id } }
     val topPicks = remember(feed) { feed.sortedByDescending { it.updated ?: Long.MIN_VALUE }.take(TopPicksCount) }
-    val chip = stringResource(R.string.modul_store_chip)
-    val filtered = remember(feed, query, category, chip) { feed.matchingStore(query, category, chip) }
+    // the shelves the catalog actually uses, in the order they first appear; none while no module carries one
+    val categories = remember(feed) { feed.flatMap { it.tags }.distinct() }
+    // a shelf picked before a reload can be gone from the new catalog; it falls back to all rather than an empty page
+    val activeCategory = category?.takeIf { it in categories }
+    val filtered = remember(feed, query, activeCategory) { feed.matchingStore(query, activeCategory) }
     val rows = remember(filtered, columns) { filtered.chunked(columns) }
     val pending = remember(feed, entries, added) { pendingUpdates(feed, entries, added).filter { it.post != null } }
     val featuredWidth = min(pageWidth - StorePadding - FeaturedPeek, FeaturedMaxWidth)
@@ -377,8 +381,8 @@ fun ChordWaveStoreScreen(navController: NavController, viewModel: ModulesViewMod
                 stick = stick,
                 searchShown = searchShown,
                 showStore = modules != null,
-                categories = listOf(chip),
-                category = category,
+                categories = categories,
+                category = activeCategory,
                 onCategory = { category = it },
                 searching = searching,
                 query = query,

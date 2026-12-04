@@ -26,6 +26,10 @@ data class StoreModule(
     val fileUrl: String,
     /** absolute https links to its screenshots, shown as a swipeable gallery on its card; empty when the catalog lists none */
     val screenshotUrls: List<String>,
+    /** absolute https link to the module's own icon picture, null while the catalog lists none (the first screenshot stands in) */
+    val iconUrl: String?,
+    /** the shelf the owner put it on from the admin page, empty while it has none */
+    val category: String,
     val sizeBytes: Long,
     /** hex sha256 of the zip, checked before the module is handed to the installer */
     val sha256: String,
@@ -67,6 +71,8 @@ class ChordWaveStoreCatalog @Inject constructor(
                     version = item.optString("version"),
                     fileUrl = resolve(file),
                     screenshotUrls = screenshotsOf(item),
+                    iconUrl = item.optString("icon").takeIf { it.isNotBlank() }?.let(::resolve),
+                    category = item.optString("category").trim(),
                     sizeBytes = item.optLong("size_bytes"),
                     sha256 = item.optString("sha256").lowercase(),
                     uploadedAt = item.optString("uploaded_at"),
