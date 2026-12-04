@@ -25,7 +25,9 @@ import com.riki.chordwave.module.ServerProblem
 import com.riki.chordwave.module.StreamDrm
 import com.riki.chordwave.module.TrackQuery
 import com.riki.chordwave.modules.CatalogModule
+import com.riki.chordwave.modules.ChordWaveStoreCatalog
 import com.riki.chordwave.modules.ModuleCatalog
+import com.riki.chordwave.modules.StoreModule
 import com.riki.chordwave.modules.ModuleRegistry
 import com.riki.chordwave.modules.SourceModules
 import com.music.innertube.YouTube
@@ -49,6 +51,7 @@ class ModulesViewModel @Inject constructor(
     private val modules: SourceModules,
     private val registry: ModuleRegistry,
     private val moduleCatalog: ModuleCatalog,
+    private val storeCatalog: ChordWaveStoreCatalog,
 ) : ViewModel() {
 
     val entries = modules.entries
@@ -363,6 +366,27 @@ class ModulesViewModel @Inject constructor(
     }
 
     suspend fun catalog(): Result<List<CatalogModule>> = moduleCatalog.load()
+
+    /** chordwave's own store catalog, published from the admin page */
+    suspend fun storeCatalog(): Result<List<StoreModule>> = storeCatalog.load()
+
+    /** downloads a store module's zip (sha256 checked on the way), ready for [checkZip] */
+    suspend fun downloadStoreModule(module: StoreModule, onProgress: (Float) -> Unit): Result<java.io.File> =
+        storeCatalog.download(module, onProgress)
+
+    // which installed module each store entry became, so the store can show it as installed and offer to remove it
+    private val storePrefs by lazy { context.getSharedPreferences("chordwave_store", android.content.Context.MODE_PRIVATE) }
+
+    fun storeInstalledId(storeId: String): String? =
+        storePrefs.getString("installed_$storeId", null)?.takeIf { id -> entries.value.any { it.id == id } }
+
+    fun rememberStoreInstall(storeId: String, moduleId: String) {
+        storePrefs.edit().putString("installed_$storeId", moduleId).apply()
+    }
+
+    fun forgetStoreInstall(storeId: String) {
+        storePrefs.edit().remove("installed_$storeId").apply()
+    }
 
     /** everything the module adds, tried with [track]: its song (with the license and a real decode), its lyrics, its song info */
     fun runTest(id: String, track: TrackQuery) {

@@ -327,4 +327,19 @@
     <string name="skin_surface_btn_slot">S%1$d</string>
     <string name="skin_surface_fullscreen">Fullscreen</string>
     <string name="skin_surface_fullscreen_exit">Exit fullscreen</string>
+    <string name="modul_store_title">Modul Store</string>
+    <string name="modul_store_subtitle">Unduh modul resmi ChordWave — sekali ketuk, langsung terpasang.</string>
+    <string name="modul_store_entry_desc">Jelajahi &amp; unduh modul ChordWave</string>
+    <string name="modul_store_empty">Belum ada modul di store. Modul yang diunggah akan muncul di sini.</string>
+    <string name="modul_store_error">Gagal memuat katalog. Periksa koneksi internetmu.</string>
+    <string name="modul_store_retry">Coba lagi</string>
+    <string name="modul_store_download">Unduh</string>
+    <string name="modul_store_downloading">Mengunduh…</string>
+    <string name="modul_store_checking">Memeriksa modul…</string>
+    <string name="modul_store_installed">Terpasang</string>
+    <string name="modul_store_remove">Hapus</string>
+    <string name="modul_store_version">Versi %1$s</string>
+    <string name="modul_store_size">%1$s MB</string>
+    <string name="modul_store_hash_mismatch">File tidak cocok (hash berbeda). Unduhan dibatalkan demi keamanan.</string>
+    <string name="modul_store_download_failed">Unduhan gagal. Coba lagi.</string>
 </resources>

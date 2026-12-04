@@ -566,6 +566,9 @@ fun NavGraphBuilder.navigationBuilder(
     composable(com.riki.chordwave.ui.screens.settings.modules.ModulesRoute) {
         com.riki.chordwave.ui.screens.settings.modules.ModulesScreen(navController = navController)
     }
+    composable(com.riki.chordwave.ui.screens.settings.modules.ModulStoreRoute) {
+        com.riki.chordwave.ui.screens.settings.modules.ChordWaveStoreScreen(navController = navController)
+    }
     // a module's card grows into its store page like a playlist's cover, and the store recedes behind it
     coverSourceComposable(com.riki.chordwave.ui.screens.settings.modules.ModuleBrowserRoute) {
         com.riki.chordwave.ui.screens.settings.modules.ModuleBrowserScreen(navController = navController)
