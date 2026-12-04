@@ -74,8 +74,12 @@ const val ModulStoreRoute = "modul_store"
 const val ModulStoreDetailRoutePattern = "modul_store/{id}"
 fun modulStoreDetailRoute(id: String) = "modul_store/${Uri.encode(id)}"
 
-// where the list hands its module to the detail page, so opening one never waits on the catalog again
-internal const val StoreModuleHandKey = "store_module"
+// where the list hands its module to the detail page, so opening one never waits on the catalog again.
+// in memory only: saved state can't hold a StoreModule (it isn't parcelable) and throws on the tap,
+// so after a process death the page reads the catalog again by id instead
+internal object StoreModuleHand {
+    var module: StoreModule? = null
+}
 
 // on a tablet the store stays this wide in the middle, so cards don't stretch edge to edge
 private val StoreMaxWidth = 1100.dp
@@ -125,7 +129,8 @@ internal fun StoreModule.asFeedModule(installedEntryId: String?): FeedModule = F
     locked = false,
     icon = screenshotUrl,
     banner = screenshotUrl,
-    previews = screenshotUrls,
+    // the previews row keys its pictures by url, so the same shot twice would clash
+    previews = screenshotUrls.distinct(),
     install = FeedInstall.Zip,
     pack = emptyList(),
     size = sizeBytes.takeIf { it > 0 },
@@ -275,7 +280,7 @@ fun ChordWaveStoreScreen(navController: NavController, viewModel: ModulesViewMod
 
     val open = remember(navController) {
         { module: StoreModule ->
-            navController.currentBackStackEntry?.savedStateHandle?.set(StoreModuleHandKey, module)
+            StoreModuleHand.module = module
             navController.navigate(modulStoreDetailRoute(module.id))
         }
     }

@@ -33,7 +33,6 @@ import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.navigation.NavController
 import com.riki.chordwave.LocalPlayerAwareWindowInsets
 import com.riki.chordwave.R
-import com.riki.chordwave.modules.StoreModule
 import com.riki.chordwave.ui.component.ActionPromptDialog
 import com.riki.chordwave.ui.component.ScrollAwayCover
 import com.riki.chordwave.ui.component.containerTransformTarget
@@ -42,12 +41,12 @@ import com.riki.chordwave.ui.theme.InterFontFamily
 import com.riki.chordwave.ui.utils.isWideLayout
 import com.riki.chordwave.viewmodels.ModulesViewModel
 
-/** the list hands its module over in the back stack, so the page opens on it at once; after a process death it reads the catalog again by [id] */
+/** the list hands its module over in memory, so the page opens on it at once; after a process death it reads the catalog again by [id] */
 @Composable
 fun ChordWaveStoreDetailScreen(navController: NavController, id: String, viewModel: ModulesViewModel = hiltViewModel()) {
     val entries by viewModel.entries.collectAsState()
     val handed = remember(id) {
-        navController.previousBackStackEntry?.savedStateHandle?.get<StoreModule>(StoreModuleHandKey)?.takeIf { it.id == id }
+        StoreModuleHand.module?.takeIf { it.id == id }
     }
     var module by remember(id) { mutableStateOf(handed) }
     var gone by remember(id) { mutableStateOf(false) }
