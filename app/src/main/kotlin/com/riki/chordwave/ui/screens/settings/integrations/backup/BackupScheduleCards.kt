@@ -1,26 +1,15 @@
-// the backup page's two cards: back up on a schedule and how often, then how many backups the cloud keeps
+// the backup page's schedule, in the same grouped style as the rest of the page:
+// back up on a schedule and how often, then how many backups the cloud keeps
 
 package com.riki.chordwave.ui.screens.settings.integrations.backup
 
-import androidx.annotation.DrawableRes
-import androidx.compose.animation.AnimatedVisibility
-import androidx.compose.foundation.background
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
@@ -32,9 +21,11 @@ import com.riki.chordwave.constants.CloudBackupAutoKey
 import com.riki.chordwave.constants.CloudBackupEveryMinutesKey
 import com.riki.chordwave.constants.CloudBackupKeepKey
 import com.riki.chordwave.ui.component.AppSwitch
+import com.riki.chordwave.ui.component.SettingsGroup
+import com.riki.chordwave.ui.component.SettingsGroupStyle
+import com.riki.chordwave.ui.component.SettingsItem
+import com.riki.chordwave.ui.screens.settings.ValueTitle
 import com.riki.chordwave.ui.screens.settings.storage.StepSlider
-import com.riki.chordwave.ui.screens.settings.storage.StorageCard
-import com.riki.chordwave.ui.screens.settings.storage.StorageCardColumn
 import com.riki.chordwave.ui.screens.settings.storage.StorageMuted
 import com.riki.chordwave.ui.screens.settings.storage.storageText
 import com.riki.chordwave.utils.rememberPreference
@@ -50,66 +41,67 @@ internal fun BackupScheduleCards(connected: Boolean) {
     val (keep, onKeepChange) = rememberPreference(CloudBackupKeepKey, CloudBackupSchedule.DefaultKeep)
     val scheduled = auto && connected
 
-    StorageCardColumn {
-        CardHeader(icon = R.drawable.update, title = stringResource(R.string.backup_auto_title)) {
-            AppSwitch(checked = scheduled, onCheckedChange = onAutoChange, enabled = connected)
-        }
-        Text(
-            stringResource(R.string.backup_auto_desc),
-            style = storageText(13f, FontWeight.Medium, StorageMuted, -0.2f),
-            modifier = Modifier.padding(top = 8.dp),
-        )
-        AnimatedVisibility(visible = scheduled) {
-            Column {
-                Spacer(Modifier.height(18.dp))
-                ValueRow(stringResource(R.string.backup_every), everyLabel(everyMinutes))
-                Spacer(Modifier.height(12.dp))
-                StepSlider(steps = CloudBackupSchedule.EveryMinutesSteps, value = everyMinutes, onValueChange = onEveryMinutesChange)
-                EndLabels(everyLabel(CloudBackupSchedule.EveryMinutesSteps.first()), everyLabel(CloudBackupSchedule.EveryMinutesSteps.last()))
-            }
-        }
-    }
-    Spacer(Modifier.height(12.dp))
-    StorageCardColumn {
-        CardHeader(icon = R.drawable.history, title = stringResource(R.string.backup_keep)) {
-            Text(pluralStringResource(R.plurals.backup_keep_count, keep, keep), style = storageText(15f, FontWeight.Bold))
-        }
-        Spacer(Modifier.height(12.dp))
-        StepSlider(steps = CloudBackupSchedule.KeepSteps, value = keep, onValueChange = onKeepChange)
-        EndLabels(CloudBackupSchedule.KeepSteps.first().toString(), CloudBackupSchedule.KeepSteps.last().toString())
-        Text(
-            stringResource(R.string.backup_keep_note),
-            style = storageText(13f, FontWeight.Medium, StorageMuted, -0.2f),
-            modifier = Modifier.padding(top = 12.dp),
-        )
-    }
-}
-
-// the same header the storage page's cache card has: a small light disc with the icon, the title, then whatever sits on the right
-@Composable
-private fun CardHeader(@DrawableRes icon: Int, title: String, trailing: @Composable () -> Unit) {
-    Row(verticalAlignment = Alignment.CenterVertically) {
-        Box(
-            contentAlignment = Alignment.Center,
-            modifier = Modifier
-                .size(26.dp)
-                .clip(CircleShape)
-                .background(Color(0xFFDADADA)),
-        ) {
-            Icon(painterResource(icon), contentDescription = null, tint = StorageCard, modifier = Modifier.size(16.dp))
-        }
-        Spacer(Modifier.width(12.dp))
-        Text(title, style = storageText(15f, FontWeight.SemiBold), modifier = Modifier.weight(1f))
-        trailing()
-    }
-}
-
-@Composable
-private fun ValueRow(label: String, value: String) {
-    Row(verticalAlignment = Alignment.CenterVertically) {
-        Text(label, style = storageText(14f, FontWeight.Medium, StorageMuted, -0.2f), modifier = Modifier.weight(1f))
-        Text(value, style = storageText(15f, FontWeight.Bold))
-    }
+    SettingsGroup(
+        title = stringResource(R.string.backup_group_schedule),
+        style = SettingsGroupStyle.Grouped,
+        items = listOf(
+            SettingsItem(
+                title = { Text(stringResource(R.string.backup_auto_title)) },
+                highlightKey = "Back up automatically",
+                searchText = stringResource(R.string.backup_auto_title),
+                descriptionText = stringResource(R.string.backup_auto_desc),
+                icon = painterResource(R.drawable.update),
+                iconShape = CircleShape,
+                onClick = { if (connected) onAutoChange(!scheduled) },
+                trailingContent = {
+                    AppSwitch(checked = scheduled, onCheckedChange = onAutoChange, enabled = connected)
+                },
+            ),
+            SettingsItem(
+                title = { ValueTitle(stringResource(R.string.backup_every), everyLabel(everyMinutes)) },
+                highlightKey = "How often",
+                searchText = stringResource(R.string.backup_every),
+                description = {
+                    Column {
+                        StepSlider(
+                            steps = CloudBackupSchedule.EveryMinutesSteps,
+                            value = everyMinutes,
+                            onValueChange = onEveryMinutesChange,
+                            modifier = Modifier.padding(top = 8.dp),
+                        )
+                        EndLabels(everyLabel(CloudBackupSchedule.EveryMinutesSteps.first()), everyLabel(CloudBackupSchedule.EveryMinutesSteps.last()))
+                    }
+                },
+                icon = painterResource(R.drawable.timer),
+                iconShape = CircleShape,
+                isVisible = scheduled,
+                isSubOption = true,
+            ),
+            SettingsItem(
+                title = { ValueTitle(stringResource(R.string.backup_keep), pluralStringResource(R.plurals.backup_keep_count, keep, keep)) },
+                highlightKey = "Keep in the cloud",
+                searchText = stringResource(R.string.backup_keep),
+                description = {
+                    Column {
+                        StepSlider(
+                            steps = CloudBackupSchedule.KeepSteps,
+                            value = keep,
+                            onValueChange = onKeepChange,
+                            modifier = Modifier.padding(top = 8.dp),
+                        )
+                        EndLabels(CloudBackupSchedule.KeepSteps.first().toString(), CloudBackupSchedule.KeepSteps.last().toString())
+                        Text(
+                            stringResource(R.string.backup_keep_note),
+                            style = storageText(13f, FontWeight.Medium, StorageMuted, -0.2f),
+                            modifier = Modifier.padding(top = 12.dp),
+                        )
+                    }
+                },
+                icon = painterResource(R.drawable.history),
+                iconShape = CircleShape,
+            ),
+        ),
+    )
 }
 
 @Composable

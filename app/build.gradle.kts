@@ -28,8 +28,8 @@ extensions.configure<ApplicationExtension> {
         applicationId = "com.riki.chordwave"
         minSdk = 24
         targetSdk = 37
-        versionCode = 101
-        versionName = "1.5.39"
+        versionCode = 102
+        versionName = "1.5.40"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         vectorDrawables.useSupportLibrary = true

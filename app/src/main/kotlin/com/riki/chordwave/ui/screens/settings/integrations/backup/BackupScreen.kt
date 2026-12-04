@@ -189,21 +189,22 @@ fun BackupScreen(
         CloudGroup(
             account = account,
             login = login,
+            step = step,
             isConfigured = viewModel::isConfigured,
             onSignIn = ::signIn,
             onDisconnect = viewModel::disconnect,
+            onBackUp = viewModel::backUpNow,
+            onRestore = ::openRestore,
+            lastProblemText = account?.lastProblem?.takeIf { step == CloudBackupStep.Idle }?.let {
+                stringResource(R.string.backup_last_failed, viewModel.messageOf(it))
+            },
         )
         Spacer(Modifier.height(16.dp))
-        BackupsGroup(account = account, step = step, onBackUp = viewModel::backUpNow, onRestore = ::openRestore, onExportLog = ::exportLog)
-        account?.lastProblem?.takeIf { step == CloudBackupStep.Idle }?.let { problem ->
-            Text(
-                stringResource(R.string.backup_last_failed, viewModel.messageOf(problem)),
-                style = storageText(13f, FontWeight.Medium, StorageDanger, -0.2f),
-                modifier = Modifier.padding(start = 4.dp, end = 4.dp, top = 8.dp),
-            )
-        }
-        Spacer(Modifier.height(16.dp))
         BackupScheduleCards(connected = account != null)
+        if (BuildConfig.DEBUG) {
+            Spacer(Modifier.height(16.dp))
+            DeveloperBackupGroup(onExportLog = ::exportLog)
+        }
         Spacer(Modifier.height(140.dp))
     }
 }
@@ -222,7 +223,7 @@ private fun LocalBackupGroup(
                 title = { Text(stringResource(R.string.backup_local_now)) },
                 highlightKey = "Back up now local",
                 descriptionText = stringResource(R.string.backup_local_now_desc),
-                icon = painterResource(R.drawable.backup),
+                icon = painterResource(R.drawable.storage),
                 iconShape = CircleShape,
                 onClick = onBackUp,
             ),
@@ -238,15 +239,29 @@ private fun LocalBackupGroup(
     )
 }
 
-/** a row per cloud, the connected one ticked, and a way to disconnect */
+/** one cloud group: where the backup goes, the account, and what to do with it — no second group for the same cloud */
 @Composable
 private fun CloudGroup(
     account: CloudAccount?,
     login: CloudLogin,
+    step: CloudBackupStep,
     isConfigured: (CloudKind) -> Boolean,
     onSignIn: (CloudKind) -> Unit,
     onDisconnect: () -> Unit,
+    onBackUp: () -> Unit,
+    onRestore: () -> Unit,
+    lastProblemText: String?,
 ) {
+    val resting = step == CloudBackupStep.Idle
+    val status = stepText(step) ?: when {
+        account == null -> stringResource(R.string.backup_connect_first)
+        account.lastBackupAt > 0 -> stringResource(
+            R.string.backup_last,
+            DateUtils.getRelativeTimeSpanString(account.lastBackupAt, System.currentTimeMillis(), DateUtils.MINUTE_IN_MILLIS).toString(),
+            formatSize(account.lastBackupBytes),
+        )
+        else -> stringResource(R.string.backup_never)
+    }
     val clouds = ShownClouds.map { kind ->
         val connected = account?.kind == kind
         val configured = isConfigured(kind)
@@ -289,11 +304,39 @@ private fun CloudGroup(
             onClick = onDisconnect,
         )
     }
+    val actions = listOf(
+        SettingsItem(
+            title = { Text(stringResource(R.string.backup_now)) },
+            highlightKey = "Back up to cloud",
+            descriptionText = status,
+            icon = painterResource(R.drawable.cloud),
+            iconShape = CircleShape,
+            enabled = account != null && resting,
+            onClick = onBackUp,
+        ),
+        SettingsItem(
+            title = { Text(stringResource(R.string.backup_restore_title)) },
+            highlightKey = "Restore a backup",
+            descriptionText = stringResource(R.string.backup_restore_desc),
+            icon = painterResource(R.drawable.cloud),
+            iconShape = CircleShape,
+            enabled = account != null && resting,
+            onClick = onRestore,
+        ),
+    )
     SettingsGroup(
         title = stringResource(R.string.backup_group_where),
         style = SettingsGroupStyle.Grouped,
-        items = clouds + listOfNotNull(disconnect),
+        items = clouds + listOfNotNull(disconnect) + actions,
     )
+    // the notes belong to this group, so they sit right under its card instead of floating between groups
+    lastProblemText?.let {
+        Text(
+            it,
+            style = storageText(13f, FontWeight.Medium, StorageDanger, -0.2f),
+            modifier = Modifier.padding(start = 4.dp, end = 4.dp, top = 8.dp),
+        )
+    }
     // dropbox's app is still in development mode, so new sign-ins can stop; someone already connected keeps working
     if (account?.kind != CloudKind.Dropbox && isConfigured(CloudKind.Dropbox)) {
         Text(
@@ -304,57 +347,23 @@ private fun CloudGroup(
     }
 }
 
-/** back up now, with how the last one went or how far this one is, and restore */
+/** dev builds only: the log file is only written in debug builds, so this row lives on its own instead of mixed in with the backup actions */
 @Composable
-private fun BackupsGroup(
-    account: CloudAccount?,
-    step: CloudBackupStep,
-    onBackUp: () -> Unit,
-    onRestore: () -> Unit,
+private fun DeveloperBackupGroup(
     onExportLog: () -> Unit,
 ) {
-    val resting = step == CloudBackupStep.Idle
-    val status = stepText(step) ?: when {
-        account == null -> stringResource(R.string.backup_connect_first)
-        account.lastBackupAt > 0 -> stringResource(
-            R.string.backup_last,
-            DateUtils.getRelativeTimeSpanString(account.lastBackupAt, System.currentTimeMillis(), DateUtils.MINUTE_IN_MILLIS).toString(),
-            formatSize(account.lastBackupBytes),
-        )
-        else -> stringResource(R.string.backup_never)
-    }
     SettingsGroup(
-        title = stringResource(R.string.backup_group_backups),
+        title = stringResource(R.string.backup_group_developer),
         style = SettingsGroupStyle.Grouped,
         items = listOf(
             SettingsItem(
-                title = { Text(stringResource(R.string.backup_now)) },
-                highlightKey = "Back up now",
-                descriptionText = status,
-                icon = painterResource(R.drawable.backup),
-                iconShape = CircleShape,
-                enabled = account != null && resting,
-                onClick = onBackUp,
-            ),
-            SettingsItem(
-                title = { Text(stringResource(R.string.backup_restore_title)) },
-                highlightKey = "Restore a backup",
-                descriptionText = stringResource(R.string.backup_restore_desc),
-                icon = painterResource(R.drawable.restore),
-                iconShape = CircleShape,
-                enabled = account != null && resting,
-                onClick = onRestore,
-            ),
-        ) + listOfNotNull(
-            // dev builds only: the log file is only written in debug builds
-            if (BuildConfig.DEBUG) SettingsItem(
                 title = { Text(stringResource(R.string.backup_export_log)) },
                 highlightKey = "Export log",
                 descriptionText = stringResource(R.string.backup_export_log_desc),
                 icon = painterResource(R.drawable.share),
                 iconShape = CircleShape,
                 onClick = onExportLog,
-            ) else null,
+            ),
         ),
     )
 }
