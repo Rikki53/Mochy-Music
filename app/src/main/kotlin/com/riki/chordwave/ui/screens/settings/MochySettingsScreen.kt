@@ -56,6 +56,7 @@ import com.riki.chordwave.R
 import com.riki.chordwave.modules.skin.ActiveSkin
 import com.riki.chordwave.ui.screens.devices.showDeviceIntegration
 import com.riki.chordwave.ui.screens.settings.integrations.IntegrationsRoute
+import com.riki.chordwave.ui.screens.settings.modules.ModulStoreRoute
 import com.riki.chordwave.constants.InnerTubeCookieKey
 import com.riki.chordwave.constants.ProfilePicUriKey
 import com.riki.chordwave.ui.component.GlassState
@@ -238,6 +239,13 @@ fun MochySettingsScreen(navController: NavController, pane: SettingsPane? = null
                         .graphicsLayer { alpha = contentAlpha }
                 ) {
                     RecommendedCard(recommendations = recommendations, open = open)
+
+                    // chordwave's own module store, at the door mochy puts its store on
+                    Spacer(modifier = Modifier.height(14.dp))
+                    ModuleStoreCard(
+                        onClick = { navController.navigate(ModulStoreRoute) },
+                        modifier = Modifier.padding(horizontal = 20.dp),
+                    )
 
                     Spacer(modifier = Modifier.height(18.dp))
 

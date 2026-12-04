@@ -282,6 +282,12 @@ fun ChordWaveStoreScreen(navController: NavController, viewModel: ModulesViewMod
 
     LaunchedEffect(reloadTick) { catalog = viewModel.storeCatalog() }
 
+    // coming back to the page (or the app) re-reads the catalog, so modules and shelves uploaded
+    // from the admin page while the store sat open show up without leaving and re-entering
+    androidx.lifecycle.compose.LifecycleEventEffect(androidx.lifecycle.Lifecycle.Event.ON_RESUME) {
+        if (catalog != null) reloadTick++
+    }
+
     val open = remember(navController) {
         { module: StoreModule ->
             StoreModuleHand.module = module

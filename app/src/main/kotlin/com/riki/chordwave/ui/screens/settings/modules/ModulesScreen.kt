@@ -94,8 +94,6 @@ fun ModulesScreen(navController: NavController, viewModel: ModulesViewModel = hi
             sortingSources = false
         }
         ThirdPartyCard { context.openDevUrl(ModuleDocsUrl) }
-        Spacer(Modifier.height(14.dp))
-        ModulStoreCard { navController.navigate(ModulStoreRoute) }
         Spacer(Modifier.height(22.dp))
         Box(Modifier.fillMaxWidth().padding(horizontal = 2.dp).height(1.dp).background(Color.White.copy(alpha = 0.28f)))
         Spacer(Modifier.height(28.dp))
@@ -147,34 +145,6 @@ fun ModulesScreen(navController: NavController, viewModel: ModulesViewModel = hi
             },
         ) {
             Text(stringResource(R.string.module_remove_body), fontFamily = InterFontFamily, fontSize = 14.sp, lineHeight = 20.sp)
-        }
-    }
-}
-
-/** the way into chordwave's own store: the catalog the owner publishes from the admin page */
-@Composable
-private fun ModulStoreCard(onOpen: () -> Unit) {
-    Row(
-        modifier = Modifier
-            .fillMaxWidth()
-            .height(84.dp)
-            .clip(CardShape)
-            .background(LabColors.Card)
-            .clickable(onClick = onOpen),
-        verticalAlignment = Alignment.CenterVertically,
-    ) {
-        Column(Modifier.padding(start = 26.dp, end = 18.dp)) {
-            Text(
-                stringResource(R.string.modul_store_title),
-                fontFamily = InterFontFamily, fontSize = 16.sp, fontWeight = FontWeight.Bold,
-                color = LabColors.Primary,
-            )
-            Spacer(Modifier.height(4.dp))
-            Text(
-                stringResource(R.string.modul_store_entry_desc),
-                fontFamily = InterFontFamily, fontSize = 12.5.sp, lineHeight = 16.sp,
-                color = LabColors.Secondary,
-            )
         }
     }
 }
