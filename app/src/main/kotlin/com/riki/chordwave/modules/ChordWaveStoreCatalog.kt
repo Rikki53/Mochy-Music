@@ -24,13 +24,16 @@ data class StoreModule(
     val version: String,
     /** absolute https link to the module zip */
     val fileUrl: String,
-    /** absolute https link to its screenshot, shown on its card */
-    val screenshotUrl: String?,
+    /** absolute https links to its screenshots, shown as a swipeable gallery on its card; empty when the catalog lists none */
+    val screenshotUrls: List<String>,
     val sizeBytes: Long,
     /** hex sha256 of the zip, checked before the module is handed to the installer */
     val sha256: String,
     val uploadedAt: String,
-)
+) {
+    /** the first screenshot, used for the card's logo art */
+    val screenshotUrl: String? get() = screenshotUrls.firstOrNull()
+}
 
 @Singleton
 class ChordWaveStoreCatalog @Inject constructor(
@@ -61,7 +64,7 @@ class ChordWaveStoreCatalog @Inject constructor(
                     description = item.optString("description"),
                     version = item.optString("version"),
                     fileUrl = resolve(file),
-                    screenshotUrl = item.optString("screenshot").takeIf { it.isNotBlank() }?.let(::resolve),
+                    screenshotUrls = screenshotsOf(item),
                     sizeBytes = item.optLong("size_bytes"),
                     sha256 = item.optString("sha256").lowercase(),
                     uploadedAt = item.optString("uploaded_at"),
@@ -107,6 +110,18 @@ class ChordWaveStoreCatalog @Inject constructor(
     }
 
     class HashMismatchException : IOException("sha256 mismatch")
+
+    /** the entry's screenshots: the `screenshots` array when the catalog lists one, else the older single `screenshot` */
+    private fun screenshotsOf(item: org.json.JSONObject): List<String> {
+        val array = item.optJSONArray("screenshots")
+        if (array != null && array.length() > 0) {
+            val shots = (0 until array.length()).mapNotNull { index ->
+                array.optString(index).takeIf { it.isNotBlank() }?.let(::resolve)
+            }
+            if (shots.isNotEmpty()) return shots
+        }
+        return listOfNotNull(item.optString("screenshot").takeIf { it.isNotBlank() }?.let(::resolve))
+    }
 
     private fun resolve(path: String): String = when {
         path.startsWith("https://") -> path

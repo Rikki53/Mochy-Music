@@ -5,6 +5,8 @@ package com.riki.chordwave.ui.screens.settings.modules
 import android.net.Uri
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.pager.HorizontalPager
+import androidx.compose.foundation.pager.rememberPagerState
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -18,6 +20,7 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -144,8 +147,8 @@ fun ChordWaveStoreScreen(navController: NavController, viewModel: ModulesViewMod
             val result = catalog
             val modules = result?.getOrNull()
             when {
-                result == null -> Box(Modifier.fillMaxWidth().padding(vertical = 32.dp), contentAlignment = Alignment.Center) {
-                    CircularProgressIndicator(color = Color.White)
+                result == null -> repeat(3) {
+                    BrowserBoneCard(Modifier.padding(vertical = 7.dp))
                 }
                 modules == null -> {
                     Text(stringResource(R.string.modul_store_error), color = BrowserSoft, fontFamily = InterFontFamily, fontSize = 14.sp, lineHeight = 20.sp)
@@ -204,11 +207,8 @@ private fun StoreCard(
             .clip(RoundedCornerShape(CardRadius))
             .background(BrowserCard),
     ) {
-        module.screenshotUrl?.let { shot ->
-            Box(Modifier.fillMaxWidth().aspectRatio(ListBannerRatio)) {
-                AsyncImage(model = shot, contentDescription = null, contentScale = ContentScale.Crop, modifier = Modifier.fillMaxSize())
-                Box(Modifier.align(Alignment.BottomCenter).fillMaxWidth().height(BannerCut).background(BannerCutBrush))
-            }
+        if (module.screenshotUrls.isNotEmpty()) {
+            StoreBannerGallery(module.screenshotUrls)
         }
         Row(
             Modifier.padding(start = 13.dp, end = 18.dp, top = if (module.screenshotUrl != null) 4.dp else 10.dp, bottom = 10.dp),
@@ -219,11 +219,12 @@ private fun StoreCard(
             Column(Modifier.weight(1f)) {
                 Text(module.title, color = Color.White, fontFamily = InterFontFamily, fontWeight = FontWeight.Bold, fontSize = 15.sp, letterSpacing = (-0.3).sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
                 if (module.description.isNotBlank()) {
-                    Text(module.description, color = BrowserSoft, fontFamily = InterFontFamily, fontWeight = FontWeight.Medium, fontSize = 12.sp, lineHeight = 16.sp, maxLines = 2, overflow = TextOverflow.Ellipsis)
+                    Text(module.description, color = BrowserSoft, fontFamily = InterFontFamily, fontWeight = FontWeight.Medium, fontSize = 12.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
                 }
+                val factsContext = LocalContext.current
                 val facts = listOfNotNull(
-                    module.version.takeIf { it.isNotBlank() }?.let { stringResource(R.string.modul_store_version, it) },
-                    module.sizeBytes.takeIf { it > 0 }?.let { stringResource(R.string.modul_store_size, String.format(Locale.US, "%.1f", it / 1_000_000.0)) },
+                    module.version.takeIf { it.isNotBlank() },
+                    module.sizeBytes.takeIf { it > 0 }?.let { android.text.format.Formatter.formatShortFileSize(factsContext, it) },
                 )
                 if (facts.isNotEmpty()) {
                     Text(facts.joinToString(" · "), color = BrowserSoft, fontFamily = InterFontFamily, fontWeight = FontWeight.Medium, fontSize = 10.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
@@ -232,18 +233,18 @@ private fun StoreCard(
             Spacer(Modifier.width(6.dp))
             when {
                 installed -> Row(verticalAlignment = Alignment.CenterVertically) {
-                    StorePill(text = stringResource(R.string.modul_store_installed), bright = false, fetching = false, onClick = null)
+                    StoreCardPill(text = stringResource(R.string.modul_store_installed), installed = true, fetching = false, onClick = null)
                     Spacer(Modifier.width(8.dp))
                     Box(
-                        Modifier.size(42.dp).clip(CircleShape).background(RemoveFill).clickable(onClick = onRemove),
+                        Modifier.size(28.dp).clip(CircleShape).background(RemoveFill).clickable(onClick = onRemove),
                         contentAlignment = Alignment.Center,
                     ) {
-                        Icon(painterResource(R.drawable.delete), stringResource(R.string.modul_store_remove), tint = RemoveInk, modifier = Modifier.size(18.dp))
+                        Icon(painterResource(R.drawable.delete), stringResource(R.string.modul_store_remove), tint = RemoveInk, modifier = Modifier.size(14.dp))
                     }
                 }
                 download is StoreDownload.Running || download is StoreDownload.Checking ->
-                    StorePill(text = stringResource(R.string.modul_store_download), bright = true, fetching = true, onClick = null)
-                else -> StorePill(text = stringResource(R.string.modul_store_download), bright = true, fetching = false, onClick = onDownload)
+                    StoreCardPill(text = stringResource(R.string.modul_store_download), installed = false, fetching = true, onClick = null)
+                else -> StoreCardPill(text = stringResource(R.string.modul_store_download), installed = false, fetching = false, onClick = onDownload)
             }
         }
         when (download) {
@@ -263,6 +264,60 @@ private fun StoreCard(
                 modifier = Modifier.padding(start = 13.dp, end = 18.dp, bottom = 12.dp),
             )
             StoreDownload.Idle -> Unit
+        }
+    }
+}
+
+/** a module's screenshots as its card banner: one image plain, several as a swipeable gallery with page dots over the melting foot */
+@Composable
+private fun StoreBannerGallery(shots: List<String>) {
+    Box(Modifier.fillMaxWidth().aspectRatio(ListBannerRatio)) {
+        if (shots.size == 1) {
+            AsyncImage(model = shots[0], contentDescription = null, contentScale = ContentScale.Crop, modifier = Modifier.fillMaxSize())
+            Box(Modifier.align(Alignment.BottomCenter).fillMaxWidth().height(BannerCut).background(BannerCutBrush))
+        } else {
+            val pagerState = rememberPagerState(pageCount = { shots.size })
+            HorizontalPager(state = pagerState, modifier = Modifier.fillMaxSize()) { page ->
+                AsyncImage(model = shots[page], contentDescription = null, contentScale = ContentScale.Crop, modifier = Modifier.fillMaxSize())
+            }
+            Box(Modifier.align(Alignment.BottomCenter).fillMaxWidth().height(BannerCut).background(BannerCutBrush))
+            Row(
+                Modifier.align(Alignment.BottomCenter).padding(bottom = 8.dp),
+                horizontalArrangement = androidx.compose.foundation.layout.Arrangement.spacedBy(5.dp),
+            ) {
+                shots.indices.forEach { index ->
+                    Box(
+                        Modifier
+                            .size(if (index == pagerState.currentPage) 7.dp else 5.dp)
+                            .clip(CircleShape)
+                            .background(if (index == pagerState.currentPage) Color.White else Color.White.copy(alpha = 0.45f))
+                    )
+                }
+            }
+        }
+    }
+}
+
+/** the card's small pill, drawn 20dp tall like mochy's store cards but taking taps a little around it: grey for get, quieter once it's in, a spinner while it works */
+@Composable
+private fun StoreCardPill(text: String, installed: Boolean, fetching: Boolean, onClick: (() -> Unit)?) {
+    val fill = if (installed) Color(0xFF3A3A3A) else Color(0xFF5C5C5C)
+    val ink = if (installed) BrowserSoft else Color.White.copy(alpha = 0.85f)
+    Box(
+        Modifier
+            .clip(RoundedCornerShape(14.dp))
+            .then(if (onClick != null) Modifier.clickable(enabled = !fetching, onClick = onClick) else Modifier)
+            .padding(vertical = 10.dp, horizontal = 4.dp),
+    ) {
+        Box(
+            Modifier.height(20.dp).widthIn(min = 49.dp).clip(RoundedCornerShape(10.dp)).background(fill).padding(horizontal = 12.dp),
+            contentAlignment = Alignment.Center,
+        ) {
+            if (fetching) {
+                CircularProgressIndicator(color = ink, strokeWidth = 1.5.dp, modifier = Modifier.size(11.dp))
+            } else {
+                Text(text, color = ink, fontFamily = InterFontFamily, fontWeight = FontWeight.Bold, fontSize = 10.sp, maxLines = 1)
+            }
         }
     }
 }
