@@ -4,6 +4,10 @@ package com.riki.chordwave.ui.player.share.song
 
 import android.content.Context
 import android.util.Log
+import androidx.compose.animation.animateContentSize
+import androidx.compose.animation.core.Spring
+import androidx.compose.animation.core.animateDpAsState
+import androidx.compose.animation.core.spring
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -24,6 +28,11 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Done
+import androidx.compose.material3.FilterChip
+import androidx.compose.material3.FilterChipDefaults
+import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -346,8 +355,8 @@ private fun QualityPicker(send: SendState, canUltraHd: Boolean, video: Boolean) 
         Caption(stringResource(R.string.song_share_quality))
         labels.forEach { (quality, label) ->
             val on = send.quality == quality
-            // a whatsapp status is 1080p at most, so the 4k chip rests while that preset is picked
-            val enabled = !send.working && (quality != ShareQuality.UltraHd || (canUltraHd && send.preset != ExportPreset.WhatsAppStatus))
+            // the standard preset is 1080p at most, so the 4k chip rests while that preset is picked
+            val enabled = !send.working && (quality != ShareQuality.UltraHd || (canUltraHd && send.preset != ExportPreset.Standard))
             Text(
                 stringResource(label),
                 fontFamily = InterFontFamily,
@@ -366,34 +375,56 @@ private fun QualityPicker(send: SendState, canUltraHd: Boolean, video: Boolean) 
     }
 }
 
-// how the video is tuned: a lean 1080p30 file whatsapp won't mangle, or the smoothest encode for everywhere else
+// how the video is tuned: a lean 1080p30 file every app accepts as-is, or the smoothest encode for everywhere else
 @Composable
 private fun PresetPicker(send: SendState) {
     val labels = listOf(
-        ExportPreset.WhatsAppStatus to R.string.song_share_preset_whatsapp,
+        ExportPreset.Standard to R.string.song_share_preset_standard,
         ExportPreset.HighQuality to R.string.song_share_preset_high,
     )
     Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
         Caption(stringResource(R.string.song_share_preset))
         labels.forEach { (preset, label) ->
             val on = send.preset == preset
-            Text(
-                stringResource(label),
-                fontFamily = InterFontFamily,
-                fontWeight = FontWeight.Bold,
-                fontSize = 12.sp,
-                color = Color.White,
-                modifier = Modifier
-                    .graphicsLayer { alpha = if (send.working) 0.35f else 1f }
-                    .clip(CircleShape)
-                    .background(if (on) MenuRowSurface else Color.Transparent)
-                    .border(1.dp, Color.White.copy(alpha = if (on) 0.5f else 0.15f), CircleShape)
-                    .clickable(remember { MutableInteractionSource() }, indication = RemoteFocus, enabled = !send.working) {
-                        send.preset = preset
-                        // a status tops out at 1080p, so the size follows the preset
-                        if (preset == ExportPreset.WhatsAppStatus) send.quality = ShareQuality.FullHd
+            val cornerRadius by animateDpAsState(
+                targetValue = if (on) 20.dp else 8.dp,
+                animationSpec = spring(
+                    dampingRatio = Spring.DampingRatioMediumBouncy,
+                    stiffness = Spring.StiffnessMedium
+                ),
+                label = "corner_radius"
+            )
+            FilterChip(
+                label = { Text(stringResource(label)) },
+                selected = on,
+                colors = FilterChipDefaults.filterChipColors(
+                    containerColor = MaterialTheme.colorScheme.surfaceContainer,
+                ),
+                onClick = {
+                    send.preset = preset
+                    // the standard preset tops out at 1080p, so the size follows the preset
+                    if (preset == ExportPreset.Standard) send.quality = ShareQuality.FullHd
+                },
+                enabled = !send.working,
+                leadingIcon = if (on) {
+                    {
+                        Icon(
+                            imageVector = Icons.Filled.Done,
+                            contentDescription = null,
+                            modifier = Modifier.size(FilterChipDefaults.IconSize),
+                        )
                     }
-                    .padding(horizontal = 14.dp, vertical = 6.dp),
+                } else {
+                    null
+                },
+                shape = RoundedCornerShape(cornerRadius),
+                border = null,
+                modifier = Modifier.animateContentSize(
+                    animationSpec = spring(
+                        dampingRatio = Spring.DampingRatioMediumBouncy,
+                        stiffness = Spring.StiffnessMedium
+                    )
+                )
             )
         }
     }

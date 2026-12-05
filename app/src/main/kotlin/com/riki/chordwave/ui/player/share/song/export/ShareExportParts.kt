@@ -30,8 +30,8 @@ import kotlin.math.min
 private const val FadeInMs = 250L
 private const val FadeOutMs = 700L
 
-// how a video export is tuned: a WhatsApp status is capped at 1080x1920 and 30 fps by the app itself, so it gets a leaner file; everything else gets the smoothest, sharpest encode the phone can make
-internal enum class ExportPreset { WhatsAppStatus, HighQuality }
+// how a video export is tuned: the standard preset keeps a lean 1080x1920 file at 30 fps that every app accepts as-is; the high preset gets the smoothest, sharpest encode the phone can make
+internal enum class ExportPreset { Standard, HighQuality }
 
 // what this phone's h264 encoders can take; videos encode on their side, so 9:16 is asked as 16:9
 internal object ShareEncoders {
@@ -56,14 +56,14 @@ internal object ShareEncoders {
     fun bestVideoQuality(): ShareQuality = if (canEncode(ShareQuality.UltraHd, 30)) ShareQuality.UltraHd else ShareQuality.FullHd
 
     fun frameRateFor(quality: ShareQuality, preset: ExportPreset): Int = when (preset) {
-        // whatsapp drops anything past 30 fps, so a status never asks for more
-        ExportPreset.WhatsAppStatus -> 30
+        // the standard preset never asks for more than 30 fps, so no app has to drop frames
+        ExportPreset.Standard -> 30
         ExportPreset.HighQuality -> if (canEncode(quality, 60)) 60 else 30
     }
 
     fun bitrateFor(quality: ShareQuality, fps: Int, preset: ExportPreset): Int = when (preset) {
-        // whatsapp re-encodes a status down to a trickle anyway; 10 Mbps keeps the source clean without a huge file
-        ExportPreset.WhatsAppStatus -> 10_000_000
+        // most apps re-encode a shared video down to a trickle anyway; 10 Mbps keeps the source clean without a huge file
+        ExportPreset.Standard -> 10_000_000
         ExportPreset.HighQuality -> when (quality) {
             ShareQuality.UltraHd -> if (fps >= 60) 60_000_000 else 45_000_000
             ShareQuality.FullHd -> if (fps >= 60) 28_000_000 else 20_000_000

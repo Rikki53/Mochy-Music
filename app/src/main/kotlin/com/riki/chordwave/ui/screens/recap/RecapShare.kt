@@ -16,6 +16,10 @@ import android.provider.MediaStore
 import android.util.Log
 import android.view.ViewGroup
 import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.animateContentSize
+import androidx.compose.animation.core.Spring
+import androidx.compose.animation.core.animateDpAsState
+import androidx.compose.animation.core.spring
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.foundation.background
@@ -36,7 +40,11 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Done
 import androidx.compose.material3.ColorScheme
+import androidx.compose.material3.FilterChip
+import androidx.compose.material3.FilterChipDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.MaterialTheme
@@ -227,12 +235,12 @@ internal fun PopupSheetState.showRecapShare(
     Spacer(Modifier.navigationBarsPadding().height(18.dp))
 }
 
-// how the video is tuned: a lean 1080p30 file whatsapp won't mangle, or the smoothest encode for everywhere else
+// how the video is tuned: a lean 1080p30 file every app accepts as-is, or the smoothest encode for everywhere else
 @Composable
 private fun VideoPresetRow(state: RecapExportState) {
     val haptics = LocalHapticFeedback.current
     val labels = listOf(
-        ExportPreset.WhatsAppStatus to R.string.rc_new_share_preset_whatsapp,
+        ExportPreset.Standard to R.string.rc_new_share_preset_standard,
         ExportPreset.HighQuality to R.string.rc_new_share_preset_high,
     )
     Row(
@@ -249,25 +257,44 @@ private fun VideoPresetRow(state: RecapExportState) {
         )
         labels.forEach { (preset, label) ->
             val on = state.videoPreset == preset
-            Text(
-                text = stringResource(label),
-                fontFamily = InterFontFamily,
-                fontWeight = FontWeight.Bold,
-                fontSize = 12.sp,
-                color = Color.White,
-                modifier = Modifier
-                    .graphicsLayer { alpha = if (state.isBusy) 0.35f else 1f }
-                    .clip(CircleShape)
-                    .background(if (on) PopupSheetRowSurface else Color.Transparent)
-                    .clickable(
-                        interactionSource = remember { MutableInteractionSource() },
-                        indication = null,
-                        enabled = !state.isBusy,
-                    ) {
-                        haptics.performHapticFeedback(HapticFeedbackType.ContextClick)
-                        state.videoPreset = preset
+            val cornerRadius by animateDpAsState(
+                targetValue = if (on) 20.dp else 8.dp,
+                animationSpec = spring(
+                    dampingRatio = Spring.DampingRatioMediumBouncy,
+                    stiffness = Spring.StiffnessMedium
+                ),
+                label = "corner_radius"
+            )
+            FilterChip(
+                label = { Text(stringResource(label)) },
+                selected = on,
+                colors = FilterChipDefaults.filterChipColors(
+                    containerColor = MaterialTheme.colorScheme.surfaceContainer,
+                ),
+                onClick = {
+                    haptics.performHapticFeedback(HapticFeedbackType.ContextClick)
+                    state.videoPreset = preset
+                },
+                enabled = !state.isBusy,
+                leadingIcon = if (on) {
+                    {
+                        Icon(
+                            imageVector = Icons.Filled.Done,
+                            contentDescription = null,
+                            modifier = Modifier.size(FilterChipDefaults.IconSize),
+                        )
                     }
-                    .padding(horizontal = 14.dp, vertical = 6.dp),
+                } else {
+                    null
+                },
+                shape = RoundedCornerShape(cornerRadius),
+                border = null,
+                modifier = Modifier.animateContentSize(
+                    animationSpec = spring(
+                        dampingRatio = Spring.DampingRatioMediumBouncy,
+                        stiffness = Spring.StiffnessMedium
+                    )
+                )
             )
         }
     }
@@ -759,7 +786,7 @@ private suspend fun runTransformer(
     }
     val bitrate = when {
         width >= 1080 -> ShareEncoders.bitrateFor(ShareQuality.FullHd, fps, preset)
-        preset == ExportPreset.WhatsAppStatus -> 6_000_000
+        preset == ExportPreset.Standard -> 6_000_000
         else -> 12_000_000
     }
     val encoders = DefaultEncoderFactory.Builder(context)

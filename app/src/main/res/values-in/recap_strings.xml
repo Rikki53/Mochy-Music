@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="rc_new_share_preset">Preset</string>
+    <string name="rc_new_share_preset_standard">Kualitas standar</string>
+    <string name="rc_new_share_preset_high">Kualitas tinggi</string>
+</resources>
