@@ -2,7 +2,9 @@
 
 package com.riki.chordwave.ui.player.share.song.export
 
+import android.graphics.Bitmap
 import android.media.MediaCodecList
+import android.media.MediaMetadataRetriever
 import android.os.Handler
 import android.os.Looper
 import android.util.Log
@@ -17,6 +19,7 @@ import androidx.media3.exoplayer.source.MediaSource
 import androidx.media3.exoplayer.upstream.LoadErrorHandlingPolicy
 import kotlinx.coroutines.CoroutineStart
 import kotlinx.coroutines.launch
+import java.io.File
 import java.nio.ByteBuffer
 import java.nio.ByteOrder
 import java.util.concurrent.CountDownLatch
@@ -26,6 +29,9 @@ import kotlin.math.min
 // the song comes in and goes out softly instead of starting and stopping mid-note
 private const val FadeInMs = 250L
 private const val FadeOutMs = 700L
+
+// how a video export is tuned: a WhatsApp status is capped at 1080x1920 and 30 fps by the app itself, so it gets a leaner file; everything else gets the smoothest, sharpest encode the phone can make
+internal enum class ExportPreset { WhatsAppStatus, HighQuality }
 
 // what this phone's h264 encoders can take; videos encode on their side, so 9:16 is asked as 16:9
 internal object ShareEncoders {
@@ -49,13 +55,47 @@ internal object ShareEncoders {
     // 4k when the phone can encode it at all, the smoothest frame rate it can manage at that size
     fun bestVideoQuality(): ShareQuality = if (canEncode(ShareQuality.UltraHd, 30)) ShareQuality.UltraHd else ShareQuality.FullHd
 
-    fun frameRateFor(quality: ShareQuality): Int = if (canEncode(quality, 60)) 60 else 30
+    fun frameRateFor(quality: ShareQuality, preset: ExportPreset): Int = when (preset) {
+        // whatsapp drops anything past 30 fps, so a status never asks for more
+        ExportPreset.WhatsAppStatus -> 30
+        ExportPreset.HighQuality -> if (canEncode(quality, 60)) 60 else 30
+    }
 
-    fun bitrateFor(quality: ShareQuality, fps: Int): Int = when (quality) {
-        ShareQuality.UltraHd -> if (fps >= 60) 60_000_000 else 45_000_000
-        ShareQuality.FullHd -> if (fps >= 60) 20_000_000 else 14_000_000
+    fun bitrateFor(quality: ShareQuality, fps: Int, preset: ExportPreset): Int = when (preset) {
+        // whatsapp re-encodes a status down to a trickle anyway; 10 Mbps keeps the source clean without a huge file
+        ExportPreset.WhatsAppStatus -> 10_000_000
+        ExportPreset.HighQuality -> when (quality) {
+            ShareQuality.UltraHd -> if (fps >= 60) 60_000_000 else 45_000_000
+            ShareQuality.FullHd -> if (fps >= 60) 28_000_000 else 20_000_000
+        }
     }
 }
+
+// a portrait encode can come back black on a few phones' encoders without ever erroring; a frame from the middle of the clip says whether the picture is really there
+internal fun isVideoBlack(file: File): Boolean = runCatching {
+    val retriever = MediaMetadataRetriever()
+    try {
+        retriever.setDataSource(file.path)
+        val durationMs = retriever.extractMetadata(MediaMetadataRetriever.METADATA_KEY_DURATION)?.toLongOrNull() ?: 0L
+        val frame: Bitmap = retriever.getFrameAtTime(durationMs * 400L, MediaMetadataRetriever.OPTION_CLOSEST_SYNC) ?: return@runCatching false
+        var brightest = 0
+        val stepX = (frame.width / 24).coerceAtLeast(1)
+        val stepY = (frame.height / 24).coerceAtLeast(1)
+        var y = stepY / 2
+        while (y < frame.height && brightest < 24) {
+            var x = stepX / 2
+            while (x < frame.width && brightest < 24) {
+                val pixel = frame.getPixel(x, y)
+                brightest = maxOf(brightest, android.graphics.Color.red(pixel), android.graphics.Color.green(pixel), android.graphics.Color.blue(pixel))
+                x += stepX
+            }
+            y += stepY
+        }
+        brightest < 24
+    } finally {
+        retriever.release()
+    }
+}.getOrDefault(false)
 
 // the song through the app's own stream lookup and cache, every video through plain http
 internal class ShareMediaSources(
@@ -116,6 +156,13 @@ internal class ExportFrames(
     }
 
     fun summary(): String = "handed over $drawn frames, $failed failed to draw"
+
+    // an encode that has to start over asks for the same moments again; the clock and the count go back to the top with it
+    fun reset() {
+        lastPtsUs = -1L
+        drawn = 0L
+        job.progress = 0f
+    }
 
     private suspend fun draw(presentationTimeUs: Long): FrameImage {
         val stepMs = if (lastPtsUs < 0L) 0.0 else (presentationTimeUs - lastPtsUs) / 1000.0

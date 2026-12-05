@@ -77,16 +77,17 @@ internal class SceneFrame(
 internal class Mock(val w: Float, val h: Float) {
     fun x(v: Float): Float = v / 401f * w
     fun y(v: Float): Float = v / 874f * h
-    fun s(v: Float): Float = v / 401f * w
+    // sizes follow whichever scale is smaller, so on a squarer canvas (a 9:16 export, say) a tile never outgrows the vertical spacing its rows were laid out with
+    fun s(v: Float): Float = v * minOf(w / 401f, h / 874f)
 }
 
-// every picture in the recap is fetched at one size, so the prefetch and the export warm the very same files
-internal const val RecapArtPx = 720
+// every picture in the recap is fetched at one size, so the prefetch and the export warm the very same files; big enough that a 1080-wide export never has to stretch one
+internal const val RecapArtPx = 1200
 internal fun recapArt(url: String?): String? = url?.resize(RecapArtPx, RecapArtPx)
 
 // how big each kind of picture is decoded: a big hero, the tiles and circles, the blurred stream, the little list ones
-internal const val ArtFull = 720
-internal const val ArtTile = 480
+internal const val ArtFull = 1080
+internal const val ArtTile = 720
 internal const val ArtStream = 240
 internal const val ArtSmall = 160
 

@@ -108,6 +108,7 @@ import com.riki.chordwave.ui.player.share.ShareMuted
 import com.riki.chordwave.ui.player.share.ShareTitle
 import com.riki.chordwave.ui.player.share.song.clippedItem
 import com.riki.chordwave.ui.player.share.song.export.ExportFrames
+import com.riki.chordwave.ui.player.share.song.export.ExportPreset
 import com.riki.chordwave.ui.player.share.song.export.ForegroundEffect
 import com.riki.chordwave.ui.player.share.song.export.OffscreenFrames
 import com.riki.chordwave.ui.player.share.song.export.ShareAudioFade
@@ -115,6 +116,7 @@ import com.riki.chordwave.ui.player.share.song.export.ShareEncoders
 import com.riki.chordwave.ui.player.share.song.export.ShareExportJob
 import com.riki.chordwave.ui.player.share.song.export.ShareMediaSources
 import com.riki.chordwave.ui.player.share.song.export.ShareQuality
+import com.riki.chordwave.ui.player.share.song.export.isVideoBlack
 import com.riki.chordwave.ui.theme.InterFontFamily
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
@@ -136,6 +138,7 @@ internal enum class RecapExportMode { Photo, Video, Receipt }
 @Stable
 internal class RecapExportState {
     var activeMode by mutableStateOf<RecapExportMode?>(null)
+    var videoPreset by mutableStateOf(ExportPreset.HighQuality)
     var progress by mutableFloatStateOf(0f)
     var statusRes by mutableStateOf<Int?>(null)
     var work: ShareExportJob? = null
@@ -205,6 +208,8 @@ internal fun PopupSheetState.showRecapShare(
             modifier = Modifier.weight(1f),
         )
     }
+    Spacer(Modifier.height(10.dp))
+    VideoPresetRow(state)
     if (onReceipt != null) {
         Spacer(Modifier.height(10.dp))
         ShareWideTile(
@@ -220,6 +225,52 @@ internal fun PopupSheetState.showRecapShare(
     }
     ExportStatus(state)
     Spacer(Modifier.navigationBarsPadding().height(18.dp))
+}
+
+// how the video is tuned: a lean 1080p30 file whatsapp won't mangle, or the smoothest encode for everywhere else
+@Composable
+private fun VideoPresetRow(state: RecapExportState) {
+    val haptics = LocalHapticFeedback.current
+    val labels = listOf(
+        ExportPreset.WhatsAppStatus to R.string.rc_new_share_preset_whatsapp,
+        ExportPreset.HighQuality to R.string.rc_new_share_preset_high,
+    )
+    Row(
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(8.dp),
+        modifier = Modifier.fillMaxWidth().padding(horizontal = 4.dp),
+    ) {
+        Text(
+            text = stringResource(R.string.rc_new_share_preset),
+            fontFamily = InterFontFamily,
+            fontWeight = FontWeight.SemiBold,
+            fontSize = 12.sp,
+            color = ShareMuted,
+        )
+        labels.forEach { (preset, label) ->
+            val on = state.videoPreset == preset
+            Text(
+                text = stringResource(label),
+                fontFamily = InterFontFamily,
+                fontWeight = FontWeight.Bold,
+                fontSize = 12.sp,
+                color = Color.White,
+                modifier = Modifier
+                    .graphicsLayer { alpha = if (state.isBusy) 0.35f else 1f }
+                    .clip(CircleShape)
+                    .background(if (on) PopupSheetRowSurface else Color.Transparent)
+                    .clickable(
+                        interactionSource = remember { MutableInteractionSource() },
+                        indication = null,
+                        enabled = !state.isBusy,
+                    ) {
+                        haptics.performHapticFeedback(HapticFeedbackType.ContextClick)
+                        state.videoPreset = preset
+                    }
+                    .padding(horizontal = 14.dp, vertical = 6.dp),
+            )
+        }
+    }
 }
 
 @Composable
@@ -469,8 +520,9 @@ internal class RecapVideoRequest(
     val chapter: RecapChapter,
     val colors: ColorScheme,
     val typography: Typography,
-    // the phone's width in dp, so words wrap in the video the way they do on screen
-    val screenWidthDp: Float,
+    // the phone's height in dp, so the export canvas keeps the screen's proportions instead of squashing the layout into 9:16
+    val screenHeightDp: Float,
+    val preset: ExportPreset,
     // the closing page's card, as fractions of the width
     val cardLeftFraction: Float,
     val cardWidthFraction: Float,
@@ -483,7 +535,7 @@ internal suspend fun exportRecapVideo(context: Context, host: ViewGroup, request
     val fullHd = ShareEncoders.canEncode(ShareQuality.FullHd, 30)
     val width = if (fullHd) 1080 else 720
     val height = width * 16 / 9
-    val fps = if (fullHd && ShareEncoders.canEncode(ShareQuality.FullHd, 60)) 60 else 30
+    val fps = ShareEncoders.frameRateFor(ShareQuality.FullHd, request.preset)
     val chapter = request.chapter
     // long chapters play a little quicker so the clip stays story length
     val clipMs = (chapter.durationSec.coerceIn(5f, 10f) * 1000f).toLong()
@@ -496,7 +548,8 @@ internal suspend fun exportRecapVideo(context: Context, host: ViewGroup, request
     val frames = OffscreenFrames(host, width, height) {
         MaterialTheme(colorScheme = request.colors, typography = request.typography) {
             CompositionLocalProvider(
-                LocalDensity provides Density(width / request.screenWidthDp, fontScale = 1f),
+                // sized off the canvas height, so dp and sp keep the proportions they have on the phone's taller screen
+                LocalDensity provides Density(height / request.screenHeightDp, fontScale = 1f),
                 LocalContentColor provides Color.White,
                 LocalBlurQuality provides BlurQuality.HIGH,
             ) {
@@ -511,12 +564,12 @@ internal suspend fun exportRecapVideo(context: Context, host: ViewGroup, request
         }
         val out = newExportFile(context, "mp4", request.bundle.story.monthName)
         try {
-            renderVideo(context, frames, playhead, work, totalFrames, width, height, fps, clipMs, song, out)
+            renderVideo(context, frames, playhead, work, totalFrames, width, height, fps, clipMs, song, out, request.preset)
         } catch (e: ExportException) {
             // the song couldn't be read (offline, say): the picture still goes out, silent
             if (song == null) throw e
             Log.w(ExportTag, "The recap video's song failed, exporting it without", e)
-            renderVideo(context, frames, playhead, work, totalFrames, width, height, fps, clipMs, null, out)
+            renderVideo(context, frames, playhead, work, totalFrames, width, height, fps, clipMs, null, out, request.preset)
         }
         val saved = saveToGallery(context, out, "video/mp4")
         shareFile(context, out, "video/mp4")
@@ -534,7 +587,8 @@ internal class RewarpVideoRequest(
     val photos: Map<String, RewarpPhoto>,
     val colors: ColorScheme,
     val typography: Typography,
-    val screenWidthDp: Float,
+    val screenHeightDp: Float,
+    val preset: ExportPreset,
     val songSource: DataSource.Factory?,
     val database: MusicDatabase,
 )
@@ -549,7 +603,7 @@ internal suspend fun exportRewarpVideo(
     val fullHd = ShareEncoders.canEncode(ShareQuality.FullHd, 30)
     val width = if (fullHd) 1080 else 720
     val height = width * 16 / 9
-    val fps = if (fullHd && ShareEncoders.canEncode(ShareQuality.FullHd, 60)) 60 else 30
+    val fps = ShareEncoders.frameRateFor(ShareQuality.FullHd, request.preset)
     val chapter = request.chapter
     val clipMs = (chapter.durationSec.coerceIn(5f, 10f) * 1000f).toLong()
     val totalFrames = (clipMs * fps / 1000L).coerceAtLeast(1L)
@@ -564,7 +618,8 @@ internal suspend fun exportRewarpVideo(
     val frames = OffscreenFrames(host, width, height) {
         MaterialTheme(colorScheme = request.colors, typography = request.typography) {
             CompositionLocalProvider(
-                LocalDensity provides Density(width / request.screenWidthDp, fontScale = 1f),
+                // sized off the canvas height, so dp and sp keep the proportions they have on the phone's taller screen
+                LocalDensity provides Density(height / request.screenHeightDp, fontScale = 1f),
                 LocalContentColor provides Color.White,
                 LocalBlurQuality provides BlurQuality.HIGH,
             ) {
@@ -595,11 +650,11 @@ internal suspend fun exportRewarpVideo(
         }
         val out = newExportFile(context, "mp4", "rewrap-${request.bundle.year}")
         try {
-            renderVideo(context, frames, playhead, work, totalFrames, width, height, fps, clipMs, song, out)
+            renderVideo(context, frames, playhead, work, totalFrames, width, height, fps, clipMs, song, out, request.preset)
         } catch (e: ExportException) {
             if (song == null) throw e
             Log.w(ExportTag, "The rewarp video's song failed, exporting it without", e)
-            renderVideo(context, frames, playhead, work, totalFrames, width, height, fps, clipMs, null, out)
+            renderVideo(context, frames, playhead, work, totalFrames, width, height, fps, clipMs, null, out, request.preset)
         }
         val saved = saveToGallery(context, out, "video/mp4")
         shareFile(context, out, "video/mp4")
@@ -631,6 +686,7 @@ private suspend fun renderVideo(
     clipMs: Long,
     song: SongAudio?,
     out: File,
+    preset: ExportPreset,
 ) {
     playhead.longValue = 0L
     work.progress = 0f
@@ -659,7 +715,25 @@ private suspend fun renderVideo(
     }
     val web = DefaultMediaSourceFactory(DefaultDataSource.Factory(context))
     val sources: MediaSource.Factory = if (song != null) ShareMediaSources(song.id, song.sources, web) else web
-    runTransformer(context, Composition.Builder(sequences).build(), out, sources, width, fps, work, withAudio = song != null)
+    val composition = Composition.Builder(sequences).build()
+    // portrait first, so the file itself is upright instead of landscape with a rotation note; a phone whose encoder can't do that (or hands back black frames) gets the old way instead
+    val portrait = height > width
+    var encoded = false
+    if (portrait) {
+        encoded = runCatching {
+            runTransformer(context, composition, out, sources, width, fps, work, withAudio = song != null, preset, portrait = true)
+            !isVideoBlack(out)
+        }.getOrDefault(false)
+        if (!encoded) {
+            Log.w(ExportTag, "Portrait encode didn't take, falling back to the rotated encode")
+            out.delete()
+            feeder.reset()
+            playhead.longValue = 0L
+        }
+    }
+    if (!encoded) {
+        runTransformer(context, composition, out, sources, width, fps, work, withAudio = song != null, preset, portrait = false)
+    }
 }
 
 private suspend fun runTransformer(
@@ -671,6 +745,8 @@ private suspend fun runTransformer(
     fps: Int,
     work: ShareExportJob,
     withAudio: Boolean,
+    preset: ExportPreset,
+    portrait: Boolean,
 ) = suspendCancellableCoroutine { continuation ->
     val listener = object : Transformer.Listener {
         override fun onCompleted(composition: Composition, exportResult: ExportResult) {
@@ -681,7 +757,11 @@ private suspend fun runTransformer(
             if (continuation.isActive) continuation.resumeWithException(exportException)
         }
     }
-    val bitrate = if (width >= 1080) ShareEncoders.bitrateFor(ShareQuality.FullHd, fps) else 8_000_000
+    val bitrate = when {
+        width >= 1080 -> ShareEncoders.bitrateFor(ShareQuality.FullHd, fps, preset)
+        preset == ExportPreset.WhatsAppStatus -> 6_000_000
+        else -> 12_000_000
+    }
     val encoders = DefaultEncoderFactory.Builder(context)
         .setRequestedVideoEncoderSettings(VideoEncoderSettings.Builder().setBitrate(bitrate).build())
         .setEnableFallback(true)
@@ -695,6 +775,7 @@ private suspend fun runTransformer(
     )
     val transformer = Transformer.Builder(context)
         .setVideoMimeType(MimeTypes.VIDEO_H264)
+        .setPortraitEncodingEnabled(portrait)
         .apply { if (withAudio) setAudioMimeType(MimeTypes.AUDIO_AAC) }
         .setEncoderFactory(encoders)
         .setAssetLoaderFactory(loaders)

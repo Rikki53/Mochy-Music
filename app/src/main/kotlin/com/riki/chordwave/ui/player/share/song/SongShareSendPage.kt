@@ -63,6 +63,7 @@ import com.riki.chordwave.ui.component.PopupSheetState
 import com.riki.chordwave.ui.component.SheetPillButton
 import com.riki.chordwave.ui.player.menu.MenuRowSurface
 import com.riki.chordwave.ui.player.share.ShareMuted
+import com.riki.chordwave.ui.player.share.song.export.ExportPreset
 import com.riki.chordwave.ui.player.share.song.export.ShareApp
 import com.riki.chordwave.ui.player.share.song.export.ShareEncoders
 import com.riki.chordwave.ui.player.share.song.export.ShareExportJob
@@ -103,6 +104,7 @@ internal fun PopupSheetState.showSendPage(session: SongShareSession) {
 @Stable
 private class SendState(val session: SongShareSession) {
     var quality by mutableStateOf<ShareQuality?>(null)
+    var preset by mutableStateOf(ExportPreset.HighQuality)
     var job by mutableStateOf<ShareExportJob?>(null)
     var progress by mutableFloatStateOf(0f)
     var note by mutableStateOf<Int?>(null)
@@ -122,6 +124,7 @@ private class SendState(val session: SongShareSession) {
             session = session,
             theme = theme ?: return,
             quality = quality ?: ShareQuality.FullHd,
+            preset = preset,
             songSource = songSource ?: return,
             job = ShareExportJob(),
         )
@@ -235,6 +238,10 @@ private fun SendContent(send: SendState, live: Boolean) {
         }
         Spacer(Modifier.height(16.dp))
         QualityPicker(send, canUltraHd, video)
+        if (video) {
+            Spacer(Modifier.height(10.dp))
+            PresetPicker(send)
+        }
         Divider()
         when {
             send.working -> ExportProgress(send.progress, video)
@@ -339,7 +346,8 @@ private fun QualityPicker(send: SendState, canUltraHd: Boolean, video: Boolean) 
         Caption(stringResource(R.string.song_share_quality))
         labels.forEach { (quality, label) ->
             val on = send.quality == quality
-            val enabled = !send.working && (quality != ShareQuality.UltraHd || canUltraHd)
+            // a whatsapp status is 1080p at most, so the 4k chip rests while that preset is picked
+            val enabled = !send.working && (quality != ShareQuality.UltraHd || (canUltraHd && send.preset != ExportPreset.WhatsAppStatus))
             Text(
                 stringResource(label),
                 fontFamily = InterFontFamily,
@@ -352,6 +360,39 @@ private fun QualityPicker(send: SendState, canUltraHd: Boolean, video: Boolean) 
                     .background(if (on) MenuRowSurface else Color.Transparent)
                     .border(1.dp, Color.White.copy(alpha = if (on) 0.5f else 0.15f), CircleShape)
                     .clickable(remember { MutableInteractionSource() }, indication = RemoteFocus, enabled = enabled) { send.quality = quality }
+                    .padding(horizontal = 14.dp, vertical = 6.dp),
+            )
+        }
+    }
+}
+
+// how the video is tuned: a lean 1080p30 file whatsapp won't mangle, or the smoothest encode for everywhere else
+@Composable
+private fun PresetPicker(send: SendState) {
+    val labels = listOf(
+        ExportPreset.WhatsAppStatus to R.string.song_share_preset_whatsapp,
+        ExportPreset.HighQuality to R.string.song_share_preset_high,
+    )
+    Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
+        Caption(stringResource(R.string.song_share_preset))
+        labels.forEach { (preset, label) ->
+            val on = send.preset == preset
+            Text(
+                stringResource(label),
+                fontFamily = InterFontFamily,
+                fontWeight = FontWeight.Bold,
+                fontSize = 12.sp,
+                color = Color.White,
+                modifier = Modifier
+                    .graphicsLayer { alpha = if (send.working) 0.35f else 1f }
+                    .clip(CircleShape)
+                    .background(if (on) MenuRowSurface else Color.Transparent)
+                    .border(1.dp, Color.White.copy(alpha = if (on) 0.5f else 0.15f), CircleShape)
+                    .clickable(remember { MutableInteractionSource() }, indication = RemoteFocus, enabled = !send.working) {
+                        send.preset = preset
+                        // a status tops out at 1080p, so the size follows the preset
+                        if (preset == ExportPreset.WhatsAppStatus) send.quality = ShareQuality.FullHd
+                    }
                     .padding(horizontal = 14.dp, vertical = 6.dp),
             )
         }

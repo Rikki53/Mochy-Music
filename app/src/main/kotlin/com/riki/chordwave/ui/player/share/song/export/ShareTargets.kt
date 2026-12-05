@@ -48,6 +48,7 @@ internal class ShareRequest(
     val session: SongShareSession,
     val theme: ShareTheme,
     val quality: ShareQuality,
+    val preset: ExportPreset,
     val songSource: DataSource.Factory,
     val job: ShareExportJob,
 )
@@ -55,7 +56,7 @@ internal class ShareRequest(
 // the whole picture, or a layer of it, as a video or an image depending on the share's mode
 private suspend fun ShareRequest.export(layers: ShareLayers): ShareFile =
     if (session.isVideo) {
-        ShareFile(exportVideo(context, session, theme, quality, layers, songSource, job), "video/mp4")
+        ShareFile(exportVideo(context, session, theme, quality, preset, layers, songSource, job), "video/mp4")
     } else {
         ShareFile(exportStill(context, session, theme, quality, layers), "image/png")
     }

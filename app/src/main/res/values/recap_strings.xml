@@ -189,6 +189,9 @@
     <string name="rc_new_share_photo_sub">Crisp still image</string>
     <string name="rc_new_share_video">Video</string>
     <string name="rc_new_share_video_sub">Animated 9:16 clip</string>
+    <string name="rc_new_share_preset">Preset</string>
+    <string name="rc_new_share_preset_whatsapp">WhatsApp Status</string>
+    <string name="rc_new_share_preset_high">High quality</string>
     <string name="rc_new_share_receipt">Save receipt</string>
     <string name="rc_new_share_receipt_sub">Full receipt image with background</string>
     <string name="rc_new_exporting_photo">Saving photo…</string>

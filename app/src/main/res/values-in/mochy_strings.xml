@@ -955,6 +955,9 @@
     <string name="song_share_quality_1080">1080p</string>
     <string name="song_share_quality_best">Terbaik</string>
     <string name="song_share_quality_standard">Standar</string>
+    <string name="song_share_preset">Preset</string>
+    <string name="song_share_preset_whatsapp">Status WhatsApp</string>
+    <string name="song_share_preset_high">Kualitas tinggi</string>
     <string name="song_share_making_video">Membuat videomu… %1$d%%</string>
     <string name="song_share_making_picture">Membuat gambarmu…</string>
     <string name="song_share_saved">Juga disimpan ke galerimu</string>

@@ -1161,6 +1161,9 @@
     <string name="song_share_quality_1080">1080p</string>
     <string name="song_share_quality_best">Best</string>
     <string name="song_share_quality_standard">Standard</string>
+    <string name="song_share_preset">Preset</string>
+    <string name="song_share_preset_whatsapp">WhatsApp Status</string>
+    <string name="song_share_preset_high">High quality</string>
     <string name="song_share_making_video">Making your video… %1$d%%</string>
     <string name="song_share_making_picture">Making your picture…</string>
     <string name="song_share_saved">Saved to your gallery too</string>

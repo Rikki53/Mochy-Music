@@ -214,12 +214,13 @@ internal suspend fun exportVideo(
     session: SongShareSession,
     theme: ShareTheme,
     quality: ShareQuality,
+    preset: ExportPreset,
     layers: ShareLayers,
     songSource: DataSource.Factory,
     job: ShareExportJob,
 ): File {
     val host = checkNotNull(session.offscreenHost) { "The share isn't on screen" }
-    val fps = ShareEncoders.frameRateFor(quality)
+    val fps = ShareEncoders.frameRateFor(quality, preset)
     val cardOnly = session.isCardOnly
     val activeSource = session.activeVideoSource?.takeIf { layers.background && it.isTextureVideo }
     val video = activeSource?.let { src ->
@@ -305,7 +306,24 @@ internal suspend fun exportVideo(
             song = DefaultMediaSourceFactory(songSource),
             web = webSources(context, background?.headers.orEmpty()),
         )
-        runTransformer(context, composition, out, sources, quality, fps, job, trackProgress = source == null)
+        // portrait first, so the file itself is upright instead of landscape with a rotation note; a phone whose encoder can't do that (or hands back black frames) gets the old way instead
+        val portrait = height > width
+        var encoded = false
+        if (portrait) {
+            encoded = runCatching {
+                runTransformer(context, composition, out, sources, quality, fps, preset, job, trackProgress = source == null, portrait = true)
+                !isVideoBlack(out)
+            }.getOrDefault(false)
+            if (!encoded) {
+                Log.w(Tag, "Portrait encode didn't take, falling back to the rotated encode")
+                out.delete()
+                source?.reset()
+                playhead.longValue = session.windowStartMs
+            }
+        }
+        if (!encoded) {
+            runTransformer(context, composition, out, sources, quality, fps, preset, job, trackProgress = source == null, portrait = false)
+        }
         return out
     } finally {
         // kept in release builds, so a phone where the card goes missing can say why
@@ -419,8 +437,10 @@ private suspend fun runTransformer(
     sources: MediaSource.Factory,
     quality: ShareQuality,
     fps: Int,
+    preset: ExportPreset,
     job: ShareExportJob,
     trackProgress: Boolean,
+    portrait: Boolean,
 ) = coroutineScope {
     var transformer: Transformer? = null
     val progress = if (trackProgress) {
@@ -447,7 +467,7 @@ private suspend fun runTransformer(
                 }
             }
             val encoders = DefaultEncoderFactory.Builder(context)
-                .setRequestedVideoEncoderSettings(VideoEncoderSettings.Builder().setBitrate(ShareEncoders.bitrateFor(quality, fps)).build())
+                .setRequestedVideoEncoderSettings(VideoEncoderSettings.Builder().setBitrate(ShareEncoders.bitrateFor(quality, fps, preset)).build())
                 .setEnableFallback(true)
                 .build()
             val loaders = DefaultAssetLoaderFactory(
@@ -460,6 +480,7 @@ private suspend fun runTransformer(
             val built = Transformer.Builder(context)
                 .setVideoMimeType(MimeTypes.VIDEO_H264)
                 .setAudioMimeType(MimeTypes.AUDIO_AAC)
+                .setPortraitEncodingEnabled(portrait)
                 .setEncoderFactory(encoders)
                 .setAssetLoaderFactory(loaders)
                 .addListener(listener)

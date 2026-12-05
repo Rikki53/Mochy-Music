@@ -371,7 +371,8 @@ private fun RewarpStory(
                             photos = photos.mapValues { (_, photo) -> RewarpPhoto(photo.bitmap, shownFrom = -10f) },
                             colors = colorScheme,
                             typography = typography,
-                            screenWidthDp = w / density.density,
+                            screenHeightDp = h / density.density,
+                            preset = exportState.videoPreset,
                             songSource = songSource,
                             database = database,
                         )
