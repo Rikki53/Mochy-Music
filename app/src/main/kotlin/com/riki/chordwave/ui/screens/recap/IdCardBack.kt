@@ -265,7 +265,7 @@ private fun ScratchCoating(
     val measurer = rememberTextMeasurer()
     val microStyle = remember { TextStyle(color = Color(0xFF8E9096), fontFamily = FontFamily.Monospace, fontWeight = FontWeight.Bold, fontSize = 9.sp, letterSpacing = 2.sp) }
     val micro = remember(measurer, microStyle) {
-        measurer.measure(SCRATCH · CHORDWAVE · ", microStyle, softWrap = false, maxLines = 1)
+        measurer.measure("SCRATCH · CHORDWAVE · ", microStyle, softWrap = false, maxLines = 1)
     }
     Box(
         modifier = Modifier
