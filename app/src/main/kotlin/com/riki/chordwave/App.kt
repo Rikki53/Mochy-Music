@@ -48,6 +48,7 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.withContext
 import timber.log.Timber
+import com.riki.chordwave.utils.FileLogTree
 import javax.inject.Inject
 import com.riki.chordwave.link.isLowRamDevice
 import com.riki.chordwave.link.isTelevision
@@ -99,6 +100,10 @@ class App : Application(), SingletonImageLoader.Factory {
 
         if (BuildConfig.DEBUG || BuildConfig.BUILD_TYPE == "fast") {
             Timber.plant(Timber.DebugTree())
+            // the log file the dev build can export, so a bug can be sent in without a computer attached
+            Timber.plant(FileLogTree(this))
+            // the version first, so an exported log always says which build made it
+            Timber.i("ChordWave ${BuildConfig.VERSION_NAME} (vc${BuildConfig.VERSION_CODE}) started")
         }
         // mboh
         if (isMainProcess(this)) com.riki.chordwave.utils.chylog.ChyLog.start(this)

@@ -3,6 +3,8 @@
 package com.riki.chordwave.backup
 
 import com.riki.chordwave.utils.await
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
 import okhttp3.MediaType
 import okhttp3.MediaType.Companion.toMediaType
 import okhttp3.OkHttpClient
@@ -37,7 +39,10 @@ internal object CloudHttp {
     /** the caller closes the response, so a download can stream straight into a file */
     suspend fun send(request: Request): Response = client.newCall(request).await()
 
-    suspend fun text(request: Request): Reply = send(request).use { Reply(it.code, it.body.string()) }
+    suspend fun text(request: Request): Reply = withContext(Dispatchers.IO) {
+        // the body is read off the main thread: a backup started from a button runs there, and reading a body on it crashes
+        send(request).use { Reply(it.code, it.body.string()) }
+    }
 
     /** the codes every cloud shares; anything else means the cloud itself is having a bad moment */
     fun problemOf(code: Int): CloudProblem = when (code) {

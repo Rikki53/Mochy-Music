@@ -89,4 +89,7 @@
     <string name="cloud_problem_busy">The cloud is having a moment. Try again in a bit.</string>
     <string name="cloud_problem_denied">You said no on the sign-in page, so nothing\'s connected.</string>
     <string name="cloud_problem_expired">That sign-in link had expired. Try signing in again.</string>
+    <string name="backup_group_developer">Developer</string>
+    <string name="backup_no_log">No log file yet</string>
+    <string name="backup_share_log">Share log</string>
 </resources>

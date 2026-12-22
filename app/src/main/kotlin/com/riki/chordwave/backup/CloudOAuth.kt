@@ -4,8 +4,10 @@ package com.riki.chordwave.backup
 
 import android.net.Uri
 import com.riki.chordwave.BuildConfig
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
+import kotlinx.coroutines.withContext
 import okhttp3.FormBody
 import okhttp3.Request
 import okhttp3.RequestBody.Companion.toRequestBody
@@ -147,8 +149,10 @@ internal class OAuthSession(private val app: OAuthApp, private val store: CloudA
         return CloudHttp.send(build(renew(token)))
     }
 
-    suspend fun text(build: (token: String) -> Request): CloudHttp.Reply =
+    suspend fun text(build: (token: String) -> Request): CloudHttp.Reply = withContext(Dispatchers.IO) {
+        // the body is read off the main thread: a backup started from a button runs there, and reading a body on it crashes
         send(build).use { CloudHttp.Reply(it.code, it.body.string()) }
+    }
 
     private suspend fun token(): String {
         val account = store.current() ?: throw CloudException(CloudProblem.SignedOut)
