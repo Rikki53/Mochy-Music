@@ -1,5 +1,5 @@
 {
-  "packId": "com.mochyy.pack.spotify",
+  "packId": "com.riki.chordwave.pack.spotify",
   "name": "Spotify",
   "version": "3.0.0",
   "versionCode": 3,
@@ -12,7 +12,7 @@
       "name": "Spotify",
       "displayName": "Spotify",
       "description": "Import your Spotify playlists, liked songs and albums, copy Spotify links, and use Spotify canvas.",
-      "entryClass": "com.mochyy.mochymusic.module.spotify.SpotifyModule",
+      "entryClass": "com.riki.chordwave.module.spotify.SpotifyModule",
       "capabilities": ["playlist", "canvas", "integration"],
       "defaultPriority": 80,
       "requiresAccount": true,

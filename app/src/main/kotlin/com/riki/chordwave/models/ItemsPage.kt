@@ -1,0 +1,10 @@
+// ItemsPage.kt
+
+package com.riki.chordwave.models
+
+import com.riki.chordwave.module.catalog.CatalogItem
+
+data class ItemsPage(
+    val items: List<CatalogItem>,
+    val continuation: String?,
+)

@@ -1,5 +1,5 @@
 {
-  "packId": "com.mochyy.pack.applemusic",
+  "packId": "com.riki.chordwave.pack.applemusic",
   "name": "Apple Music",
   "version": "2.1.0",
   "versionCode": 3,
@@ -12,7 +12,7 @@
       "name": "Apple Music",
       "displayName": "Apple Music",
       "description": "Plays your Apple Music subscription in AAC 256 and integrates playlists, albums, history, search, Listen Now, and links",
-      "entryClass": "com.mochyy.mochymusic.module.applemusic.AppleMusicModule",
+      "entryClass": "com.riki.chordwave.module.applemusic.AppleMusicModule",
       "capabilities": ["audio", "search", "playlist", "album", "radio", "account_sync", "integration"],
       "defaultPriority": 70,
       "requiresAccount": true,

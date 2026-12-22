@@ -1,0 +1,50 @@
+// BlockedArtists.kt
+
+package com.riki.chordwave.utils
+
+import android.content.Context
+import androidx.media3.common.MediaItem
+import com.riki.chordwave.db.entities.Song
+import com.riki.chordwave.extensions.metadata
+import com.riki.chordwave.models.MediaMetadata
+import com.riki.chordwave.module.catalog.AlbumItem
+import com.riki.chordwave.module.catalog.ArtistItem
+import com.riki.chordwave.module.catalog.CatalogItem
+import com.riki.chordwave.module.catalog.SongItem
+import kotlinx.coroutines.flow.StateFlow
+
+// artists you blocked: their songs, albums and cards stay out of home, radio and autoplay, whatever the ai filter is set to
+object BlockedArtists {
+    const val PREFS_NAME = "blocked_artists"
+
+    private val marks = ArtistMarks(PREFS_NAME)
+
+    val changes: StateFlow<Int> get() = marks.changes
+
+    // artist key to name, for the settings sheet
+    val artists: Map<String, String> get() = marks.artists
+
+    val isEmpty: Boolean get() = marks.isEmpty
+
+    fun init(context: Context) = marks.init(context)
+
+    // gives back the keys that weren't blocked before, so an undo only lets those back in
+    fun block(artists: List<MediaMetadata.Artist>): Set<String> = marks.mark(artists)
+
+    fun unblock(keys: Collection<String>) = marks.unmark(keys)
+
+    fun blocks(item: CatalogItem): Boolean = when (item) {
+        is SongItem -> marks.anyMarked(item.artists)
+        is AlbumItem -> marks.anyMarked(item.artists)
+        is ArtistItem -> marks.isMarked(item.id, item.title)
+        else -> false
+    }
+
+    fun blocks(metadata: MediaMetadata): Boolean = metadata.artists.any { marks.isMarked(it.id, it.name) }
+
+    fun blocks(song: Song): Boolean = song.artists.any { marks.isMarked(it.id, it.name) }
+
+    fun blocks(artistId: String?, name: String): Boolean = marks.isMarked(artistId, name)
+
+    fun blocks(item: MediaItem): Boolean = item.metadata?.let(::blocks) == true
+}

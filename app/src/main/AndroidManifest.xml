@@ -60,7 +60,7 @@
         </intent>
         <!-- source modules installed as their own app (modules/SourceModules.kt) -->
         <intent>
-            <action android:name="com.mochyy.mochymusic.SOURCE_MODULE" />
+            <action android:name="com.riki.chordwave.SOURCE_MODULE" />
         </intent>
         <!-- the song share sends straight to these three -->
         <package android:name="com.instagram.android" />
@@ -70,8 +70,8 @@
         <!-- vivo's music card, so island lyrics know the phone has an origin island and the card can bind on android 11+ -->
         <package android:name="com.vivo.musicwidgetmix" />
         <!-- the migration sheet looks for the new mochy, its own app from 10.0.0 on (MoveToNewMochyViewModel) -->
-        <package android:name="com.mochy.mochymusic" />
-        <package android:name="com.mochy.mochymusic.debug" />
+        <package android:name="com.riki.chordwave" />
+        <package android:name="com.riki.chordwave.debug" />
     </queries>
     <application
         android:name=".App"
@@ -1078,7 +1078,7 @@
 
         <!-- local songs' covers for Android Auto, widgets and the lock screen, which can't open files in Mochy's own folder; read only, covers folder only -->
         <provider
-            android:name="com.mochyy.mochymusic.importer.LocalArtworkProvider"
+            android:name="com.riki.chordwave.importer.LocalArtworkProvider"
             android:authorities="${applicationId}.localartwork"
             android:exported="true"
             tools:ignore="ExportedContentProvider" />
@@ -1288,7 +1288,7 @@
         <!-- Google Cast Options Provider -->
         <meta-data
             android:name="com.google.android.gms.cast.framework.OPTIONS_PROVIDER_CLASS_NAME"
-            android:value="com.mochyy.mochymusic.cast.CastOptionsProvider" />
+            android:value="com.riki.chordwave.cast.CastOptionsProvider" />
     </application>
 
 </manifest>

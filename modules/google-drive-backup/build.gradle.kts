@@ -2,7 +2,7 @@ plugins {
     kotlin("jvm") version "2.3.10"
 }
 
-group = "com.mochyy.mochymusic"
+group = "com.riki.chordwave"
 
 repositories {
     mavenCentral()

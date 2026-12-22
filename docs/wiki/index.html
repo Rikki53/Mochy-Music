@@ -4301,7 +4301,7 @@ dependencies {
 
 <h2>5: build and compile</h2>
 <ul>
-  <li>keep <code>isMinifyEnabled = false</code>. if you do turn r8 on, keep your <code>entryClass</code> names and <code>com.mochyy.mochymusic.module.bridge.ModuleSide</code>, or mochy can't find them.</li>
+  <li>keep <code>isMinifyEnabled = false</code>. if you do turn r8 on, keep your <code>entryClass</code> names and <code>com.riki.chordwave.module.bridge.ModuleSide</code>, or mochy can't find them.</li>
   <li>turn on v1 and v2 apk signing if you want your signing fingerprint shown in the pack.</li>
 </ul>
 <pre><code>./gradlew :app:assembleRelease
@@ -4879,12 +4879,12 @@ val cover = rememberCover(song)</code></pre>
 <ol>
   <li>its <code>mochy-api</code> and <code>mochy-bridge</code> projects compile mochy's <code>modules/api</code> and <code>modules/bridge</code> straight from a mochy checkout (<code>mochyDir</code> in its gradle.properties), so the zip always matches.</li>
   <li><code>module/</code> is the module, written like a built-in one, with a no-argument constructor.</li>
-  <li><code>zip/</code> is an android app build depending on <code>:module</code> and <code>:mochy-bridge</code>, with <code>&lt;meta-data android:name="com.mochyy.mochymusic.module.entry"&gt;</code> naming the module class, and a manifest.json with <code>"code": "module.apk"</code>.</li>
+  <li><code>zip/</code> is an android app build depending on <code>:module</code> and <code>:mochy-bridge</code>, with <code>&lt;meta-data android:name="com.riki.chordwave.module.entry"&gt;</code> naming the module class, and a manifest.json with <code>"code": "module.apk"</code>.</li>
   <li><code>./gradlew :zip:moduleZipDebug</code> makes the zip for a debug mochy, <code>:zip:moduleZipRelease</code> (with the release key's environment set) for a release one. it lands in <code>zip/build/outputs/module/</code>. name the release assets <code>…-debug.mochyymodule.zip</code> and <code>….mochyymodule.zip</code> and <a href="#modules-github">github links</a> pick the right one.</li>
 </ol>
-<p>keep r8 off in the packing project: mochy makes <code>ModuleSide</code> and your module class by name. only <code>com.mochyy.mochymusic.module.bridge.shared</code> crosses between the two class loaders. it's kept by name in mochy's r8 rules, and changing it means bumping <code>MODULE_API_VERSION</code>.</p>
+<p>keep r8 off in the packing project: mochy makes <code>ModuleSide</code> and your module class by name. only <code>com.riki.chordwave.module.bridge.shared</code> crosses between the two class loaders. it's kept by name in mochy's r8 rules, and changing it means bumping <code>MODULE_API_VERSION</code>.</p>
 <h2>Module apps</h2>
-<p>an apk whose code runs inside mochy. it needs a <code>&lt;service&gt;</code> answering <code>com.mochyy.mochymusic.SOURCE_MODULE</code>, <code>&lt;meta-data android:name="com.mochyy.mochymusic.module.entry" android:value="your.module.EntryClass" /&gt;</code> on it, an entry class with a no-argument constructor implementing <code>MochyModule</code>, and to be <b>signed with mochy's own key</b> and built for the same api version. build against <code>:modules:api</code> as <code>compileOnly</code>. a module app replaces the built-in module with the same id.</p>
+<p>an apk whose code runs inside mochy. it needs a <code>&lt;service&gt;</code> answering <code>com.riki.chordwave.SOURCE_MODULE</code>, <code>&lt;meta-data android:name="com.riki.chordwave.module.entry" android:value="your.module.EntryClass" /&gt;</code> on it, an entry class with a no-argument constructor implementing <code>MochyModule</code>, and to be <b>signed with mochy's own key</b> and built for the same api version. build against <code>:modules:api</code> as <code>compileOnly</code>. a module app replaces the built-in module with the same id.</p>
 <h2>Checking your change</h2>
 <pre><code>./gradlew :app:compileArm64FossDebugKotlin
 ./gradlew :modules:bridge:test

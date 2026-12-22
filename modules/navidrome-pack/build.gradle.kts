@@ -14,11 +14,11 @@ val releaseKeystore = rootProject.file("app/keystore/release.keystore")
 val hasReleaseSigning = releaseKeystore.exists() && listOf("STORE_PASSWORD", "KEY_ALIAS", "KEY_PASSWORD").all { releaseSecret(it) != null }
 
 extensions.configure<ApplicationExtension> {
-    namespace = "com.mochyy.mochymusic.pack.navidrome"
+    namespace = "com.riki.chordwave.pack.navidrome"
     compileSdk = 37
 
     defaultConfig {
-        applicationId = "com.mochyy.mochymusic.pack.navidrome"
+        applicationId = "com.riki.chordwave.pack.navidrome"
         minSdk = 26
         targetSdk = 37
         versionCode = 1
@@ -85,7 +85,7 @@ fun registerPackTask(variant: String, suffix: String, signedFlag: Boolean) {
         description = "Builds and compiles the standalone Navidrome .mochypck ($variant)"
         dependsOn("assemble$cap", ":modules:pack:jar")
         classpath = packCompiler
-        mainClass.set("com.mochyy.mochymusic.pack.PackCli")
+        mainClass.set("com.riki.chordwave.pack.PackCli")
         val apkFile = layout.buildDirectory.file("outputs/apk/$variant/navidrome-pack-$variant.apk")
         val outFile = layout.buildDirectory.file("outputs/mochy-navidrome$suffix.mochypck")
         val copyDir = rootProject.layout.projectDirectory.dir("apk-generated/packs")

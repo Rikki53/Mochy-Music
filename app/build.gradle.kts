@@ -25,13 +25,13 @@ val releaseKeystore = file("keystore/release.keystore")
 val hasReleaseSigning = releaseKeystore.exists() && listOf("STORE_PASSWORD", "KEY_ALIAS", "KEY_PASSWORD").all { releaseSecret(it) != null }
 
 extensions.configure<ApplicationExtension> {
-    namespace = "com.mochyy.mochymusic"
+    namespace = "com.riki.chordwave"
     compileSdk = 37
     ndkVersion = "27.0.12077973"
 
     defaultConfig {
         // a new id since 10.0.0's own key, so it installs next to the old debug-key mochy and people can still back that one up
-        applicationId = "com.mochy.mochymusic"
+        applicationId = "com.riki.chordwave"
         minSdk = 24
         targetSdk = 37
         versionCode = 87
@@ -437,7 +437,7 @@ dependencies {
     // tooling must not ship in release since it pulls in the inspector which keeps composition inspection tables reachable, nothing in main imports it and there are no previews so debug only costs us nothing
     debugImplementation(libs.compose.ui.tooling)
     debugImplementation("com.google.android.gms:play-services-auth:22.0.0")
-    implementation("com.mochyy.mochymusic:google-drive-backup")
+    implementation("com.riki.chordwave:google-drive-backup")
     implementation(libs.compose.animation)
     implementation(libs.compose.reorderable)
 
