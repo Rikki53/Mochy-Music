@@ -88,7 +88,7 @@
     if (links[page.id] && links[page.id].scrollIntoView) {
       try { links[page.id].scrollIntoView({ block: "nearest" }); } catch (e) {}
     }
-    document.title = page.dataset.title.replace(/&amp;/g, "&").replace(/^\d+\. /, "") + " · Mochy Wiki";
+    document.title = page.dataset.title.replace(/&amp;/g, "&").replace(/^\d+\. /, "") + " · ChordWave Wiki";
     document.getElementById("side").classList.remove("open");
     document.getElementById("tocToggle").setAttribute("aria-expanded", "false");
     clearTimeout(leaving);
