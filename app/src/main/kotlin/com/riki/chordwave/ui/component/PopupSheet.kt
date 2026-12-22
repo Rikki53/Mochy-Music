@@ -645,7 +645,11 @@ private fun BoxWithConstraintsScope.PopupSheetFrame(
     val effectiveFloating = metrics.floating || tooShortForPortrait
     val centred = metrics.isTablet && !effectiveFloating
     val customCorner = activeSheet?.sheet?.corner
-    val shape = remember(centred, effectiveFloating, customCorner) { sheetSurfaceShape(centred, effectiveFloating, customCorner) }
+    // a fixed-portrait sheet on a phone is full screen, so its corners go square to meet the screen edges
+    val fullScreenPortrait = frame.fixedPortraitAspect != null && !centred && !effectiveFloating
+    val shape = remember(centred, effectiveFloating, customCorner, fullScreenPortrait) {
+        if (fullScreenPortrait) RoundedCornerShape(0.dp) else sheetSurfaceShape(centred, effectiveFloating, customCorner)
+    }
     val minHeight = if (centred || frame.fixedPortraitAspect != null) 0.dp else with(LocalDensity.current) { frame.minHeightPx.toDp() }
     val imeBottomPx = WindowInsets.ime.getBottom(LocalDensity.current).toFloat()
 
@@ -779,12 +783,8 @@ private fun BoxWithConstraintsScope.sheetSizeModifier(
                     .size(w, h)
             }
             else -> {
-                // phone portrait: bottom-anchored fixed tall sheet, never resizes
-                val belowStatusBar = maxHeight - statusBar - StatusBarGap
-                val h = minOf(maxHeight * 0.90f, belowStatusBar).coerceAtLeast(0.dp)
-                Modifier
-                    .fillMaxWidth()
-                    .height(h)
+                // phone portrait: full screen, edge to edge under the system bars (ChordWave: Rewrap story fills the phone)
+                Modifier.fillMaxSize()
             }
         }
     }

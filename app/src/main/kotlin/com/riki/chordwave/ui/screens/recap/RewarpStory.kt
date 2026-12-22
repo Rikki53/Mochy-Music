@@ -25,6 +25,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -498,6 +499,7 @@ private fun RewarpStory(
                 modifier = Modifier
                     .align(Alignment.TopCenter)
                     .fillMaxWidth()
+                    .statusBarsPadding()
                     .padding(top = 16.dp, start = 16.dp, end = 16.dp)
                     .graphicsLayer { alpha = chrome.value },
             )
@@ -506,6 +508,7 @@ private fun RewarpStory(
                 alpha = { pausedAlpha.value },
                 modifier = Modifier
                     .align(Alignment.TopEnd)
+                    .statusBarsPadding()
                     .padding(top = 30.dp, end = 18.dp),
             )
 
