@@ -90,5 +90,5 @@
     <string name="channel_release_warning">Bạn sẽ nhận bản phát hành tiếp theo dưới dạng cập nhật, và bản nightly sẽ ngừng hiện ra.</string>
     <string name="channel_yes">Có</string>
     <string name="channel_no">Không</string>
-    <string name="update_allow_unknown_apps">Hãy cho phép Mochy cài ứng dụng không rõ nguồn gốc trong Cài đặt, rồi quay lại và nhấn Cài đặt tại đây lần nữa.</string>
+    <string name="update_allow_unknown_apps">Hãy cho phép ChordWave cài ứng dụng không rõ nguồn gốc trong Cài đặt, rồi quay lại và nhấn Cài đặt tại đây lần nữa.</string>
 </resources>

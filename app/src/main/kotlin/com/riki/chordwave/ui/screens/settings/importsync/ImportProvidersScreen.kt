@@ -90,7 +90,7 @@ fun ImportProvidersScreen(
                 listOf(
                     SettingsItem(
                         title = { Text(stringResource(R.string.import_mochy_backup_title)) },
-                        highlightKey = "Mochy backup",
+                        highlightKey = "ChordWave backup",
                         icon = painterResource(R.drawable.backup),
                         iconShape = CircleShape,
                         onClick = {

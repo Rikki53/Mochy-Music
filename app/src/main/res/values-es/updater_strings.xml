@@ -86,7 +86,7 @@
     <string name="channel_release_tagline">Ya salió una versión estable más reciente que tu nightly, así que puedes volver a ella.</string>
     <string name="channel_release_warning">Recibirás la próxima versión estable como actualización y dejarán de aparecer las nightly.</string>
     <string name="channel_yes">Sí</string>
-    <string name="update_allow_unknown_apps">Permite que Mochy instale apps desconocidas en Ajustes, luego vuelve y toca Instalar aquí de nuevo.</string>
+    <string name="update_allow_unknown_apps">Permite que ChordWave instale apps desconocidas en Ajustes, luego vuelve y toca Instalar aquí de nuevo.</string>
     <string name="mochy_music_title">mochy MUSIC</string>
     <string name="developer_name">mochyDH P ASHOKAN</string>
     <string name="collaborator_tboyke">T-Boyke</string>

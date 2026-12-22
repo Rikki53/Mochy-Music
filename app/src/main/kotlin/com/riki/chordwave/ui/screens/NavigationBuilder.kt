@@ -702,9 +702,6 @@ fun NavGraphBuilder.navigationBuilder(
         )
     }
 
-    composable(com.riki.chordwave.ui.screens.settings.integrations.discord.DiscordRoute) {
-        com.riki.chordwave.ui.screens.settings.integrations.discord.DiscordScreen(navController = navController)
-    }
 
     composable(com.riki.chordwave.ui.screens.social.SocialRoutes.Socials) {
         val menuState = LocalMenuState.current

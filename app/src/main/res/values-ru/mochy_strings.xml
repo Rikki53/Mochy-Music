@@ -328,7 +328,7 @@
     <string name="scrobble_page_subtitle">Скробблинг</string>
     <string name="scrobble_account">Аккаунт</string>
     <string name="scrobble_sign_in_title">Войти в %1$s</string>
-    <string name="scrobble_not_set_up">Не настроено в этой сборке Mochy</string>
+    <string name="scrobble_not_set_up">Не настроено в этой сборке ChordWave</string>
     <string name="scrobble_to">Скробблить в %1$s</string>
     <string name="scrobble_signed_in_as">Вы вошли как %1$s</string>
     <string name="scrobble_paused_signed_in_as">Приостановлено. Вы вошли как %1$s</string>
@@ -344,10 +344,10 @@
         <item quantity="other">%d прослушивания ждут отправки</item>
     </plurals>
     <string name="scrobble_all_sent">Всё отправлено</string>
-    <string name="scrobble_send_later">Пока не удалось отправить. Mochy продолжит попытки, как только появится сеть.</string>
+    <string name="scrobble_send_later">Пока не удалось отправить. ChordWave продолжит попытки, как только появится сеть.</string>
     <string name="scrobble_signed_in">Вы вошли в %1$s как %2$s. Прослушанные треки теперь скробблятся.</string>
-    <string name="scrobble_signed_out">%1$s завершил сеанс Mochy. Войдите снова в разделе «Настройки → Интеграции», чтобы продолжить скробблинг.</string>
-    <string name="scrobble_sign_in_body">Используйте имя пользователя и пароль от %1$s. Mochy сохраняет только ключ входа от %1$s и никогда не хранит ваш пароль.</string>
+    <string name="scrobble_signed_out">%1$s завершил сеанс ChordWave. Войдите снова в разделе «Настройки → Интеграции», чтобы продолжить скробблинг.</string>
+    <string name="scrobble_sign_in_body">Используйте имя пользователя и пароль от %1$s. ChordWave сохраняет только ключ входа от %1$s и никогда не хранит ваш пароль.</string>
     <string name="scrobble_token_sign_in_body">Вставьте ваш токен пользователя %1$s. Вы можете скопировать его на странице настроек %1$s.</string>
     <string name="scrobble_username_hint">Ваше имя пользователя %1$s</string>
     <string name="scrobble_password_hint">Ваш пароль %1$s</string>
@@ -767,7 +767,7 @@
     <string name="discord_clear_on_pause">Очищать статус при паузе</string>
     <string name="discord_clear_on_pause_desc">Убирает трек из вашего профиля при паузе и возвращает обратно при возобновлении воспроизведения.</string>
     <string name="discord_login_note">Открывает собственную страницу входа Discord в браузере. Ваш пароль остаётся только в Discord.</string>
-    <string name="discord_permissions_note">На странице Discord также указаны ваши друзья и приглашения, так как они входят в набор разрешений для статуса. Mochy читает только ваше имя и аватар, а также показывает, что вы слушаете.</string>
+    <string name="discord_permissions_note">На странице Discord также указаны ваши друзья и приглашения, так как они входят в набор разрешений для статуса. ChordWave читает только ваше имя и аватар, а также показывает, что вы слушаете.</string>
     <string name="discord_button_text_variables">Переменные: {song_name}, {artist_name}, {album_name}</string>
     <string name="discord_rpc_preview">Предпросмотр Rich Presence</string>
     <string name="discord_presence">Присутствие</string>
@@ -898,10 +898,10 @@
     <string name="home_new_from_your_artists">Новинки ваших исполнителей</string>
     <string name="computer_songs_title">Треки на %1$s</string>
     <string name="computer_songs_count">%1$d треков. Нажмите на любой, чтобы воспроизвести с компьютера.</string>
-    <string name="computer_songs_empty">%1$s пока не делится треками. Включите общий доступ к музыке в Mochy на компьютере и оставьте программу открытой.</string>
+    <string name="computer_songs_empty">%1$s пока не делится треками. Включите общий доступ к музыке в ChordWave на компьютере и оставьте программу открытой.</string>
     <string name="computer_save">Скопировать на телефон</string>
     <string name="computer_copying">Копирование %1$s на телефон…</string>
-    <string name="computer_copied">Трек %1$s теперь на телефоне в папке Music/Mochy</string>
+    <string name="computer_copied">Трек %1$s теперь на телефоне в папке Music/ChordWave</string>
     <string name="computer_copy_failed">Не удалось скопировать %1$s. Проверьте, что оба устройства подключены к одной сети Wi-Fi, и попробуйте снова.</string>
     <string name="all_time_hits">Хиты всех времён</string>
     <string name="most_played_genre">Самое прослушиваемое: %1$s</string>
@@ -1115,8 +1115,8 @@
     <string name="settings_blend_ahead_desc">Предзагрузка большего числа треков сохраняет плавный переход, если вы пропускаете несколько песен подряд. Расходует немного больше трафика.</string>
     <string name="settings_blend_ahead_saver">Включена экономия трафика, поэтому заранее загружается только следующий трек.</string>
     <string name="crossmix_style_title">Переход</string>
-    <string name="crossmix_style_desc">Позвольте Mochy подбирать переход для каждой пары треков или слушайте один и тот же каждый раз</string>
-    <string name="crossmix_style_auto">Выбор Mochy</string>
+    <string name="crossmix_style_desc">Позвольте ChordWave подбирать переход для каждой пары треков или слушайте один и тот же каждый раз</string>
+    <string name="crossmix_style_auto">Выбор ChordWave</string>
     <string name="crossmix_style_choose">Выбрать переход</string>
     <string name="crossmix_length_title">Длительность</string>
     <string name="crossmix_length_desc">Как долго два трека звучат вместе. Для длинных сведений нужны треки с совпадающим ритмом.</string>
@@ -1148,7 +1148,7 @@
     <string name="speed_only_this_song_detail">%1$s сохранит эту скорость и высоту тона. Остальные треки будут играть как обычно.</string>
     <string name="discord_custom_pick">Выбрать картинку</string>
     <string name="discord_custom_change">Сменить картинку</string>
-    <string name="discord_custom_note">Discord показывает только картинки из сети, поэтому Mochy загружает ваше изображение на бесплатный файлообменник и отображает его оттуда.</string>
+    <string name="discord_custom_note">Discord показывает только картинки из сети, поэтому ChordWave загружает ваше изображение на бесплатный файлообменник и отображает его оттуда.</string>
     <string name="discord_custom_failed">Не удалось использовать эту картинку. Попробуйте другую.</string>
     <string name="search_in_playlist">Поиск в этом плейлисте…</string>
     <string name="search_in_album">Поиск в этом альбоме…</string>
@@ -1166,11 +1166,11 @@
     <string name="recent_search_playlist">Плейлист · %1$s</string>
     <string name="recent_search_artist">Исполнитель</string>
     <string name="recent_search_remove">Удалить из недавних запросов</string>
-    <string name="floating_lyrics_open">Открыть Mochy</string>
+    <string name="floating_lyrics_open">Открыть ChordWave</string>
     <string name="floating_lyrics_close">Закрыть</string>
     <string name="floating_lyrics_never">Больше не показывать</string>
     <string name="floating_lyrics_turned_off">Плавающий текст выключен. Вы можете включить его обратно в Настройках.</string>
-    <string name="floating_lyrics_permission">Разрешите Mochy отображение поверх других приложений для показа плавающего текста</string>
+    <string name="floating_lyrics_permission">Разрешите ChordWave отображение поверх других приложений для показа плавающего текста</string>
     <string name="swipe_action_library">Добавить или удалить из библиотеки</string>
     <string name="swipe_action_details">Показать подробности</string>
     <string name="menu_ai_translation">ИИ-перевод</string>

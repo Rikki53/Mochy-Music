@@ -49,7 +49,7 @@ import com.riki.chordwave.link.tv.TvControl
 import com.riki.chordwave.link.tv.TvProfile
 import com.riki.chordwave.link.tv.TvProfiles
 import com.riki.chordwave.ui.component.LocalZoomOutOverlayState
-import com.riki.chordwave.ui.screens.donate.showDonateSheet
+import com.riki.chordwave.ui.screens.donate.showSupportSheet
 import com.riki.chordwave.ui.screens.update.rememberUpdateState
 import com.riki.chordwave.ui.screens.update.showUpdateSheet
 
@@ -89,7 +89,7 @@ internal fun TvMochyScreen(profile: TvProfile) {
             popup.showUpdateSheet(updateState)
         },
         TvMochyTile("support", stringResource(R.string.tv_mochy_support), stringResource(R.string.tv_mochy_support_detail), R.drawable.favorite) {
-            popup.showDonateSheet()
+            popup.showSupportSheet()
         },
     )
 

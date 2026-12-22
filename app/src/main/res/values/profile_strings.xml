@@ -17,9 +17,9 @@
     <string name="profile_come_back_later">come back later</string>
     <string name="profile_swipe_up_to_close">swipe up to close</string>
 
-    <!-- Mochy Page Sections & Actions -->
+    <!-- ChordWave Page Sections & Actions -->
     <string name="profile_section_what_to_do">What you want to do?</string>
-    <string name="profile_section_mochy_stuff">mochy stuff</string>
+    <string name="profile_section_mochy_stuff">chordwave stuff</string>
     <string name="profile_listening_stats">Listening stats</string>
     <string name="profile_module_store">Module store</string>
     <string name="profile_version_label">version</string>
@@ -51,7 +51,7 @@
 
     <!-- Edit Profile Sheet -->
     <string name="profile_edit_title">Edit profile</string>
-    <string name="profile_data_privacy_hint">Mochy will never store your data online!</string>
+    <string name="profile_data_privacy_hint">ChordWave will never store your data online!</string>
     <string name="profile_done">Done</string>
     <string name="profile_username_label">username</string>
     <string name="profile_username_placeholder">username</string>

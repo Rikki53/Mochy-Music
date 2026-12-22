@@ -168,7 +168,7 @@ internal fun LockScreenTitleInline(
         modifier = modifier,
     ) {
         Text(
-            text = title.ifBlank { "Mochy" },
+            text = title.ifBlank { "ChordWave" },
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
             style = TextStyle(

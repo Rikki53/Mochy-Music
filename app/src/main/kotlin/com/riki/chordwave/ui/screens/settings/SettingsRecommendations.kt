@@ -48,7 +48,6 @@ import com.riki.chordwave.constants.BlurQualityKey
 import com.riki.chordwave.constants.CanvasThumbnailAnimationKey
 import com.riki.chordwave.constants.CrossmixMode
 import com.riki.chordwave.constants.DataSaverKey
-import com.riki.chordwave.constants.DiscordAccessTokenKey
 import com.riki.chordwave.constants.FloatingLyricsKey
 import com.riki.chordwave.constants.HomeStyleKey
 import com.riki.chordwave.constants.LarpModeKey
@@ -69,7 +68,6 @@ import com.riki.chordwave.scrobble.ScrobbleSite
 import com.riki.chordwave.ui.component.SettingsHighlight
 import com.riki.chordwave.ui.screens.devices.DeviceIntegrationRoute
 import com.riki.chordwave.ui.screens.settings.importsync.ImportSyncRoute
-import com.riki.chordwave.ui.screens.settings.integrations.discord.DiscordRoute
 import com.riki.chordwave.ui.screens.settings.integrations.scrobbleServiceRoute
 import com.riki.chordwave.ui.theme.CircleShape
 import com.riki.chordwave.ui.theme.InterFontFamily
@@ -288,13 +286,6 @@ private val RecommendedOptions = listOf(
                 it.prefs[LibreFmSessionKey].isNullOrEmpty() &&
                 it.prefs[ListenBrainzTokenKey].isNullOrEmpty()
         },
-    ),
-    RecommendedSetting(
-        titleRes = R.string.settings_rec_discord,
-        pageRes = R.string.integrations,
-        route = DiscordRoute,
-        icon = { painterResource(R.drawable.discord) },
-        applies = { it.prefs[DiscordAccessTokenKey].isNullOrEmpty() },
     ),
     RecommendedSetting(
         titleRes = R.string.settings_rec_import,

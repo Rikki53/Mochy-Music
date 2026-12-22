@@ -27,7 +27,6 @@ import com.riki.chordwave.ui.component.SubSettingsScaffold
 import com.riki.chordwave.ui.screens.settings.importsync.YouTubeSyncRoute
 import com.riki.chordwave.ui.screens.settings.importsync.rememberYouTubeSignedIn
 import com.riki.chordwave.ui.screens.settings.integrations.backup.BackupRoute
-import com.riki.chordwave.ui.screens.settings.integrations.discord.DiscordRoute
 import com.riki.chordwave.utils.rememberPreference
 import com.riki.chordwave.viewmodels.ModulesViewModel
 
@@ -80,12 +79,7 @@ fun IntegrationsScreen(navController: NavController, modules: ModulesViewModel =
                     onClick = { navController.navigate(appManagerRoute(Slot.Accounts)) },
                 )
             }
-            IntegrationRow(
-                name = "Discord",
-                description = stringResource(R.string.integration_discord_desc),
-                icon = R.drawable.integration_discord,
-                onClick = { navController.navigate(DiscordRoute) },
-            )
+            // ChordWave hides the Discord integration entry
             IntegrationRow(
                 name = ScrobbleSite.LASTFM.label,
                 description = stringResource(R.string.integration_scrobbling_desc, ScrobbleSite.LASTFM.label),

@@ -30,7 +30,6 @@ import com.riki.chordwave.ui.screens.settings.importsync.ImportSyncRoute
 import com.riki.chordwave.ui.screens.settings.integrations.IntegrationsRoute
 import com.riki.chordwave.ui.screens.settings.integrations.ScrobbleServiceRoute
 import com.riki.chordwave.ui.screens.settings.integrations.backup.BackupRoute
-import com.riki.chordwave.ui.screens.settings.integrations.discord.DiscordRoute
 import com.riki.chordwave.ui.screens.settings.modules.ModulesRoute
 import com.riki.chordwave.ui.screens.settings.storage.StorageRoute
 import com.riki.chordwave.ui.theme.InterFontFamily
@@ -55,7 +54,6 @@ val SettingsPaneRoutes = setOf(
     SecuritySettingsRoute,
     IntegrationsRoute,
     com.riki.chordwave.ui.screens.settings.integrations.IntegrationManageRoutePattern,
-    DiscordRoute,
     ScrobbleServiceRoute,
     BackupRoute,
     ProxySettingsRoute,

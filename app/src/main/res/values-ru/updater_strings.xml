@@ -90,5 +90,5 @@
     <string name="channel_release_warning">Следующим обновлением придёт релиз, а ночные сборки перестанут предлагаться.</string>
     <string name="channel_yes">Да</string>
     <string name="channel_no">Нет</string>
-    <string name="update_allow_unknown_apps">Разрешите Mochy установку из неизвестных источников в настройках, затем вернитесь и снова нажмите «Установить».</string>
+    <string name="update_allow_unknown_apps">Разрешите ChordWave установку из неизвестных источников в настройках, затем вернитесь и снова нажмите «Установить».</string>
 </resources>

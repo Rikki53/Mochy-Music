@@ -131,10 +131,10 @@ private fun ReadingCredit(lines: List<com.riki.chordwave.lyrics.LyricsEntry>) {
     val library = when (switch) {
         com.riki.chordwave.constants.LyricsRomanizeJapaneseKey -> "Kuromoji"
         com.riki.chordwave.constants.LyricsRomanizeChineseKey -> "TinyPinyin"
-        else -> "Mochy"
+        else -> "ChordWave"
     }
     // only japanese and chinese turn into hangul, the rest stay in latin letters
-    val inHangul = script == "hangul" && library != "Mochy"
+    val inHangul = script == "hangul" && library != "ChordWave"
     Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
         LabeledText(
             label = stringResource(R.string.pc_lyrics_reading_source),

@@ -702,7 +702,7 @@
     <string name="integration_scrobbling_desc">Scrobbling de %1$s</string>
     <string name="scrobble_account">Cuenta</string>
     <string name="scrobble_sign_in_title">Iniciar sesión en %1$s</string>
-    <string name="scrobble_not_set_up">No está configurado en esta versión de Mochy</string>
+    <string name="scrobble_not_set_up">No está configurado en esta versión de ChordWave</string>
     <string name="scrobble_to">Hacer scrobble a %1$s</string>
     <string name="scrobble_signed_in_as">Sesión iniciada como %1$s</string>
     <string name="scrobble_paused_signed_in_as">En pausa. Sesión iniciada como %1$s</string>
@@ -717,10 +717,10 @@
         <item quantity="other">%d reproducciones pendientes de enviar</item>
     </plurals>
     <string name="scrobble_all_sent">Todo enviado</string>
-    <string name="scrobble_send_later">No se pudieron enviar todavía. Mochy lo seguirá intentando cada vez que tengas conexión.</string>
+    <string name="scrobble_send_later">No se pudieron enviar todavía. ChordWave lo seguirá intentando cada vez que tengas conexión.</string>
     <string name="scrobble_signed_in">Sesión iniciada en %1$s como %2$s. Las canciones que reproduzcas se enviarán como scrobbles desde ahora.</string>
-    <string name="scrobble_signed_out">%1$s cerró la sesión de Mochy. Inicia sesión de nuevo en Ajustes → Integraciones para seguir haciendo scrobbling.</string>
-    <string name="scrobble_sign_in_body">Usa tu nombre de usuario y contraseña de %1$s. Mochy solo guarda la clave de acceso que envía %1$s, nunca tu contraseña.</string>
+    <string name="scrobble_signed_out">%1$s cerró la sesión de ChordWave. Inicia sesión de nuevo en Ajustes → Integraciones para seguir haciendo scrobbling.</string>
+    <string name="scrobble_sign_in_body">Usa tu nombre de usuario y contraseña de %1$s. ChordWave solo guarda la clave de acceso que envía %1$s, nunca tu contraseña.</string>
     <string name="scrobble_token_sign_in_body">Pega tu token de usuario de %1$s. Puedes copiarlo desde la página de ajustes de %1$s.</string>
     <string name="scrobble_username_hint">Tu nombre de usuario de %1$s</string>
     <string name="scrobble_password_hint">Tu contraseña de %1$s</string>
@@ -771,7 +771,7 @@
     <string name="discord_clear_on_pause">Borrar estado al pausar</string>
     <string name="discord_clear_on_pause_desc">Quita la canción de tu perfil en cuanto pausas y la vuelve a poner cuando reproduces de nuevo.</string>
     <string name="discord_login_note">Abre la página de inicio de sesión de Discord en tu navegador. Tu contraseña se queda con Discord.</string>
-    <string name="discord_permissions_note">La página de Discord también menciona tus amigos e invitaciones, porque vienen incluidos con el uso compartido de estado. Mochy solo lee tu nombre y tu foto, y muestra lo que estás escuchando.</string>
+    <string name="discord_permissions_note">La página de Discord también menciona tus amigos e invitaciones, porque vienen incluidos con el uso compartido de estado. ChordWave solo lee tu nombre y tu foto, y muestra lo que estás escuchando.</string>
     <string name="speed_dial">Retoma tu música</string>
     <string name="pin_to_speed_dial">Fijar en la biblioteca</string>
     <string name="unpin_from_speed_dial">Quitar de la biblioteca</string>
@@ -841,7 +841,7 @@
     <string name="welcome_update_status">Actualizado</string>
     <string name="welcome_update_intro">Para que tengas siempre las últimas funciones y mejoras de seguridad.</string>
     <string name="welcome_checking_updates">Buscando actualizaciones…</string>
-    <string name="welcome_up_to_date">¡Mochy está actualizado!</string>
+    <string name="welcome_up_to_date">¡ChordWave está actualizado!</string>
     <string name="welcome_update_available">Hay una nueva versión disponible: %s</string>
     <string name="welcome_everything_ready">Todo está actualizado</string>
     <string name="error_loading_commits">No se pudieron cargar los commits porque no me pagaste ?</string>
@@ -866,10 +866,10 @@
     <string name="build_stable">ESTABLE</string>
     <string name="computer_songs_title">Canciones en %1$s</string>
     <string name="computer_songs_count">%1$d canciones. Toca una para reproducirla desde la computadora.</string>
-    <string name="computer_songs_empty">%1$s aún no comparte ninguna canción. Activa allá la opción de compartir canciones en Mochy y mantenla abierta.</string>
+    <string name="computer_songs_empty">%1$s aún no comparte ninguna canción. Activa allá la opción de compartir canciones en ChordWave y mantenla abierta.</string>
     <string name="computer_save">Copiar a este teléfono</string>
     <string name="computer_copying">Copiando %1$s a este teléfono…</string>
-    <string name="computer_copied">%1$s ya está en este teléfono, en Music/Mochy</string>
+    <string name="computer_copied">%1$s ya está en este teléfono, en Music/ChordWave</string>
     <string name="computer_copy_failed">No se pudo copiar %1$s. Revisa que ambos estén en la misma red Wi-Fi e inténtalo de nuevo.</string>
     <string name="video_mode">Video completo</string>
     <string name="video_mode_exit">Salir del modo video</string>
@@ -1059,8 +1059,8 @@
     <string name="settings_blend_ahead_desc">Más canciones por adelantado mantienen suave el fundido cuando saltas varias seguidas. Usa un poco más de datos.</string>
     <string name="settings_blend_ahead_saver">El ahorro de datos está activado, así que solo se carga por adelantado la siguiente canción.</string>
     <string name="crossmix_style_title">Transición</string>
-    <string name="crossmix_style_desc">Deja que Mochy elija la que mejor va con cada par, o escucha siempre la misma</string>
-    <string name="crossmix_style_auto">Que Mochy elija</string>
+    <string name="crossmix_style_desc">Deja que ChordWave elija la que mejor va con cada par, o escucha siempre la misma</string>
+    <string name="crossmix_style_auto">Que ChordWave elija</string>
     <string name="crossmix_style_choose">Elige una transición</string>
     <string name="crossmix_length_title">Duración</string>
     <string name="crossmix_length_desc">Cuánto suenan juntas las dos canciones. Las mezclas largas necesitan dos canciones que coincidan en el ritmo.</string>
@@ -1090,7 +1090,7 @@
     <string name="speed_only_this_song_detail">%1$s mantiene esta velocidad y tono. Las demás canciones suenan como siempre.</string>
     <string name="discord_custom_pick">Elegir una imagen</string>
     <string name="discord_custom_change">Cambiar imagen</string>
-    <string name="discord_custom_note">Discord solo muestra imágenes de la web, así que Mochy sube la tuya a un servicio de alojamiento gratuito y la muestra desde allí.</string>
+    <string name="discord_custom_note">Discord solo muestra imágenes de la web, así que ChordWave sube la tuya a un servicio de alojamiento gratuito y la muestra desde allí.</string>
     <string name="discord_custom_failed">No se pudo usar esa imagen. Prueba con otra.</string>
     <string name="search_in_playlist">Buscar en esta playlist…</string>
     <string name="search_in_album">Buscar en este álbum…</string>
@@ -1107,11 +1107,11 @@
     <string name="recent_search_album">Álbum · %1$s</string>
     <string name="recent_search_artist">Artista</string>
     <string name="recent_search_remove">Quitar de búsquedas recientes</string>
-    <string name="floating_lyrics_open">Abrir Mochy</string>
+    <string name="floating_lyrics_open">Abrir ChordWave</string>
     <string name="floating_lyrics_close">Cerrar</string>
     <string name="floating_lyrics_never">No volver a mostrar</string>
     <string name="floating_lyrics_turned_off">Las letras flotantes están desactivadas. Puedes volver a activarlas en Ajustes.</string>
-    <string name="floating_lyrics_permission">Permite que Mochy se muestre sobre otras apps para que las letras floten</string>
+    <string name="floating_lyrics_permission">Permite que ChordWave se muestre sobre otras apps para que las letras floten</string>
     <string name="swipe_action_library">Agregar o quitar de la biblioteca</string>
     <string name="swipe_action_details">Ver detalles</string>
     <string name="menu_ai_translation">Traducción con IA</string>
@@ -1173,10 +1173,10 @@
     <string name="transition_seconds">%1$ds</string>
     <string name="transition_crossmix">CrossMix</string>
     <string name="recent_search_playlist">Playlist · %1$s</string>
-    <string name="copy_mochy_playlist_link">Copiar enlace de la playlist de Mochy</string>
+    <string name="copy_mochy_playlist_link">Copiar enlace de la playlist de ChordWave</string>
     <string name="copy_yt_playlist_link">Copiar enlace de la playlist de YouTube</string>
-    <string name="mochy_playlist_link_copied">Enlace de la playlist de Mochy copiado</string>
+    <string name="mochy_playlist_link_copied">Enlace de la playlist de ChordWave copiado</string>
     <string name="yt_playlist_link_copied">Enlace de la playlist de YouTube copiado</string>
-    <string name="playlist_sharing_link">Creando enlace de la playlist de Mochy…</string>
-    <string name="playlist_share_link_failed">No se pudo crear el enlace de la playlist de Mochy</string>
+    <string name="playlist_sharing_link">Creando enlace de la playlist de ChordWave…</string>
+    <string name="playlist_share_link_failed">No se pudo crear el enlace de la playlist de ChordWave</string>
 </resources>

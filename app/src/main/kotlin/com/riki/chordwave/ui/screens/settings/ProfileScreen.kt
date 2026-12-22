@@ -173,15 +173,12 @@ import com.riki.chordwave.ui.screens.recap.recapBarcodeCaption
 import com.riki.chordwave.ui.screens.recap.recapBarcodePayload
 import com.riki.chordwave.ui.screens.recap.recapDots
 import com.riki.chordwave.ui.screens.recap.rememberRecapTime
-import com.riki.chordwave.core.updater.DiscordUrl
 import com.riki.chordwave.ui.screens.settings.devspace.DevAvatar
 import com.riki.chordwave.ui.screens.settings.devspace.DevPeople
 import com.riki.chordwave.ui.screens.settings.devspace.DevPlaygroundRoute
-import com.riki.chordwave.ui.screens.settings.devspace.openDevUrl
 import com.riki.chordwave.ui.screens.settings.modules.ModuleBrowserRoute
 import com.riki.chordwave.ui.screens.setup.onboarding.IdCardAspect
 import com.riki.chordwave.ui.screens.setup.onboarding.ProfileIdCard
-import com.riki.chordwave.ui.screens.social.SocialRoutes
 import com.riki.chordwave.ui.screens.update.rememberUpdateState
 import com.riki.chordwave.ui.screens.update.showAboutSheet
 import com.riki.chordwave.ui.screens.update.showUpdateSheet
@@ -917,58 +914,7 @@ fun ProfileScreen(navController: NavController) {
                             )
                         }
                         Spacer(Modifier.height(12.dp))
-                        MascotBannerCard(
-                            mascotRes = R.drawable.mochy_box,
-                            title = stringResource(R.string.profile_module_store),
-                            onClick = {
-                                navController.navigate(
-                                    if (ModuleFeed.FeedUrl.isNotBlank()) ModuleBrowserRoute else "modules",
-                                )
-                            },
-                        )
-
-                        val menuState = com.riki.chordwave.ui.component.LocalMenuState.current
-                        val rewrapCard = com.riki.chordwave.ui.component.rememberRewrapHero()
-
-                        Spacer(Modifier.height(26.dp))
-                        SectionHeading(stringResource(R.string.profile_section_mochy_stuff))
-                        if (rewrapCard != null) {
-                            com.riki.chordwave.ui.component.RewrapPillBanner(
-                                card = rewrapCard,
-                                onClick = { menuState.showRewarpStory() },
-                            )
-                            Spacer(Modifier.height(12.dp))
-                        }
-                        VersionCard(
-                            hasUpdate = hasUpdate,
-                            onCardClick = { zoomOutState.showUpdateSheet(updateState, onOpenDevSpace = openDevSpace) },
-                        )
-                        Spacer(Modifier.height(12.dp))
-                        DeveloperCard(onClick = { zoomOutState.showAboutSheet(onOpenDevSpace = openDevSpace) })
-                        Spacer(Modifier.height(12.dp))
-                        Row(
-                            horizontalArrangement = Arrangement.spacedBy(12.dp),
-                            modifier = Modifier.fillMaxWidth(),
-                        ) {
-                            SupportTile(
-                                onClick = { zoomOutState.showSupportSheet() },
-                                modifier = Modifier.weight(1f),
-                            )
-                            PlaygroundTile(
-                                onClick = { navController.navigate(DevPlaygroundRoute) },
-                                modifier = Modifier.weight(1f),
-                            )
-                        }
-                        Spacer(Modifier.height(12.dp))
-                        MascotBannerCard(
-                            mascotRes = R.drawable.mochy_discord,
-                            eyebrow = stringResource(R.string.profile_join_bar_eyebrow),
-                            title = stringResource(R.string.profile_join_bar_title),
-                            contentDescription = stringResource(R.string.profile_discord_cd),
-                            onClick = { context.openDevUrl(DiscordUrl) },
-                        )
-                        Spacer(Modifier.height(12.dp))
-                        SocialsTile(onClick = { navController.navigate(SocialRoutes.Socials) })
+                        // ChordWave hides the Discord bar banner and Socials entry
                         Spacer(Modifier.height(180.dp))
                     }
                     },

@@ -62,7 +62,7 @@ internal object ScriptSecurityScanner {
             findings += ScriptFinding(FindingKind.PlainHttp, false, link, detail(R.string.s3_scan_plain_http, "uses unencrypted http://"))
         }
         if (SecretGuard.containsSecret(link)) {
-            findings += ScriptFinding(FindingKind.SecretAccess, true, link, detail(R.string.s3_scan_secret, "carries a Mochy secret"))
+            findings += ScriptFinding(FindingKind.SecretAccess, true, link, detail(R.string.s3_scan_secret, "carries a ChordWave secret"))
         }
         return resultOf(listOf(link.substringAfter("://").take(60)), findings)
     }
@@ -198,13 +198,13 @@ internal object ScriptSecurityScanner {
         Regex("""innerTubeCookie|SAPISID|PAPISID|__Secure-3PSID""", RegexOption.IGNORE_CASE) to
             (R.string.s3_scan_rule_yt_cookies to "references YouTube login cookies"),
         Regex("""cloud_backup_account|\.vault_k|mochy_secrets|SecretVault|SecretPreferences""", RegexOption.IGNORE_CASE) to
-            (R.string.s3_scan_rule_secret_vault to "targets Mochy secret storage"),
+            (R.string.s3_scan_rule_secret_vault to "targets ChordWave secret storage"),
         Regex("""webdav[_-]?(pass|pwd|password|user|auth)|proxyPassword|discordAccessToken|discordRefreshToken""", RegexOption.IGNORE_CASE) to
             (R.string.s3_scan_rule_saved_tokens to "targets saved account passwords/tokens"),
         Regex("""settings\.preferences_pb|/data/data/|/data/user/|shared_prefs|no_backup""", RegexOption.IGNORE_CASE) to
             (R.string.s3_scan_rule_private_files to "probes private app files"),
         Regex("""(mochy-module-feed\.mochyy\.workers\.dev|feed\.mochy\.fun)""", RegexOption.IGNORE_CASE) to
-            (R.string.s3_scan_rule_store_api to "targets Mochy's own module store API"),
+            (R.string.s3_scan_rule_store_api to "targets ChordWave's own module store API"),
     )
 
     private val BlockedLocalRules = listOf(
