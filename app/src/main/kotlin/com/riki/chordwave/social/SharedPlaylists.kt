@@ -9,7 +9,7 @@ import com.riki.chordwave.db.MusicDatabase
 import com.riki.chordwave.db.entities.PlaylistEntity
 import com.riki.chordwave.db.entities.PlaylistSongMap
 import com.riki.chordwave.models.MediaMetadata
-import com.riki.chordwave.module.catalog.SongItem
+import com.mochyy.mochymusic.module.catalog.SongItem
 import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers

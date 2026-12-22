@@ -7,10 +7,10 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.riki.chordwave.R
 import com.riki.chordwave.importer.account.AccountService
-import com.riki.chordwave.module.AccountState
-import com.riki.chordwave.module.MochyModule
-import com.riki.chordwave.module.ServiceHeaders
-import com.riki.chordwave.module.ServiceIds
+import com.mochyy.mochymusic.module.AccountState
+import com.mochyy.mochymusic.module.MochyModule
+import com.mochyy.mochymusic.module.ServiceHeaders
+import com.mochyy.mochymusic.module.ServiceIds
 import com.riki.chordwave.modules.security.ModuleUrlGuard
 import com.riki.chordwave.ui.component.PopupSheetState
 import com.riki.chordwave.ui.screens.settings.importsync.CaptureWebContent

@@ -7,7 +7,7 @@ import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.riki.chordwave.backend.CatalogBackend
-import com.riki.chordwave.module.catalog.BrowseResult
+import com.mochyy.mochymusic.module.catalog.BrowseResult
 import com.riki.chordwave.constants.HideExplicitKey
 import com.riki.chordwave.constants.HideVideoSongsKey
 import com.riki.chordwave.constants.HideYoutubeShortsKey

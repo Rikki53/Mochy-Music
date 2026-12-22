@@ -45,9 +45,9 @@ import com.riki.chordwave.ui.screens.library.LibraryGridArtwork
 import com.riki.chordwave.ui.screens.search.SearchColors
 import com.riki.chordwave.ui.theme.RoundedCornerShape
 import com.riki.chordwave.utils.makeTimeString
-import com.riki.chordwave.module.catalog.SongItem
-import com.riki.chordwave.module.catalog.WatchEndpoint.Companion.MUSIC_VIDEO_TYPE_ATV
-import com.riki.chordwave.module.catalog.WatchEndpoint.Companion.MUSIC_VIDEO_TYPE_OMV
+import com.mochyy.mochymusic.module.catalog.SongItem
+import com.mochyy.mochymusic.module.catalog.WatchEndpoint.Companion.MUSIC_VIDEO_TYPE_ATV
+import com.mochyy.mochymusic.module.catalog.WatchEndpoint.Companion.MUSIC_VIDEO_TYPE_OMV
 import kotlinx.coroutines.launch
 import kotlin.math.abs
 import kotlin.math.roundToInt

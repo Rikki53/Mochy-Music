@@ -47,7 +47,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import coil3.compose.AsyncImage
 import com.riki.chordwave.backend.CatalogBackend
-import com.riki.chordwave.module.catalog.SongItem
+import com.mochyy.mochymusic.module.catalog.SongItem
 import com.riki.chordwave.LocalDatabase
 import com.riki.chordwave.R
 import com.riki.chordwave.songedit.SongEditSaver
@@ -209,7 +209,7 @@ private fun VideoPickerContent(state: VideoPickState) {
         delay(SearchSettleMs)
         state.searching = true
         val found = withContext(Dispatchers.IO) {
-            CatalogBackend.search(text, com.riki.chordwave.module.catalog.SearchFilter.FILTER_VIDEO).getOrNull()?.items.orEmpty().filterIsInstance<SongItem>()
+            CatalogBackend.search(text, com.mochyy.mochymusic.module.catalog.SearchFilter.FILTER_VIDEO).getOrNull()?.items.orEmpty().filterIsInstance<SongItem>()
         }
         state.results.clear()
         state.results.addAll(found)

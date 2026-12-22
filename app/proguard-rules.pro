@@ -139,11 +139,11 @@
 
 ## Modules from a zip and compiled .mochypck packs
 # a pack's code reaches mochy through the bridge and serializable catalog/pack wire types
--keep class com.riki.chordwave.module.bridge.shared.** { *; }
--keep class com.riki.chordwave.module.catalog.** { *; }
--keep class com.riki.chordwave.module.CatalogSessionConfig { *; }
--keep class com.riki.chordwave.module.Integration** { *; }
--keep class com.riki.chordwave.module.ResolvedLinkResult { *; }
+-keep class com.mochyy.mochymusic.module.bridge.shared.** { *; }
+-keep class com.mochyy.mochymusic.module.catalog.** { *; }
+-keep class com.mochyy.mochymusic.module.CatalogSessionConfig { *; }
+-keep class com.mochyy.mochymusic.module.Integration** { *; }
+-keep class com.mochyy.mochymusic.module.ResolvedLinkResult { *; }
 -keep class com.riki.chordwave.importer.ServiceHistoryArchive$** { *; }
 -keep class com.riki.chordwave.pack.** { *; }
 

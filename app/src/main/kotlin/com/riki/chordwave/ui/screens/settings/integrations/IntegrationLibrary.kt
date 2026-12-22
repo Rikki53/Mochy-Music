@@ -42,9 +42,9 @@ import androidx.compose.ui.unit.sp
 import coil3.compose.AsyncImage
 import com.riki.chordwave.R
 import com.riki.chordwave.importer.ServiceHistoryArchive
-import com.riki.chordwave.module.IntegrationAlbum
-import com.riki.chordwave.module.IntegrationPlaylist
-import com.riki.chordwave.module.IntegrationTrack
+import com.mochyy.mochymusic.module.IntegrationAlbum
+import com.mochyy.mochymusic.module.IntegrationPlaylist
+import com.mochyy.mochymusic.module.IntegrationTrack
 import com.riki.chordwave.ui.component.DefaultDialog
 import com.riki.chordwave.ui.screens.settings.integrations.discord.DiscordCard
 import com.riki.chordwave.ui.screens.settings.integrations.discord.DiscordColors

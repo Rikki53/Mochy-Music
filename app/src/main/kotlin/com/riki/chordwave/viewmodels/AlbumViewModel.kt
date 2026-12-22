@@ -7,8 +7,8 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.riki.chordwave.backend.CatalogBackend
 import com.riki.chordwave.backend.ExtendedMetadataBackend
-import com.riki.chordwave.module.catalog.AlbumItem
-import com.riki.chordwave.module.catalog.TextRun
+import com.mochyy.mochymusic.module.catalog.AlbumItem
+import com.mochyy.mochymusic.module.catalog.TextRun
 import com.riki.chordwave.db.MusicDatabase
 import com.riki.chordwave.utils.reportException
 import com.riki.chordwave.utils.ArtistImageResolver

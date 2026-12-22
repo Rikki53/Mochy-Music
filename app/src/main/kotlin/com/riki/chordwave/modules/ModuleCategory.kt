@@ -2,11 +2,11 @@
 
 package com.riki.chordwave.modules
 
-import com.riki.chordwave.module.MochyModule
-import com.riki.chordwave.module.ModuleFeature
-import com.riki.chordwave.module.ModuleIdentity
-import com.riki.chordwave.module.ServiceIntegrationModule
-import com.riki.chordwave.module.bridge.BridgedModule
+import com.mochyy.mochymusic.module.MochyModule
+import com.mochyy.mochymusic.module.ModuleFeature
+import com.mochyy.mochymusic.module.ModuleIdentity
+import com.mochyy.mochymusic.module.ServiceIntegrationModule
+import com.mochyy.mochymusic.module.bridge.BridgedModule
 import com.riki.chordwave.modules.code.CodeSkinModule
 
 enum class ModuleCategory(val wire: String) {
@@ -134,7 +134,7 @@ object ModuleCategories {
     private fun lookRow(module: MochyModule): ModuleSubcategory? {
         val skin = (module as? com.riki.chordwave.modules.skin.SkinSource)?.skin
             // a look with no parts of its own only sets mochy's own options, a player style among them
-            ?: return if (runCatching { (module as? com.riki.chordwave.module.LookModule)?.look?.containsKey(com.riki.chordwave.module.LookSetting.PLAYER_STYLE) }.getOrNull() == true) {
+            ?: return if (runCatching { (module as? com.mochyy.mochymusic.module.LookModule)?.look?.containsKey(com.mochyy.mochymusic.module.LookSetting.PLAYER_STYLE) }.getOrNull() == true) {
                 ModuleSubcategory.Player
             } else {
                 ModuleSubcategory.Theme

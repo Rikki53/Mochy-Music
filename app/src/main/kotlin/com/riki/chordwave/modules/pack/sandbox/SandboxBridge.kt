@@ -3,9 +3,9 @@
 package com.riki.chordwave.modules.pack.sandbox
 
 import android.content.Context
-import com.riki.chordwave.module.bridge.shared.BridgeReply
-import com.riki.chordwave.module.bridge.shared.HostBridge
-import com.riki.chordwave.module.bridge.shared.ModuleBridge
+import com.mochyy.mochymusic.module.bridge.shared.BridgeReply
+import com.mochyy.mochymusic.module.bridge.shared.HostBridge
+import com.mochyy.mochymusic.module.bridge.shared.ModuleBridge
 import java.util.concurrent.atomic.AtomicBoolean
 
 internal class SandboxBridge(

@@ -8,9 +8,9 @@ import com.riki.chordwave.importer.ImportedTrack
 import com.riki.chordwave.importer.obj
 import com.riki.chordwave.importer.string
 import com.riki.chordwave.importer.toImportedTrack
-import com.riki.chordwave.module.AccountState
-import com.riki.chordwave.module.IntegrationPlaylist
-import com.riki.chordwave.module.ServiceIntegrationModule
+import com.mochyy.mochymusic.module.AccountState
+import com.mochyy.mochymusic.module.IntegrationPlaylist
+import com.mochyy.mochymusic.module.ServiceIntegrationModule
 import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.JsonPrimitive
 import kotlinx.serialization.json.booleanOrNull

@@ -1,6 +1,6 @@
 package com.riki.chordwave.modules.web
 
-import com.riki.chordwave.module.HttpResponse
+import com.mochyy.mochymusic.module.HttpResponse
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.CoroutineStart
 import kotlinx.coroutines.Deferred

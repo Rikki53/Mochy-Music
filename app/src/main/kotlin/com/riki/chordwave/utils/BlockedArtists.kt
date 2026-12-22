@@ -7,10 +7,10 @@ import androidx.media3.common.MediaItem
 import com.riki.chordwave.db.entities.Song
 import com.riki.chordwave.extensions.metadata
 import com.riki.chordwave.models.MediaMetadata
-import com.riki.chordwave.module.catalog.AlbumItem
-import com.riki.chordwave.module.catalog.ArtistItem
-import com.riki.chordwave.module.catalog.CatalogItem
-import com.riki.chordwave.module.catalog.SongItem
+import com.mochyy.mochymusic.module.catalog.AlbumItem
+import com.mochyy.mochymusic.module.catalog.ArtistItem
+import com.mochyy.mochymusic.module.catalog.CatalogItem
+import com.mochyy.mochymusic.module.catalog.SongItem
 import kotlinx.coroutines.flow.StateFlow
 
 // artists you blocked: their songs, albums and cards stay out of home, radio and autoplay, whatever the ai filter is set to

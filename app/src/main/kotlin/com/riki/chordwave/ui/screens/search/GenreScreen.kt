@@ -73,11 +73,11 @@ import com.riki.chordwave.ui.utils.resize
 import com.riki.chordwave.ui.utils.stableStatusBars
 import com.riki.chordwave.viewmodels.CommunityPlaylistItem
 import com.riki.chordwave.viewmodels.GenreViewModel
-import com.riki.chordwave.module.catalog.AlbumItem
-import com.riki.chordwave.module.catalog.ArtistItem
-import com.riki.chordwave.module.catalog.PlaylistItem
-import com.riki.chordwave.module.catalog.SongItem
-import com.riki.chordwave.module.catalog.CatalogItem
+import com.mochyy.mochymusic.module.catalog.AlbumItem
+import com.mochyy.mochymusic.module.catalog.ArtistItem
+import com.mochyy.mochymusic.module.catalog.PlaylistItem
+import com.mochyy.mochymusic.module.catalog.SongItem
+import com.mochyy.mochymusic.module.catalog.CatalogItem
 
 private val HeaderHeight = 300.dp
 

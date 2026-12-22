@@ -1,9 +1,9 @@
 package com.riki.chordwave.importer
 
-import com.riki.chordwave.module.catalog.extractBrandPageId
-import com.riki.chordwave.module.catalog.hasYouTubeAuthCookie
-import com.riki.chordwave.module.catalog.normalizeDataSyncId
-import com.riki.chordwave.module.catalog.parseCookieString
+import com.mochyy.mochymusic.module.catalog.extractBrandPageId
+import com.mochyy.mochymusic.module.catalog.hasYouTubeAuthCookie
+import com.mochyy.mochymusic.module.catalog.normalizeDataSyncId
+import com.mochyy.mochymusic.module.catalog.parseCookieString
 import com.riki.chordwave.utils.SyncUtils
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse

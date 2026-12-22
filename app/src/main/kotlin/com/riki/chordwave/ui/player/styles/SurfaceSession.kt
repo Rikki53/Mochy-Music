@@ -10,7 +10,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.asImageBitmap
-import com.riki.chordwave.module.bridge.shared.SurfaceBridge
+import com.mochyy.mochymusic.module.bridge.shared.SurfaceBridge
 import com.riki.chordwave.modules.security.SecretGuard
 import timber.log.Timber
 import java.io.File

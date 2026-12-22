@@ -14,7 +14,7 @@ import java.time.LocalDateTime
 import java.time.ZoneOffset
 
 import com.riki.chordwave.R
-import com.riki.chordwave.module.catalog.IpVersion
+import com.mochyy.mochymusic.module.catalog.IpVersion
 
 val IsFirstRunKey = booleanPreferencesKey("isFirstRun")
 val EnableHighRefreshRateKey = booleanPreferencesKey("enableHighRefreshRate")

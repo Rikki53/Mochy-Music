@@ -3,8 +3,8 @@
 package com.riki.chordwave.importer
 
 import android.content.Context
-import com.riki.chordwave.module.catalog.CatalogArtistRef as Artist
-import com.riki.chordwave.module.catalog.SongItem
+import com.mochyy.mochymusic.module.catalog.CatalogArtistRef as Artist
+import com.mochyy.mochymusic.module.catalog.SongItem
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.decodeFromString
 import kotlinx.serialization.encodeToString

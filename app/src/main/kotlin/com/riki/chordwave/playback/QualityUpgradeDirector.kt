@@ -5,7 +5,7 @@ import androidx.media3.common.C
 import androidx.media3.common.Player
 import androidx.media3.common.util.UnstableApi
 import androidx.media3.exoplayer.ExoPlayer
-import com.riki.chordwave.module.SourceStream
+import com.mochyy.mochymusic.module.SourceStream
 import com.riki.chordwave.playback.audio.AudioSpectrum
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope

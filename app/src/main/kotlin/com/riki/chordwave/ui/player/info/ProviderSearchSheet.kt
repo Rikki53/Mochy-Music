@@ -64,9 +64,9 @@ import com.riki.chordwave.R
 import com.riki.chordwave.backend.CatalogBackend
 import com.riki.chordwave.backend.ServiceIntegrationBackend
 import com.riki.chordwave.models.MediaMetadata
-import com.riki.chordwave.module.TrackQuery
-import com.riki.chordwave.module.catalog.SearchFilter
-import com.riki.chordwave.module.catalog.SongItem
+import com.mochyy.mochymusic.module.TrackQuery
+import com.mochyy.mochymusic.module.catalog.SearchFilter
+import com.mochyy.mochymusic.module.catalog.SongItem
 import com.riki.chordwave.modules.SourceModules
 import com.riki.chordwave.modules.graph.AppRoutes
 import com.riki.chordwave.modules.graph.Slot

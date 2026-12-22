@@ -5,9 +5,9 @@ package com.riki.chordwave.viewmodels
 import android.content.Context
 import androidx.core.content.edit
 import com.riki.chordwave.utils.HomeVideo
-import com.riki.chordwave.module.catalog.CatalogItem
-import com.riki.chordwave.module.catalog.ExplorePage
-import com.riki.chordwave.module.catalog.HomePage
+import com.mochyy.mochymusic.module.catalog.CatalogItem
+import com.mochyy.mochymusic.module.catalog.ExplorePage
+import com.mochyy.mochymusic.module.catalog.HomePage
 import kotlinx.serialization.json.Json
 import java.io.File
 

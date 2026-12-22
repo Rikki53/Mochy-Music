@@ -7,13 +7,13 @@ import com.riki.chordwave.backend.CatalogBackend
 import com.riki.chordwave.backend.ExtendedMetadataBackend
 import com.riki.chordwave.backend.ServiceIntegrationBackend
 import com.riki.chordwave.backend.ServiceLinkResolver
-import com.riki.chordwave.module.ServiceIds
+import com.mochyy.mochymusic.module.ServiceIds
 import com.riki.chordwave.db.MusicDatabase
 import com.riki.chordwave.importer.account.AccountService
 import com.riki.chordwave.models.MediaMetadata
-import com.riki.chordwave.module.TrackMetadata
-import com.riki.chordwave.module.TrackQuery
-import com.riki.chordwave.module.catalog.SongSourceDetail
+import com.mochyy.mochymusic.module.TrackMetadata
+import com.mochyy.mochymusic.module.TrackQuery
+import com.mochyy.mochymusic.module.catalog.SongSourceDetail
 import com.riki.chordwave.modules.ModuleMetadata
 import com.riki.chordwave.ui.utils.resize
 import com.riki.chordwave.utils.youtubeIdOrNull

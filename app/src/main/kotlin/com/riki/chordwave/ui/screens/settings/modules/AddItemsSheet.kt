@@ -31,7 +31,7 @@ import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.riki.chordwave.R
-import com.riki.chordwave.module.ItemProblem
+import com.mochyy.mochymusic.module.ItemProblem
 import com.riki.chordwave.modules.security.ScriptVerdict
 import com.riki.chordwave.ui.component.LocalZoomOutOverlayState
 import com.riki.chordwave.ui.component.PopupSheetHandle

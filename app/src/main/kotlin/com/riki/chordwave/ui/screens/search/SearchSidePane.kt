@@ -46,8 +46,8 @@ import com.riki.chordwave.ui.component.navigateToTab
 import com.riki.chordwave.ui.screens.Screens
 import com.riki.chordwave.utils.rememberPreference
 import com.riki.chordwave.viewmodels.OnlineSearchSuggestionViewModel
-import com.riki.chordwave.module.catalog.WatchEndpoint
-import com.riki.chordwave.module.catalog.MediaUrlParser
+import com.mochyy.mochymusic.module.catalog.WatchEndpoint
+import com.mochyy.mochymusic.module.catalog.MediaUrlParser
 import com.riki.chordwave.ui.component.LocalMenuState
 import com.riki.chordwave.ui.screens.profiles.rememberProfilePopupAnchor
 import kotlinx.coroutines.Dispatchers

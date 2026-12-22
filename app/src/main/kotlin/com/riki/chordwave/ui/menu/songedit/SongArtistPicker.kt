@@ -44,7 +44,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import coil3.compose.AsyncImage
 import com.riki.chordwave.backend.CatalogBackend
-import com.riki.chordwave.module.catalog.ArtistItem
+import com.mochyy.mochymusic.module.catalog.ArtistItem
 import com.riki.chordwave.R
 import com.riki.chordwave.db.entities.ArtistEntity
 import com.riki.chordwave.db.entities.EditedArtist
@@ -87,7 +87,7 @@ internal fun SongArtistPicker(state: SongEditState, sidePadding: Dp) {
         results.addAll(library)
         if (com.riki.chordwave.utils.OfflineMode.isOn) return@LaunchedEffect
         val found = withContext(Dispatchers.IO) {
-            val online = CatalogBackend.search(text, com.riki.chordwave.module.catalog.SearchFilter.FILTER_ARTIST).getOrNull()?.items.orEmpty()
+            val online = CatalogBackend.search(text, com.mochyy.mochymusic.module.catalog.SearchFilter.FILTER_ARTIST).getOrNull()?.items.orEmpty()
                 .filterIsInstance<ArtistItem>()
                 .map { EditedArtist(it.id, it.title, it.thumbnail?.resize(240, 240)) }
             (library + online).distinctBy { it.id }

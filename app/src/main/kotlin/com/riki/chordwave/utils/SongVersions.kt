@@ -6,10 +6,10 @@ import com.riki.chordwave.ui.player.normalizeCanvasArtistName
 import com.riki.chordwave.ui.player.normalizeCanvasSongTitle
 import com.riki.chordwave.backend.CatalogBackend
 import com.riki.chordwave.backend.CoverBackend
-import com.riki.chordwave.module.TrackQuery
-import com.riki.chordwave.module.catalog.SongItem
-import com.riki.chordwave.module.catalog.WatchEndpoint.Companion.MUSIC_VIDEO_TYPE_ATV
-import com.riki.chordwave.module.catalog.CatalogItem
+import com.mochyy.mochymusic.module.TrackQuery
+import com.mochyy.mochymusic.module.catalog.SongItem
+import com.mochyy.mochymusic.module.catalog.WatchEndpoint.Companion.MUSIC_VIDEO_TYPE_ATV
+import com.mochyy.mochymusic.module.catalog.CatalogItem
 import kotlinx.coroutines.async
 import kotlinx.coroutines.awaitAll
 import kotlinx.coroutines.coroutineScope
@@ -57,7 +57,7 @@ object SongVersions {
         if (name.length < 2 || artist.length < 2) return emptyList()
 
         val found = coroutineScope {
-            listOf(com.riki.chordwave.module.catalog.SearchFilter.FILTER_SONG, com.riki.chordwave.module.catalog.SearchFilter.FILTER_VIDEO).map { filter ->
+            listOf(com.mochyy.mochymusic.module.catalog.SearchFilter.FILTER_SONG, com.mochyy.mochymusic.module.catalog.SearchFilter.FILTER_VIDEO).map { filter ->
                 async { CatalogBackend.search("$name $artist", filter).getOrNull()?.items.orEmpty() }
             }.awaitAll().flatten()
         }
@@ -83,7 +83,7 @@ object SongVersions {
         val title = normalizeCanvasSongTitle(stripArtistPrefix(videoTitle, artist))
         if (title.length < 2 || artist.length < 2) return null
 
-        val songs = CatalogBackend.search("$title $artist", com.riki.chordwave.module.catalog.SearchFilter.FILTER_SONG).getOrNull()
+        val songs = CatalogBackend.search("$title $artist", com.mochyy.mochymusic.module.catalog.SearchFilter.FILTER_SONG).getOrNull()
             ?.items.orEmpty()
             .filterIsInstance<SongItem>()
             .filterNot { it.isVideoSong }

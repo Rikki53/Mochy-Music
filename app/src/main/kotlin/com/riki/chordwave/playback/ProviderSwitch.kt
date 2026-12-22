@@ -2,8 +2,8 @@
 
 package com.riki.chordwave.playback
 
-import com.riki.chordwave.module.SourceStream
-import com.riki.chordwave.module.TrackQuery
+import com.mochyy.mochymusic.module.SourceStream
+import com.mochyy.mochymusic.module.TrackQuery
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.async

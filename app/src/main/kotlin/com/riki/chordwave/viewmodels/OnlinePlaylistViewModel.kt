@@ -8,10 +8,10 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.riki.chordwave.R
 import com.riki.chordwave.backend.CatalogBackend
-import com.riki.chordwave.module.catalog.PlaylistItem
-import com.riki.chordwave.module.catalog.SongItem
-import com.riki.chordwave.module.catalog.CatalogItem
-import com.riki.chordwave.module.catalog.filterVideoSongs
+import com.mochyy.mochymusic.module.catalog.PlaylistItem
+import com.mochyy.mochymusic.module.catalog.SongItem
+import com.mochyy.mochymusic.module.catalog.CatalogItem
+import com.mochyy.mochymusic.module.catalog.filterVideoSongs
 import com.riki.chordwave.constants.HideVideoSongsKey
 import com.riki.chordwave.db.MusicDatabase
 import com.riki.chordwave.utils.dataStore

@@ -12,7 +12,7 @@ import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import com.riki.chordwave.constants.ChromeGlassStyle
 import com.riki.chordwave.constants.PlayerStyle
-import com.riki.chordwave.module.LookSetting
+import com.mochyy.mochymusic.module.LookSetting
 import com.riki.chordwave.modules.security.ShaderSecurityGuard
 import com.riki.chordwave.ui.component.AgslTranspiler
 import com.riki.chordwave.ui.component.GlFallbackEngine

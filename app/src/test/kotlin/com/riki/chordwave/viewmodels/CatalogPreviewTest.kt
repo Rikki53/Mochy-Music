@@ -1,8 +1,8 @@
 package com.riki.chordwave.viewmodels
 
-import com.riki.chordwave.module.catalog.ArtistItem
-import com.riki.chordwave.module.catalog.CatalogArtistRef
-import com.riki.chordwave.module.catalog.SongItem
+import com.mochyy.mochymusic.module.catalog.ArtistItem
+import com.mochyy.mochymusic.module.catalog.CatalogArtistRef
+import com.mochyy.mochymusic.module.catalog.SongItem
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Test

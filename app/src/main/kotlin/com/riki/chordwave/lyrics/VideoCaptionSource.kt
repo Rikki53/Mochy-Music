@@ -5,9 +5,9 @@ package com.riki.chordwave.lyrics
 import android.os.SystemClock
 import android.util.LruCache
 import com.riki.chordwave.backend.CatalogBackend
-import com.riki.chordwave.module.catalog.CaptionCue
-import com.riki.chordwave.module.catalog.CaptionTrackInfo
-import com.riki.chordwave.module.catalog.VideoCaptionsInfo
+import com.mochyy.mochymusic.module.catalog.CaptionCue
+import com.mochyy.mochymusic.module.catalog.CaptionTrackInfo
+import com.mochyy.mochymusic.module.catalog.VideoCaptionsInfo
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 

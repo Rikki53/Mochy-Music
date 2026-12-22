@@ -2,7 +2,7 @@
 
 package com.riki.chordwave.models
 
-import com.riki.chordwave.module.catalog.CatalogItem
+import com.mochyy.mochymusic.module.catalog.CatalogItem
 
 data class ArtistGroup(
     val artistName: String,

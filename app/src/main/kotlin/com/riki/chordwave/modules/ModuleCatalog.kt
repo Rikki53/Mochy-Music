@@ -2,7 +2,7 @@
 
 package com.riki.chordwave.modules
 
-import com.riki.chordwave.module.ModuleFeature
+import com.mochyy.mochymusic.module.ModuleFeature
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import okhttp3.OkHttpClient

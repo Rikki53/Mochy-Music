@@ -7,8 +7,8 @@ import com.riki.chordwave.R
 import com.riki.chordwave.backend.CatalogBackend
 import com.riki.chordwave.backend.ServiceIntegrationBackend
 import com.riki.chordwave.backend.completed
-import com.riki.chordwave.module.ServiceIds
-import com.riki.chordwave.module.catalog.CatalogArtistRef as Artist
+import com.mochyy.mochymusic.module.ServiceIds
+import com.mochyy.mochymusic.module.catalog.CatalogArtistRef as Artist
 import io.ktor.client.HttpClient
 import io.ktor.client.engine.okhttp.OkHttp
 import io.ktor.client.plugins.HttpTimeout

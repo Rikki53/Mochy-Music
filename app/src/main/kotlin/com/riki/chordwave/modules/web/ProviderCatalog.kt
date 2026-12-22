@@ -1,9 +1,9 @@
 package com.riki.chordwave.modules.web
 
 import android.util.Base64
-import com.riki.chordwave.module.CatalogTrack
-import com.riki.chordwave.module.TrackMatcher
-import com.riki.chordwave.module.TrackQuery
+import com.mochyy.mochymusic.module.CatalogTrack
+import com.mochyy.mochymusic.module.TrackMatcher
+import com.mochyy.mochymusic.module.TrackQuery
 
 internal data class ProviderRow(
     val track: CatalogTrack,

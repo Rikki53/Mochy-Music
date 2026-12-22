@@ -1,6 +1,6 @@
 package com.riki.chordwave.modules.security
 
-import com.riki.chordwave.module.HttpResponse
+import com.mochyy.mochymusic.module.HttpResponse
 import com.riki.chordwave.modules.code.CodeModules
 import com.riki.chordwave.modules.web.ProviderRequests
 import com.riki.chordwave.playback.QualityAutoUpgrade

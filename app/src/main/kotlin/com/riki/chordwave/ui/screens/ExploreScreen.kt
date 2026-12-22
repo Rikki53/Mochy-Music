@@ -55,8 +55,8 @@ import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.navigation.NavController
 import androidx.navigation.compose.currentBackStackEntryAsState
-import com.riki.chordwave.module.catalog.SongItem
-import com.riki.chordwave.module.catalog.WatchEndpoint
+import com.mochyy.mochymusic.module.catalog.SongItem
+import com.mochyy.mochymusic.module.catalog.WatchEndpoint
 import com.riki.chordwave.LocalPlayerAwareWindowInsets
 import com.riki.chordwave.LocalPlayerConnection
 import com.riki.chordwave.R

@@ -47,7 +47,7 @@ import com.riki.chordwave.db.entities.SpeedDialItem
 import com.riki.chordwave.db.entities.SortedSongAlbumMap
 import com.riki.chordwave.db.entities.SortedSongArtistMap
 import com.riki.chordwave.extensions.toSQLiteQuery
-import com.riki.chordwave.module.catalog.CatalogItem
+import com.mochyy.mochymusic.module.catalog.CatalogItem
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.combine
 import timber.log.Timber

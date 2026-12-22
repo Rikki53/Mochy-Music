@@ -3,9 +3,9 @@
 package com.riki.chordwave.lyrics
 
 import android.content.Context
-import com.riki.chordwave.module.MultiLyricsModule
-import com.riki.chordwave.module.TrackQuery
-import com.riki.chordwave.module.catalog.LyricsProviderDescriptor
+import com.mochyy.mochymusic.module.MultiLyricsModule
+import com.mochyy.mochymusic.module.TrackQuery
+import com.mochyy.mochymusic.module.catalog.LyricsProviderDescriptor
 import com.riki.chordwave.utils.youtubeIdOrNull
 
 class PackLyricsProvider(

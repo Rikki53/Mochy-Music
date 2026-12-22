@@ -3,9 +3,9 @@
 package com.riki.chordwave.importer
 
 import com.riki.chordwave.backend.CatalogBackend
-import com.riki.chordwave.module.catalog.SongItem
-import com.riki.chordwave.module.catalog.WatchEndpoint.Companion.MUSIC_VIDEO_TYPE_ATV
-import com.riki.chordwave.module.catalog.WatchEndpoint.Companion.MUSIC_VIDEO_TYPE_UGC
+import com.mochyy.mochymusic.module.catalog.SongItem
+import com.mochyy.mochymusic.module.catalog.WatchEndpoint.Companion.MUSIC_VIDEO_TYPE_ATV
+import com.mochyy.mochymusic.module.catalog.WatchEndpoint.Companion.MUSIC_VIDEO_TYPE_UGC
 import kotlinx.coroutines.CancellationException
 import java.text.Normalizer
 import kotlin.math.abs
@@ -28,7 +28,7 @@ class TrackMatcher(
             return SongItem(
                 id = id,
                 title = track.title,
-                artists = splitArtists(track.artist).map { com.riki.chordwave.module.catalog.CatalogArtistRef(name = it, id = null) },
+                artists = splitArtists(track.artist).map { com.mochyy.mochymusic.module.catalog.CatalogArtistRef(name = it, id = null) },
                 album = null,
                 duration = track.durationMs?.let { (it / 1000).toInt() }?.takeIf { it > 0 },
                 thumbnail = track.thumbnailUrl ?: "https://i.ytimg.com/vi/$id/hqdefault.jpg",
@@ -51,7 +51,7 @@ class TrackMatcher(
     /** everything a search turns up for track, songs and videos, best fit first, what choose different version lists */
     suspend fun candidates(track: ImportedTrack): List<Candidate> {
         val query = searchQuery(track)
-        val found = search(query, com.riki.chordwave.module.catalog.SearchFilter.FILTER_SONG) + search(query, com.riki.chordwave.module.catalog.SearchFilter.FILTER_VIDEO)
+        val found = search(query, com.mochyy.mochymusic.module.catalog.SearchFilter.FILTER_SONG) + search(query, com.mochyy.mochymusic.module.catalog.SearchFilter.FILTER_VIDEO)
         return found.distinctBy { it.id }
             .map { Candidate(it, score(track, it)) }
             .sortedByDescending { it.score }
@@ -60,13 +60,13 @@ class TrackMatcher(
     private suspend fun findBest(track: ImportedTrack): SongItem? {
         val query = searchQuery(track)
 
-        val songs = search(query, com.riki.chordwave.module.catalog.SearchFilter.FILTER_SONG).map { it to score(track, it) }
+        val songs = search(query, com.mochyy.mochymusic.module.catalog.SearchFilter.FILTER_SONG).map { it to score(track, it) }
         pick(track, songs, SONG_ACCEPT)?.let { return it }
 
         // ISRC lookup resolves cross-country & non-Latin title mismatches directly to official Topic/ATV recordings
         val isrc = track.isrc?.trim()?.takeIf { it.length >= 10 }
         if (isrc != null) {
-            val byIsrc = search(isrc, com.riki.chordwave.module.catalog.SearchFilter.FILTER_SONG).map { it to score(track, it) }
+            val byIsrc = search(isrc, com.mochyy.mochymusic.module.catalog.SearchFilter.FILTER_SONG).map { it to score(track, it) }
             pick(track, byIsrc, SONG_FALLBACK_ACCEPT)?.let { return it }
             // if ISRC returned a single studio track with close duration, trust it even when scripts differ (e.g. JP/EN)
             val sourceSec = track.durationMs?.takeIf { it > 0 }?.div(1000.0)
@@ -79,12 +79,12 @@ class TrackMatcher(
         // Fallback query with album or raw unstripped title when localized/bracketed names prevented a match
         val altQuery = fallbackSearchQuery(track, query)
         val altSongs = if (altQuery != null) {
-            search(altQuery, com.riki.chordwave.module.catalog.SearchFilter.FILTER_SONG).map { it to score(track, it) }
+            search(altQuery, com.mochyy.mochymusic.module.catalog.SearchFilter.FILTER_SONG).map { it to score(track, it) }
         } else emptyList()
         pick(track, altSongs, SONG_ACCEPT)?.let { return it }
 
         // some tracks only exist as uploads/videos on youtube
-        val videos = search(query, com.riki.chordwave.module.catalog.SearchFilter.FILTER_VIDEO).map { it to score(track, it) }
+        val videos = search(query, com.mochyy.mochymusic.module.catalog.SearchFilter.FILTER_VIDEO).map { it to score(track, it) }
         pick(track, videos, VIDEO_ACCEPT)?.let { return it }
 
         return pick(track, songs + altSongs, SONG_FALLBACK_ACCEPT)
@@ -115,7 +115,7 @@ class TrackMatcher(
         return "${cleanTitleForSearch(track.title)} $firstArtist".trim()
     }
 
-    private suspend fun search(query: String, filter: com.riki.chordwave.module.catalog.SearchFilter): List<SongItem> {
+    private suspend fun search(query: String, filter: com.mochyy.mochymusic.module.catalog.SearchFilter): List<SongItem> {
         repeat(3) { attempt ->
             try {
                 val result = CatalogBackend.search(query, filter).getOrThrow()

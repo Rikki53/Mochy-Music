@@ -1,6 +1,6 @@
 package com.riki.chordwave.lyrics
 
-import com.riki.chordwave.module.catalog.CaptionCue
+import com.mochyy.mochymusic.module.catalog.CaptionCue
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertNull

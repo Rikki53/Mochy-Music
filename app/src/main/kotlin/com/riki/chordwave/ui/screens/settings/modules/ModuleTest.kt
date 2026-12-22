@@ -46,9 +46,9 @@ import androidx.compose.ui.unit.sp
 import coil3.compose.AsyncImage
 import com.riki.chordwave.LocalPlayerConnection
 import com.riki.chordwave.R
-import com.riki.chordwave.module.AccountState
-import com.riki.chordwave.module.DiagnosticStep
-import com.riki.chordwave.module.TrackQuery
+import com.mochyy.mochymusic.module.AccountState
+import com.mochyy.mochymusic.module.DiagnosticStep
+import com.mochyy.mochymusic.module.TrackQuery
 import com.riki.chordwave.ui.theme.CircleShape
 import com.riki.chordwave.ui.theme.RoundedCornerShape
 import com.riki.chordwave.utils.youtubeIdOrNull
@@ -56,7 +56,7 @@ import com.riki.chordwave.modules.ModuleEntry
 import com.riki.chordwave.playback.queues.YouTubeQueue
 import com.riki.chordwave.ui.theme.InterFontFamily
 import com.riki.chordwave.viewmodels.ModulesViewModel
-import com.riki.chordwave.module.catalog.WatchEndpoint
+import com.mochyy.mochymusic.module.catalog.WatchEndpoint
 
 /** a song the test can run with: what the module is asked for, and what the row shows */
 private class TestSong(val id: String?, val track: TrackQuery, val cover: String?, val subtitle: String)

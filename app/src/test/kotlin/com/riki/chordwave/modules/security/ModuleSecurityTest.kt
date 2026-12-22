@@ -1,9 +1,9 @@
 package com.riki.chordwave.modules.security
 
-import com.riki.chordwave.module.HttpRequest
-import com.riki.chordwave.module.MatchedTrack
-import com.riki.chordwave.module.SourceStream
-import com.riki.chordwave.module.StreamFormat
+import com.mochyy.mochymusic.module.HttpRequest
+import com.mochyy.mochymusic.module.MatchedTrack
+import com.mochyy.mochymusic.module.SourceStream
+import com.mochyy.mochymusic.module.StreamFormat
 import com.riki.chordwave.utils.SecretVault
 import okhttp3.OkHttpClient
 import org.junit.After

@@ -29,11 +29,11 @@ import com.riki.chordwave.viewmodels.HistoryViewModel
 import com.riki.chordwave.viewmodels.LocalPlaylistViewModel
 import com.riki.chordwave.viewmodels.OnlinePlaylistViewModel
 import com.riki.chordwave.viewmodels.TopPlaylistViewModel
-import com.riki.chordwave.module.catalog.AlbumItem
-import com.riki.chordwave.module.catalog.ArtistItem
-import com.riki.chordwave.module.catalog.ArtistSection
-import com.riki.chordwave.module.catalog.PlaylistItem
-import com.riki.chordwave.module.catalog.SongItem
+import com.mochyy.mochymusic.module.catalog.AlbumItem
+import com.mochyy.mochymusic.module.catalog.ArtistItem
+import com.mochyy.mochymusic.module.catalog.ArtistSection
+import com.mochyy.mochymusic.module.catalog.PlaylistItem
+import com.mochyy.mochymusic.module.catalog.SongItem
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 

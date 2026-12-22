@@ -1,8 +1,8 @@
 package com.riki.chordwave.modules.security
 
-import com.riki.chordwave.module.MatchedTrack
-import com.riki.chordwave.module.SourceStream
-import com.riki.chordwave.module.StreamFormat
+import com.mochyy.mochymusic.module.MatchedTrack
+import com.mochyy.mochymusic.module.SourceStream
+import com.mochyy.mochymusic.module.StreamFormat
 import com.riki.chordwave.modules.security.ModuleUrlGuard.Reach
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNotNull

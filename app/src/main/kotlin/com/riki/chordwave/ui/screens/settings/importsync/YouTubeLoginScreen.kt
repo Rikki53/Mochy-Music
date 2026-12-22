@@ -39,10 +39,10 @@ import com.riki.chordwave.constants.PageIdKey
 import com.riki.chordwave.constants.VisitorDataKey
 import com.riki.chordwave.utils.dataStore
 import com.riki.chordwave.backend.CatalogBackend
-import com.riki.chordwave.module.catalog.AccountInfo
-import com.riki.chordwave.module.catalog.extractBrandPageId
-import com.riki.chordwave.module.catalog.hasYouTubeAuthCookie
-import com.riki.chordwave.module.catalog.normalizeDataSyncId
+import com.mochyy.mochymusic.module.catalog.AccountInfo
+import com.mochyy.mochymusic.module.catalog.extractBrandPageId
+import com.mochyy.mochymusic.module.catalog.hasYouTubeAuthCookie
+import com.mochyy.mochymusic.module.catalog.normalizeDataSyncId
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch

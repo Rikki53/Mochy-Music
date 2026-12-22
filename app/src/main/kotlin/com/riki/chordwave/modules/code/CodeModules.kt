@@ -10,9 +10,9 @@ import android.net.Uri
 import android.os.Build
 import android.os.Process
 import androidx.annotation.RequiresApi
-import com.riki.chordwave.module.bridge.BridgeOnlyParent
-import com.riki.chordwave.module.bridge.BridgedModule
-import com.riki.chordwave.module.bridge.shared.ModuleBridge
+import com.mochyy.mochymusic.module.bridge.BridgeOnlyParent
+import com.mochyy.mochymusic.module.bridge.BridgedModule
+import com.mochyy.mochymusic.module.bridge.shared.ModuleBridge
 import com.riki.chordwave.modules.ModuleRegistry
 import com.riki.chordwave.modules.security.ModuleSanitizer
 import com.riki.chordwave.modules.pack.MochyPackManager

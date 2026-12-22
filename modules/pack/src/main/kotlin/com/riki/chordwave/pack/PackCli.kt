@@ -37,7 +37,7 @@ data class PackProviderSpec(
 
 object PackCli {
     private val json = Json { ignoreUnknownKeys = true; isLenient = true }
-    private const val MODULE_SIDE_DESC = "Lcom/riki/chordwave/module/bridge/ModuleSide;"
+    private const val MODULE_SIDE_DESC = "Lcom/mochyy/mochymusic/module/bridge/ModuleSide;"
 
     @JvmStatic
     fun main(args: Array<String>) {

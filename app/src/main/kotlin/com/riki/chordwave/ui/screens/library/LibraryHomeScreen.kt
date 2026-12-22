@@ -64,8 +64,8 @@ import com.riki.chordwave.viewmodels.HistoryViewModel
 import com.riki.chordwave.viewmodels.LibraryHomeViewModel
 import com.riki.chordwave.viewmodels.LocalGenresViewModel
 import com.riki.chordwave.viewmodels.LibraryImportViewModel
-import com.riki.chordwave.module.catalog.SongItem
-import com.riki.chordwave.module.catalog.CatalogItem
+import com.mochyy.mochymusic.module.catalog.SongItem
+import com.mochyy.mochymusic.module.catalog.CatalogItem
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.flowOn

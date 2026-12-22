@@ -16,9 +16,9 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import javax.inject.Inject
 import com.riki.chordwave.backend.CatalogBackend
-import com.riki.chordwave.module.catalog.SongItem
-import com.riki.chordwave.module.catalog.ArtistItem
-import com.riki.chordwave.module.catalog.WatchEndpoint
+import com.mochyy.mochymusic.module.catalog.SongItem
+import com.mochyy.mochymusic.module.catalog.ArtistItem
+import com.mochyy.mochymusic.module.catalog.WatchEndpoint
 import com.riki.chordwave.playback.PlayerConnection
 import com.riki.chordwave.playback.queues.YouTubeQueue
 import androidx.navigation.NavController
@@ -116,7 +116,7 @@ class SuggestionsViewModel @Inject constructor() : ViewModel() {
     fun playTrack(track: SuggestionTrack, playerConnection: PlayerConnection?) {
         viewModelScope.launch(Dispatchers.IO) {
             val query = "${track.title} ${track.artist}"
-            CatalogBackend.search(query, com.riki.chordwave.module.catalog.SearchFilter.FILTER_SONG).onSuccess { searchResult ->
+            CatalogBackend.search(query, com.mochyy.mochymusic.module.catalog.SearchFilter.FILTER_SONG).onSuccess { searchResult ->
                 val songs = searchResult.items.filterIsInstance<SongItem>()
 
                 val bestMatch = songs.firstOrNull { s ->
@@ -146,7 +146,7 @@ class SuggestionsViewModel @Inject constructor() : ViewModel() {
 
     fun navigateToArtist(artist: SuggestionArtist, navController: NavController) {
         viewModelScope.launch(Dispatchers.IO) {
-            CatalogBackend.search(artist.name, com.riki.chordwave.module.catalog.SearchFilter.FILTER_ARTIST)
+            CatalogBackend.search(artist.name, com.mochyy.mochymusic.module.catalog.SearchFilter.FILTER_ARTIST)
                 .onSuccess { searchResult ->
                     val firstArtist =
                         searchResult.items.filterIsInstance<ArtistItem>().firstOrNull()
@@ -161,10 +161,10 @@ class SuggestionsViewModel @Inject constructor() : ViewModel() {
     fun navigateToAlbum(album: SuggestionAlbum, navController: NavController) {
         viewModelScope.launch(Dispatchers.IO) {
             val query = "${album.title} ${album.artist}"
-            CatalogBackend.search(query, com.riki.chordwave.module.catalog.SearchFilter.FILTER_ALBUM)
+            CatalogBackend.search(query, com.mochyy.mochymusic.module.catalog.SearchFilter.FILTER_ALBUM)
                 .onSuccess { searchResult ->
                     val firstAlbum =
-                        searchResult.items.filterIsInstance<com.riki.chordwave.module.catalog.AlbumItem>().firstOrNull()
+                        searchResult.items.filterIsInstance<com.mochyy.mochymusic.module.catalog.AlbumItem>().firstOrNull()
                     if (firstAlbum != null) {
                         withContext(Dispatchers.Main) {
                             navController.navigate("album/${firstAlbum.id}")
@@ -177,7 +177,7 @@ class SuggestionsViewModel @Inject constructor() : ViewModel() {
     fun playVideo(video: SuggestionTrack, playerConnection: PlayerConnection?) {
         viewModelScope.launch(Dispatchers.IO) {
             val query = "${video.title} ${video.artist}"
-            CatalogBackend.search(query, com.riki.chordwave.module.catalog.SearchFilter.FILTER_SONG)
+            CatalogBackend.search(query, com.mochyy.mochymusic.module.catalog.SearchFilter.FILTER_SONG)
                 .onSuccess { searchResult ->
                     val songs = searchResult.items.filterIsInstance<SongItem>()
 

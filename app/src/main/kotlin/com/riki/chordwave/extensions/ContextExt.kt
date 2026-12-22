@@ -5,7 +5,7 @@ package com.riki.chordwave.extensions
 import android.content.Context
 import android.net.ConnectivityManager
 import android.net.NetworkCapabilities
-import com.riki.chordwave.module.catalog.hasYouTubeAuthCookie
+import com.mochyy.mochymusic.module.catalog.hasYouTubeAuthCookie
 import com.riki.chordwave.constants.InnerTubeCookieKey
 import com.riki.chordwave.constants.YtmSyncKey
 import com.riki.chordwave.utils.dataStore

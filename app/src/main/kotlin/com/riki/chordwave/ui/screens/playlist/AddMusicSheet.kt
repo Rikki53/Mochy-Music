@@ -58,7 +58,7 @@ import com.riki.chordwave.ui.component.SheetSearchField
 import com.riki.chordwave.ui.component.TopToaster
 import com.riki.chordwave.utils.dataStore
 import com.riki.chordwave.utils.get
-import com.riki.chordwave.module.catalog.SongItem
+import com.mochyy.mochymusic.module.catalog.SongItem
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.map

@@ -8,22 +8,22 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.riki.chordwave.backend.CatalogBackend
 import com.riki.chordwave.backend.ServiceIntegrationBackend
-import com.riki.chordwave.module.catalog.AlbumItem
-import com.riki.chordwave.module.catalog.CatalogArtistRef as Artist
-import com.riki.chordwave.module.catalog.ArtistItem
-import com.riki.chordwave.module.catalog.PlaylistItem
-import com.riki.chordwave.module.catalog.SongItem
+import com.mochyy.mochymusic.module.catalog.AlbumItem
+import com.mochyy.mochymusic.module.catalog.CatalogArtistRef as Artist
+import com.mochyy.mochymusic.module.catalog.ArtistItem
+import com.mochyy.mochymusic.module.catalog.PlaylistItem
+import com.mochyy.mochymusic.module.catalog.SongItem
 import kotlinx.coroutines.flow.combine
-import com.riki.chordwave.module.catalog.WatchEndpoint
-import com.riki.chordwave.module.catalog.BrowseEndpoint
-import com.riki.chordwave.module.catalog.CatalogItem
-import com.riki.chordwave.module.catalog.filterExplicit
-import com.riki.chordwave.module.catalog.filterVideoSongs
-import com.riki.chordwave.module.catalog.filterYoutubeShorts
-import com.riki.chordwave.module.catalog.ChartsPage
-import com.riki.chordwave.module.catalog.ExplorePage
-import com.riki.chordwave.module.catalog.HomePage
-import com.riki.chordwave.module.catalog.ArtistPage
+import com.mochyy.mochymusic.module.catalog.WatchEndpoint
+import com.mochyy.mochymusic.module.catalog.BrowseEndpoint
+import com.mochyy.mochymusic.module.catalog.CatalogItem
+import com.mochyy.mochymusic.module.catalog.filterExplicit
+import com.mochyy.mochymusic.module.catalog.filterVideoSongs
+import com.mochyy.mochymusic.module.catalog.filterYoutubeShorts
+import com.mochyy.mochymusic.module.catalog.ChartsPage
+import com.mochyy.mochymusic.module.catalog.ExplorePage
+import com.mochyy.mochymusic.module.catalog.HomePage
+import com.mochyy.mochymusic.module.catalog.ArtistPage
 import com.riki.chordwave.backend.completed
 import com.riki.chordwave.constants.HideExplicitKey
 import com.riki.chordwave.constants.HideVideoSongsKey
@@ -277,7 +277,7 @@ class HomeViewModel @Inject constructor(
                                 year = item.album.year,
                                 thumbnail = item.thumbnailUrl ?: ""
                             )
-                            is com.riki.chordwave.db.entities.Playlist -> com.riki.chordwave.module.catalog.PlaylistItem(
+                            is com.riki.chordwave.db.entities.Playlist -> com.mochyy.mochymusic.module.catalog.PlaylistItem(
                                 id = item.id,
                                 title = item.title,
                                 author = Artist(name = context.getString(R.string.ui_local_playlist), id = null),
@@ -309,7 +309,7 @@ class HomeViewModel @Inject constructor(
                                 thumbnail = item.thumbnailUrl ?: "",
                                 explicit = false
                             )
-                            is com.riki.chordwave.db.entities.Playlist -> com.riki.chordwave.module.catalog.PlaylistItem(
+                            is com.riki.chordwave.db.entities.Playlist -> com.mochyy.mochymusic.module.catalog.PlaylistItem(
                                 id = item.id,
                                 title = item.title,
                                 author = Artist(name = context.getString(R.string.ui_local_playlist), id = null),

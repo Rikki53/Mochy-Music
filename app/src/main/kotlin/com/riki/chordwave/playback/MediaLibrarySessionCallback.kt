@@ -30,10 +30,10 @@ import com.google.common.util.concurrent.Futures
 import com.google.common.util.concurrent.ListenableFuture
 import com.google.common.util.concurrent.SettableFuture
 import com.riki.chordwave.backend.CatalogBackend
-import com.riki.chordwave.module.catalog.PlaylistItem
-import com.riki.chordwave.module.catalog.SongItem
-import com.riki.chordwave.module.catalog.filterExplicit
-import com.riki.chordwave.module.catalog.filterVideoSongs
+import com.mochyy.mochymusic.module.catalog.PlaylistItem
+import com.mochyy.mochymusic.module.catalog.SongItem
+import com.mochyy.mochymusic.module.catalog.filterExplicit
+import com.mochyy.mochymusic.module.catalog.filterVideoSongs
 import com.riki.chordwave.R
 import com.riki.chordwave.car.CarLyricsSource
 import com.riki.chordwave.constants.HideExplicitKey
@@ -434,7 +434,7 @@ constructor(
                 }
 
                 try {
-                    val onlineResults = CatalogBackend.search(query, com.riki.chordwave.module.catalog.SearchFilter.FILTER_SONG)
+                    val onlineResults = CatalogBackend.search(query, com.mochyy.mochymusic.module.catalog.SearchFilter.FILTER_SONG)
                         .getOrNull()
                         ?.items
                         ?.filterIsInstance<SongItem>()
@@ -625,7 +625,7 @@ constructor(
                     searchResults.addAll(allLocalSongs)
 
                     try {
-                        val onlineResults = CatalogBackend.search(searchQuery, com.riki.chordwave.module.catalog.SearchFilter.FILTER_SONG)
+                        val onlineResults = CatalogBackend.search(searchQuery, com.mochyy.mochymusic.module.catalog.SearchFilter.FILTER_SONG)
                             .getOrNull()
                             ?.items
                             ?.filterIsInstance<SongItem>()

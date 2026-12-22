@@ -69,9 +69,9 @@ import androidx.compose.ui.zIndex
 import com.riki.chordwave.R
 import com.riki.chordwave.constants.AudioQuality
 import com.riki.chordwave.constants.DownloadQuality
-import com.riki.chordwave.module.ServiceIds
-import com.riki.chordwave.module.jiosaavn.JioSaavnModule
-import com.riki.chordwave.module.monochrome.MonochromeModule
+import com.mochyy.mochymusic.module.ServiceIds
+import com.mochyy.mochymusic.module.jiosaavn.JioSaavnModule
+import com.mochyy.mochymusic.module.monochrome.MonochromeModule
 import com.riki.chordwave.modules.SourceModules
 import com.riki.chordwave.modules.graph.QualityView
 import com.riki.chordwave.modules.graph.Slot

@@ -22,14 +22,14 @@ import com.riki.chordwave.importer.ImportSource
 import com.riki.chordwave.importer.TrackMatcher
 import com.riki.chordwave.models.ItemsPage
 import com.riki.chordwave.models.toMediaMetadata
-import com.riki.chordwave.module.IntegrationArtist
-import com.riki.chordwave.module.IntegrationSearchResult
-import com.riki.chordwave.module.IntegrationTrack
-import com.riki.chordwave.module.ServiceIds
-import com.riki.chordwave.module.catalog.SearchSummaryPage
-import com.riki.chordwave.module.catalog.filterExplicit
-import com.riki.chordwave.module.catalog.filterVideoSongs
-import com.riki.chordwave.module.catalog.filterYoutubeShorts
+import com.mochyy.mochymusic.module.IntegrationArtist
+import com.mochyy.mochymusic.module.IntegrationSearchResult
+import com.mochyy.mochymusic.module.IntegrationTrack
+import com.mochyy.mochymusic.module.ServiceIds
+import com.mochyy.mochymusic.module.catalog.SearchSummaryPage
+import com.mochyy.mochymusic.module.catalog.filterExplicit
+import com.mochyy.mochymusic.module.catalog.filterVideoSongs
+import com.mochyy.mochymusic.module.catalog.filterYoutubeShorts
 import com.riki.chordwave.playback.PlayerConnection
 import com.riki.chordwave.playback.queues.ListQueue
 import com.riki.chordwave.playback.queues.YouTubeQueue
@@ -66,7 +66,7 @@ constructor(
 ) : ViewModel() {
     // navigation already decoded it, decoding again turned a typed + into a space
     val query = savedStateHandle.get<String>("query").orEmpty()
-    val filter = MutableStateFlow<com.riki.chordwave.module.catalog.SearchFilter?>(null)
+    val filter = MutableStateFlow<com.mochyy.mochymusic.module.catalog.SearchFilter?>(null)
     var summaryPage by mutableStateOf<SearchSummaryPage?>(null)
     var summaryFailed by mutableStateOf(false)
     val viewStateMap = mutableStateMapOf<String, ItemsPage?>()
@@ -157,7 +157,7 @@ constructor(
         start(selectedSource)
     }
 
-    private suspend fun loadFilter(activeFilter: com.riki.chordwave.module.catalog.SearchFilter?) {
+    private suspend fun loadFilter(activeFilter: com.mochyy.mochymusic.module.catalog.SearchFilter?) {
         if (activeFilter == null) {
             if (summaryPage != null || summaryFailed) return
             CatalogBackend

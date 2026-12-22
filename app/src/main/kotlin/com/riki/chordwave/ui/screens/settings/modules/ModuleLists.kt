@@ -31,9 +31,9 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.riki.chordwave.R
-import com.riki.chordwave.module.ItemListModule
-import com.riki.chordwave.module.ModuleItem
-import com.riki.chordwave.module.ModuleServer
+import com.mochyy.mochymusic.module.ItemListModule
+import com.mochyy.mochymusic.module.ModuleItem
+import com.mochyy.mochymusic.module.ModuleServer
 import com.riki.chordwave.modules.ModuleEntry
 import com.riki.chordwave.ui.component.LocalZoomOutOverlayState
 import com.riki.chordwave.ui.component.SwipeAction

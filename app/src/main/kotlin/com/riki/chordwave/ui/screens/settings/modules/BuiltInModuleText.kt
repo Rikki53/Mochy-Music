@@ -4,10 +4,10 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.res.stringResource
 import com.riki.chordwave.R
-import com.riki.chordwave.module.ModuleChoice
-import com.riki.chordwave.module.ServiceIds
-import com.riki.chordwave.module.jiosaavn.JioSaavnModule
-import com.riki.chordwave.module.monochrome.MonochromeModule
+import com.mochyy.mochymusic.module.ModuleChoice
+import com.mochyy.mochymusic.module.ServiceIds
+import com.mochyy.mochymusic.module.jiosaavn.JioSaavnModule
+import com.mochyy.mochymusic.module.monochrome.MonochromeModule
 import com.riki.chordwave.modules.ModuleEntry
 import com.riki.chordwave.modules.ModuleOrigin
 import java.util.Locale

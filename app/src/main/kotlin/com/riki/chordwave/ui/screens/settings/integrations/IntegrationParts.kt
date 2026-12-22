@@ -41,7 +41,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import coil3.compose.AsyncImage
 import com.riki.chordwave.R
-import com.riki.chordwave.module.AccountState
+import com.mochyy.mochymusic.module.AccountState
 import com.riki.chordwave.ui.screens.settings.integrations.discord.DiscordCard
 import com.riki.chordwave.ui.screens.settings.integrations.discord.DiscordCardTitle
 import com.riki.chordwave.ui.screens.settings.integrations.discord.DiscordColors

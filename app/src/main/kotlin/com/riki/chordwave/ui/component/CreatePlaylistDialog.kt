@@ -20,7 +20,7 @@ import com.riki.chordwave.constants.InnerTubeCookieKey
 import com.riki.chordwave.constants.YtSyncNewPlaylistsKey
 import com.riki.chordwave.db.entities.PlaylistEntity
 import com.riki.chordwave.extensions.isSyncEnabled
-import com.riki.chordwave.module.catalog.hasYouTubeAuthCookie
+import com.mochyy.mochymusic.module.catalog.hasYouTubeAuthCookie
 import com.riki.chordwave.playlistcover.CoverChoice
 import com.riki.chordwave.playlistcover.PlaylistCoverStyle
 import com.riki.chordwave.playlistcover.PlaylistCovers

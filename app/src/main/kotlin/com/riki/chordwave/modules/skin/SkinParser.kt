@@ -5,7 +5,7 @@ package com.riki.chordwave.modules.skin
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.riki.chordwave.module.bridge.shared.SurfaceBridge
+import com.mochyy.mochymusic.module.bridge.shared.SurfaceBridge
 import com.riki.chordwave.modules.security.ModuleSanitizer
 import com.riki.chordwave.modules.security.ModuleUrlGuard
 import com.riki.chordwave.modules.security.SafeAppSettings

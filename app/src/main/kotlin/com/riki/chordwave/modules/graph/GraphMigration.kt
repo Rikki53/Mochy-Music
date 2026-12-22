@@ -16,7 +16,7 @@ import com.riki.chordwave.constants.PreferredShareLinkSourceKey
 import com.riki.chordwave.constants.SpotifyCanvasKey
 import com.riki.chordwave.constants.SpotifyClientModeKey
 import com.riki.chordwave.constants.YtmSyncKey
-import com.riki.chordwave.module.ServiceIds
+import com.mochyy.mochymusic.module.ServiceIds
 import com.riki.chordwave.utils.dataStore
 import kotlinx.coroutines.flow.first
 

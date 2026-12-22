@@ -2,43 +2,43 @@
 
 package com.riki.chordwave.backend
 
-import com.riki.chordwave.module.CatalogModule
-import com.riki.chordwave.module.CatalogSessionConfig
-import com.riki.chordwave.module.catalog.AccountInfo
-import com.riki.chordwave.module.catalog.AlbumItem
-import com.riki.chordwave.module.catalog.AlbumPage
-import com.riki.chordwave.module.catalog.ArtistItemsContinuationPage
-import com.riki.chordwave.module.catalog.ArtistItemsPage
-import com.riki.chordwave.module.catalog.ArtistPage
-import com.riki.chordwave.module.catalog.BackendAudioStream
-import com.riki.chordwave.module.catalog.BackendVideoStreams
-import com.riki.chordwave.module.catalog.ReplayMarker
-import com.riki.chordwave.module.catalog.BrowseEndpoint
-import com.riki.chordwave.module.catalog.BrowseResult
-import com.riki.chordwave.module.catalog.CaptionCue
-import com.riki.chordwave.module.catalog.CaptionTrackInfo
-import com.riki.chordwave.module.catalog.CatalogLocale
-import com.riki.chordwave.module.catalog.ChartsPage
-import com.riki.chordwave.module.catalog.ExplorePage
-import com.riki.chordwave.module.catalog.HistoryPage
-import com.riki.chordwave.module.catalog.HomePage
-import com.riki.chordwave.module.catalog.IpVersion
-import com.riki.chordwave.module.catalog.LibraryContinuationPage
-import com.riki.chordwave.module.catalog.LibraryPage
-import com.riki.chordwave.module.catalog.MediaInfo
-import com.riki.chordwave.module.catalog.MoodAndGenres
-import com.riki.chordwave.module.catalog.NextResult
-import com.riki.chordwave.module.catalog.PlaylistContinuationPage
-import com.riki.chordwave.module.catalog.PlaylistPage
-import com.riki.chordwave.module.catalog.RelatedPage
-import com.riki.chordwave.module.catalog.SearchFilter
-import com.riki.chordwave.module.catalog.SearchResult
-import com.riki.chordwave.module.catalog.SearchSuggestions
-import com.riki.chordwave.module.catalog.SearchSummaryPage
-import com.riki.chordwave.module.catalog.SongItem
-import com.riki.chordwave.module.catalog.StreamTrackingInfo
-import com.riki.chordwave.module.catalog.VideoCaptionsInfo
-import com.riki.chordwave.module.catalog.WatchEndpoint
+import com.mochyy.mochymusic.module.CatalogModule
+import com.mochyy.mochymusic.module.CatalogSessionConfig
+import com.mochyy.mochymusic.module.catalog.AccountInfo
+import com.mochyy.mochymusic.module.catalog.AlbumItem
+import com.mochyy.mochymusic.module.catalog.AlbumPage
+import com.mochyy.mochymusic.module.catalog.ArtistItemsContinuationPage
+import com.mochyy.mochymusic.module.catalog.ArtistItemsPage
+import com.mochyy.mochymusic.module.catalog.ArtistPage
+import com.mochyy.mochymusic.module.catalog.BackendAudioStream
+import com.mochyy.mochymusic.module.catalog.BackendVideoStreams
+import com.mochyy.mochymusic.module.catalog.ReplayMarker
+import com.mochyy.mochymusic.module.catalog.BrowseEndpoint
+import com.mochyy.mochymusic.module.catalog.BrowseResult
+import com.mochyy.mochymusic.module.catalog.CaptionCue
+import com.mochyy.mochymusic.module.catalog.CaptionTrackInfo
+import com.mochyy.mochymusic.module.catalog.CatalogLocale
+import com.mochyy.mochymusic.module.catalog.ChartsPage
+import com.mochyy.mochymusic.module.catalog.ExplorePage
+import com.mochyy.mochymusic.module.catalog.HistoryPage
+import com.mochyy.mochymusic.module.catalog.HomePage
+import com.mochyy.mochymusic.module.catalog.IpVersion
+import com.mochyy.mochymusic.module.catalog.LibraryContinuationPage
+import com.mochyy.mochymusic.module.catalog.LibraryPage
+import com.mochyy.mochymusic.module.catalog.MediaInfo
+import com.mochyy.mochymusic.module.catalog.MoodAndGenres
+import com.mochyy.mochymusic.module.catalog.NextResult
+import com.mochyy.mochymusic.module.catalog.PlaylistContinuationPage
+import com.mochyy.mochymusic.module.catalog.PlaylistPage
+import com.mochyy.mochymusic.module.catalog.RelatedPage
+import com.mochyy.mochymusic.module.catalog.SearchFilter
+import com.mochyy.mochymusic.module.catalog.SearchResult
+import com.mochyy.mochymusic.module.catalog.SearchSuggestions
+import com.mochyy.mochymusic.module.catalog.SearchSummaryPage
+import com.mochyy.mochymusic.module.catalog.SongItem
+import com.mochyy.mochymusic.module.catalog.StreamTrackingInfo
+import com.mochyy.mochymusic.module.catalog.VideoCaptionsInfo
+import com.mochyy.mochymusic.module.catalog.WatchEndpoint
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -369,7 +369,7 @@ object CatalogBackend {
         withBackendNonNull { it.accountInfo() }
 
     // every channel the signed-in login can switch to; empty from a pack too old to tell
-    suspend fun accounts(): Result<List<com.riki.chordwave.module.catalog.CatalogAccount>> =
+    suspend fun accounts(): Result<List<com.mochyy.mochymusic.module.catalog.CatalogAccount>> =
         withBackend { it.accounts() }
 
     suspend fun musicHistory(hlOverride: String? = null, maxRequests: Int = 1): Result<HistoryPage> =

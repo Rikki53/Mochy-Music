@@ -46,7 +46,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import coil3.compose.AsyncImage
 import com.riki.chordwave.backend.CatalogBackend
-import com.riki.chordwave.module.catalog.MediaInfo
+import com.mochyy.mochymusic.module.catalog.MediaInfo
 import com.riki.chordwave.LocalDatabase
 import com.riki.chordwave.LocalPlayerConnection
 import com.riki.chordwave.R

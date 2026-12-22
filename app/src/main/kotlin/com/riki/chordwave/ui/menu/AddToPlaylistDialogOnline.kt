@@ -41,7 +41,7 @@ import androidx.compose.ui.unit.TextUnitType
 import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import com.riki.chordwave.backend.CatalogBackend
-import com.riki.chordwave.module.catalog.SongItem
+import com.mochyy.mochymusic.module.catalog.SongItem
 import com.riki.chordwave.LocalDatabase
 import com.riki.chordwave.R
 import com.riki.chordwave.constants.AddToPlaylistSortDescendingKey
@@ -244,11 +244,11 @@ fun AddToPlaylistDialogOnline(
 
                                 coroutineScope.launch {
                                     try {
-                                        CatalogBackend.search(query, com.riki.chordwave.module.catalog.SearchFilter.FILTER_SONG)
+                                        CatalogBackend.search(query, com.mochyy.mochymusic.module.catalog.SearchFilter.FILTER_SONG)
                                             .onSuccess { result ->
                                                 val items = result.items.distinctBy { it.id }
                                                 if (items.isNotEmpty()) {
-                                                    viewStateMap[com.riki.chordwave.module.catalog.SearchFilter.FILTER_SONG.value] =
+                                                    viewStateMap[com.mochyy.mochymusic.module.catalog.SearchFilter.FILTER_SONG.value] =
                                                         ItemsPage(items, result.continuation)
                                                     val itemsPage = viewStateMap.entries.firstOrNull()?.value
                                                     val firstSong = itemsPage?.items?.firstOrNull() as? SongItem
@@ -311,11 +311,11 @@ fun AddToPlaylistDialogOnline(
 
                                 coroutineScope.launch {
                                     try {
-                                        CatalogBackend.search(query, com.riki.chordwave.module.catalog.SearchFilter.FILTER_SONG)
+                                        CatalogBackend.search(query, com.mochyy.mochymusic.module.catalog.SearchFilter.FILTER_SONG)
                                             .onSuccess { result ->
                                                 val items = result.items.distinctBy { it.id }
                                                 if (items.isNotEmpty()) {
-                                                    viewStateMap[com.riki.chordwave.module.catalog.SearchFilter.FILTER_SONG.value] =
+                                                    viewStateMap[com.mochyy.mochymusic.module.catalog.SearchFilter.FILTER_SONG.value] =
                                                         ItemsPage(items, result.continuation)
                                                     val itemsPage = viewStateMap.entries.firstOrNull()?.value
                                                     val firstSong = itemsPage?.items?.firstOrNull() as? SongItem

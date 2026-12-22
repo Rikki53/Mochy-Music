@@ -145,8 +145,8 @@ import coil3.request.allowHardware
 import coil3.request.crossfade
 import coil3.toBitmap
 import com.riki.chordwave.backend.CatalogBackend
-import com.riki.chordwave.module.catalog.SongItem
-import com.riki.chordwave.module.catalog.WatchEndpoint
+import com.mochyy.mochymusic.module.catalog.SongItem
+import com.mochyy.mochymusic.module.catalog.WatchEndpoint
 import com.riki.chordwave.R
 import com.riki.chordwave.constants.AppBarHeight
 import com.riki.chordwave.constants.DarkModeKey

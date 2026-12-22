@@ -58,11 +58,11 @@ import androidx.navigation.NavController
 import coil3.compose.AsyncImage
 import com.riki.chordwave.LocalPlayerAwareWindowInsets
 import com.riki.chordwave.R
-import com.riki.chordwave.module.AccountState
-import com.riki.chordwave.module.ItemListModule
-import com.riki.chordwave.module.ModuleFeature
-import com.riki.chordwave.module.ServerListModule
-import com.riki.chordwave.module.ServiceIds
+import com.mochyy.mochymusic.module.AccountState
+import com.mochyy.mochymusic.module.ItemListModule
+import com.mochyy.mochymusic.module.ModuleFeature
+import com.mochyy.mochymusic.module.ServerListModule
+import com.mochyy.mochymusic.module.ServiceIds
 import com.riki.chordwave.modules.ModuleEntry
 import com.riki.chordwave.ui.component.LocalZoomOutOverlayState
 import com.riki.chordwave.ui.component.coverTintBackground
@@ -161,7 +161,7 @@ fun ModuleScreen(navController: NavController, id: String, viewModel: ModulesVie
                     OpenIntegrationCard(onClick = { navController.navigate(com.riki.chordwave.ui.screens.settings.integrations.integrationManageRoute(id)) })
                 }
                 if (entry.adds(ModuleFeature.AudioSource)) DataSaverCard(entry)
-                if (id == com.riki.chordwave.module.monochrome.MonochromeModule.Id) SupportMonochromeCard()
+                if (id == com.mochyy.mochymusic.module.monochrome.MonochromeModule.Id) SupportMonochromeCard()
                 ProviderDetails(entry)
                 PlaylistPermissions(entry)
                 ModuleOptions(

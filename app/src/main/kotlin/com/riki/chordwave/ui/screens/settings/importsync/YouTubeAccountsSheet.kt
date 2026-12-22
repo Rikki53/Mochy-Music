@@ -40,7 +40,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.riki.chordwave.R
-import com.riki.chordwave.module.catalog.CatalogAccount
+import com.mochyy.mochymusic.module.catalog.CatalogAccount
 import com.riki.chordwave.ui.component.PopupSheetHandle
 import com.riki.chordwave.ui.component.PopupSheetState
 import com.riki.chordwave.ui.component.RemoteFocus

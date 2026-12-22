@@ -1,6 +1,6 @@
 package com.riki.chordwave.playback.queues
 
-import com.riki.chordwave.module.catalog.WatchEndpoint
+import com.mochyy.mochymusic.module.catalog.WatchEndpoint
 import com.riki.chordwave.models.MediaMetadata
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse

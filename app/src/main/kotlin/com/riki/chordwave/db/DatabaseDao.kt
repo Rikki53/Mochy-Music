@@ -12,10 +12,10 @@ import androidx.room.Transaction
 import androidx.room.Update
 import androidx.room.Upsert
 import androidx.sqlite.db.SupportSQLiteQuery
-import com.riki.chordwave.module.catalog.PlaylistItem
-import com.riki.chordwave.module.catalog.SongItem
-import com.riki.chordwave.module.catalog.AlbumPage
-import com.riki.chordwave.module.catalog.ArtistPage
+import com.mochyy.mochymusic.module.catalog.PlaylistItem
+import com.mochyy.mochymusic.module.catalog.SongItem
+import com.mochyy.mochymusic.module.catalog.AlbumPage
+import com.mochyy.mochymusic.module.catalog.ArtistPage
 import com.riki.chordwave.constants.AlbumSortType
 import com.riki.chordwave.constants.ArtistSongSortType
 import com.riki.chordwave.constants.ArtistSortType

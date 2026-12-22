@@ -9,11 +9,11 @@ import com.riki.chordwave.utils.ArtistPageCache
 import com.riki.chordwave.utils.ArtistVideos
 import com.riki.chordwave.utils.reportException
 import com.riki.chordwave.backend.CatalogBackend
-import com.riki.chordwave.module.catalog.AlbumItem
-import com.riki.chordwave.module.catalog.ArtistItem
-import com.riki.chordwave.module.catalog.PlaylistItem
-import com.riki.chordwave.module.catalog.SongItem
-import com.riki.chordwave.module.catalog.ArtistPage
+import com.mochyy.mochymusic.module.catalog.AlbumItem
+import com.mochyy.mochymusic.module.catalog.ArtistItem
+import com.mochyy.mochymusic.module.catalog.PlaylistItem
+import com.mochyy.mochymusic.module.catalog.SongItem
+import com.mochyy.mochymusic.module.catalog.ArtistPage
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.async

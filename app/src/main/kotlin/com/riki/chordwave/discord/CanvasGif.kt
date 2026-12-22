@@ -22,7 +22,7 @@ import androidx.media3.transformer.ExportResult
 import androidx.media3.transformer.Transformer
 import com.riki.chordwave.R
 import com.riki.chordwave.backend.CanvasBackend
-import com.riki.chordwave.module.TrackQuery
+import com.mochyy.mochymusic.module.TrackQuery
 import com.riki.chordwave.discord.CanvasGifProgress.Stage
 import com.riki.chordwave.ui.player.normalizeCanvasArtistName
 import com.riki.chordwave.ui.player.normalizeCanvasSongTitle

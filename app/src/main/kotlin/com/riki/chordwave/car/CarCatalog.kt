@@ -5,11 +5,11 @@ package com.riki.chordwave.car
 import android.content.Context
 import androidx.media3.common.MediaItem
 import com.riki.chordwave.backend.CatalogBackend
-import com.riki.chordwave.module.catalog.AlbumItem
-import com.riki.chordwave.module.catalog.PlaylistItem
-import com.riki.chordwave.module.catalog.SongItem
-import com.riki.chordwave.module.catalog.WatchEndpoint
-import com.riki.chordwave.module.catalog.CatalogItem
+import com.mochyy.mochymusic.module.catalog.AlbumItem
+import com.mochyy.mochymusic.module.catalog.PlaylistItem
+import com.mochyy.mochymusic.module.catalog.SongItem
+import com.mochyy.mochymusic.module.catalog.WatchEndpoint
+import com.mochyy.mochymusic.module.catalog.CatalogItem
 import com.riki.chordwave.constants.HideVideoSongsKey
 import com.riki.chordwave.constants.SongSortType
 import com.riki.chordwave.db.MusicDatabase

@@ -11,7 +11,7 @@ import com.riki.chordwave.importer.long
 import com.riki.chordwave.importer.obj
 import com.riki.chordwave.importer.path
 import com.riki.chordwave.importer.string
-import com.riki.chordwave.module.ServiceIds
+import com.mochyy.mochymusic.module.ServiceIds
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.delay
 import kotlinx.serialization.json.JsonArray

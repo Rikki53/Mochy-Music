@@ -27,7 +27,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.riki.chordwave.LocalDatabase
 import com.riki.chordwave.R
-import com.riki.chordwave.module.bridge.BridgedModule
+import com.mochyy.mochymusic.module.bridge.BridgedModule
 import com.riki.chordwave.modules.ModuleEntry
 import com.riki.chordwave.modules.ModuleOrigin
 import com.riki.chordwave.modules.libexpose.PlaylistGrants

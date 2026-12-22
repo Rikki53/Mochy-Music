@@ -5,8 +5,8 @@ package com.riki.chordwave.utils
 import android.media.MediaCodecInfo
 import android.media.MediaCodecList
 import android.os.Build
-import com.riki.chordwave.module.catalog.BackendVideoFormat
-import com.riki.chordwave.module.catalog.BackendVideoStreams
+import com.mochyy.mochymusic.module.catalog.BackendVideoFormat
+import com.mochyy.mochymusic.module.catalog.BackendVideoStreams
 
 data class VideoStreams(
     val videoId: String,

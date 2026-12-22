@@ -13,9 +13,9 @@ import com.riki.chordwave.constants.AuthUserKey
 import com.riki.chordwave.constants.DataSyncIdKey
 import com.riki.chordwave.constants.PageIdKey
 import com.riki.chordwave.constants.YtAccountIsPremiumKey
-import com.riki.chordwave.module.catalog.CatalogAccount
-import com.riki.chordwave.module.catalog.extractBrandPageId
-import com.riki.chordwave.module.catalog.normalizeDataSyncId
+import com.mochyy.mochymusic.module.catalog.CatalogAccount
+import com.mochyy.mochymusic.module.catalog.extractBrandPageId
+import com.mochyy.mochymusic.module.catalog.normalizeDataSyncId
 import com.riki.chordwave.utils.dataStore
 
 // moves the youtube session onto another channel the same login can act as, saved the way sign in saves it

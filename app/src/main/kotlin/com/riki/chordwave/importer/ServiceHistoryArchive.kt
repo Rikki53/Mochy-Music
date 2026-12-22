@@ -3,8 +3,8 @@
 package com.riki.chordwave.importer
 
 import android.content.Context
-import com.riki.chordwave.module.IntegrationHistoryEntry
-import com.riki.chordwave.module.IntegrationTrack
+import com.mochyy.mochymusic.module.IntegrationHistoryEntry
+import com.mochyy.mochymusic.module.IntegrationTrack
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.encodeToString
 import kotlinx.serialization.json.Json

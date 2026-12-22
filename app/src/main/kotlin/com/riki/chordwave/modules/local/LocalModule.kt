@@ -4,16 +4,16 @@ package com.riki.chordwave.modules.local
 
 import com.riki.chordwave.App
 import com.riki.chordwave.R
-import com.riki.chordwave.module.AccountState
-import com.riki.chordwave.module.LookModule
-import com.riki.chordwave.module.ModuleArt
-import com.riki.chordwave.module.ModuleIdentity
-import com.riki.chordwave.module.ModuleFeature
-import com.riki.chordwave.module.ModuleField
-import com.riki.chordwave.module.ModuleFields
-import com.riki.chordwave.module.ModuleHost
-import com.riki.chordwave.module.ModuleInfo
-import com.riki.chordwave.module.NO_ACCOUNT_LABEL
+import com.mochyy.mochymusic.module.AccountState
+import com.mochyy.mochymusic.module.LookModule
+import com.mochyy.mochymusic.module.ModuleArt
+import com.mochyy.mochymusic.module.ModuleIdentity
+import com.mochyy.mochymusic.module.ModuleFeature
+import com.mochyy.mochymusic.module.ModuleField
+import com.mochyy.mochymusic.module.ModuleFields
+import com.mochyy.mochymusic.module.ModuleHost
+import com.mochyy.mochymusic.module.ModuleInfo
+import com.mochyy.mochymusic.module.NO_ACCOUNT_LABEL
 import com.riki.chordwave.modules.AudioModule
 import com.riki.chordwave.modules.ModuleAudio
 import com.riki.chordwave.modules.skin.ModuleSkin

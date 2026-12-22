@@ -27,10 +27,10 @@ import com.riki.chordwave.constants.DownloadQuality
 import com.riki.chordwave.constants.DownloadQualityKey
 import com.riki.chordwave.constants.IpVersionKey
 import com.riki.chordwave.constants.OfflineModeKey
-import com.riki.chordwave.module.TrackQuery
+import com.mochyy.mochymusic.module.TrackQuery
 import com.riki.chordwave.modules.SourceModules
 import com.riki.chordwave.utils.dataStore
-import com.riki.chordwave.module.catalog.IpVersion
+import com.mochyy.mochymusic.module.catalog.IpVersion
 import okhttp3.Dns
 import java.net.InetAddress
 import java.net.Inet4Address

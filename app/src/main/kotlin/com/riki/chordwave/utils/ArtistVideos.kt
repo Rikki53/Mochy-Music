@@ -2,9 +2,9 @@
 
 package com.riki.chordwave.utils
 
-import com.riki.chordwave.module.catalog.SongItem
-import com.riki.chordwave.module.catalog.CatalogItem
-import com.riki.chordwave.module.catalog.ArtistSection
+import com.mochyy.mochymusic.module.catalog.SongItem
+import com.mochyy.mochymusic.module.catalog.CatalogItem
+import com.mochyy.mochymusic.module.catalog.ArtistSection
 import kotlinx.serialization.Serializable
 
 /** the kinds of video row YouTube's own Home feed sends */

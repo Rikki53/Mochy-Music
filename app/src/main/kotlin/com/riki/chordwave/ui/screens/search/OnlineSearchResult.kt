@@ -71,22 +71,22 @@ import androidx.navigation.NavController
 import coil3.compose.AsyncImage
 import com.riki.chordwave.backend.CatalogBackend
 import com.riki.chordwave.backend.ServiceLinkResolver
-import com.riki.chordwave.module.IntegrationAlbum
-import com.riki.chordwave.module.IntegrationArtist
-import com.riki.chordwave.module.IntegrationPlaylist
-import com.riki.chordwave.module.IntegrationSearchResult
-import com.riki.chordwave.module.IntegrationTrack
-import com.riki.chordwave.module.catalog.SearchFilter.Companion.FILTER_ALBUM
-import com.riki.chordwave.module.catalog.SearchFilter.Companion.FILTER_ARTIST
-import com.riki.chordwave.module.catalog.SearchFilter.Companion.FILTER_COMMUNITY_PLAYLIST
-import com.riki.chordwave.module.catalog.SearchFilter.Companion.FILTER_FEATURED_PLAYLIST
-import com.riki.chordwave.module.catalog.SearchFilter.Companion.FILTER_SONG
-import com.riki.chordwave.module.catalog.SearchFilter.Companion.FILTER_VIDEO
-import com.riki.chordwave.module.catalog.AlbumItem
-import com.riki.chordwave.module.catalog.ArtistItem
-import com.riki.chordwave.module.catalog.PlaylistItem
-import com.riki.chordwave.module.catalog.SongItem
-import com.riki.chordwave.module.catalog.CatalogItem
+import com.mochyy.mochymusic.module.IntegrationAlbum
+import com.mochyy.mochymusic.module.IntegrationArtist
+import com.mochyy.mochymusic.module.IntegrationPlaylist
+import com.mochyy.mochymusic.module.IntegrationSearchResult
+import com.mochyy.mochymusic.module.IntegrationTrack
+import com.mochyy.mochymusic.module.catalog.SearchFilter.Companion.FILTER_ALBUM
+import com.mochyy.mochymusic.module.catalog.SearchFilter.Companion.FILTER_ARTIST
+import com.mochyy.mochymusic.module.catalog.SearchFilter.Companion.FILTER_COMMUNITY_PLAYLIST
+import com.mochyy.mochymusic.module.catalog.SearchFilter.Companion.FILTER_FEATURED_PLAYLIST
+import com.mochyy.mochymusic.module.catalog.SearchFilter.Companion.FILTER_SONG
+import com.mochyy.mochymusic.module.catalog.SearchFilter.Companion.FILTER_VIDEO
+import com.mochyy.mochymusic.module.catalog.AlbumItem
+import com.mochyy.mochymusic.module.catalog.ArtistItem
+import com.mochyy.mochymusic.module.catalog.PlaylistItem
+import com.mochyy.mochymusic.module.catalog.SongItem
+import com.mochyy.mochymusic.module.catalog.CatalogItem
 import com.riki.chordwave.LocalDatabase
 import com.riki.chordwave.LocalPlayerAwareWindowInsets
 import com.riki.chordwave.LocalPlayerConnection
@@ -123,7 +123,7 @@ import com.riki.chordwave.ui.component.RemoteFocus
 
 private sealed interface SearchCategory {
     val labelRes: Int
-    data class Catalog(override val labelRes: Int, val filter: com.riki.chordwave.module.catalog.SearchFilter?) : SearchCategory
+    data class Catalog(override val labelRes: Int, val filter: com.mochyy.mochymusic.module.catalog.SearchFilter?) : SearchCategory
     data object MochyUsers : SearchCategory {
         override val labelRes: Int = R.string.search_category_users
     }

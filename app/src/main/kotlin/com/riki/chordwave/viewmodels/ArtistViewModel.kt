@@ -9,16 +9,16 @@ import androidx.lifecycle.viewModelScope
 import com.riki.chordwave.R
 import com.riki.chordwave.backend.CanvasBackend
 import com.riki.chordwave.backend.CatalogBackend
-import com.riki.chordwave.module.TrackQuery
-import com.riki.chordwave.module.catalog.AlbumItem
-import com.riki.chordwave.module.catalog.ArtistEditorial
+import com.mochyy.mochymusic.module.TrackQuery
+import com.mochyy.mochymusic.module.catalog.AlbumItem
+import com.mochyy.mochymusic.module.catalog.ArtistEditorial
 import com.riki.chordwave.modules.graph.AppRoutes
 import com.riki.chordwave.modules.graph.Slot
-import com.riki.chordwave.module.catalog.ArtistPage
-import com.riki.chordwave.module.catalog.SongItem
-import com.riki.chordwave.module.catalog.filterExplicit
-import com.riki.chordwave.module.catalog.filterVideoSongs
-import com.riki.chordwave.module.catalog.filterYoutubeShorts
+import com.mochyy.mochymusic.module.catalog.ArtistPage
+import com.mochyy.mochymusic.module.catalog.SongItem
+import com.mochyy.mochymusic.module.catalog.filterExplicit
+import com.mochyy.mochymusic.module.catalog.filterVideoSongs
+import com.mochyy.mochymusic.module.catalog.filterYoutubeShorts
 import com.riki.chordwave.ui.player.appleArtworkUrl
 import com.riki.chordwave.constants.HideExplicitKey
 import com.riki.chordwave.constants.HideVideoSongsKey
@@ -202,8 +202,8 @@ class ArtistViewModel @Inject constructor(
             val onlineId = if (ArtistEntity.isGeneratedId(artistId)) {
                 val name = database.artist(artistId).first()?.artist?.name
                 // shortcut: takes the source's top artist match for the name, like search suggestions do; a common name can land on someone else
-                name?.let { CatalogBackend.search(it, com.riki.chordwave.module.catalog.SearchFilter.FILTER_ARTIST).getOrNull() }
-                    ?.items?.filterIsInstance<com.riki.chordwave.module.catalog.ArtistItem>()?.firstOrNull()?.id
+                name?.let { CatalogBackend.search(it, com.mochyy.mochymusic.module.catalog.SearchFilter.FILTER_ARTIST).getOrNull() }
+                    ?.items?.filterIsInstance<com.mochyy.mochymusic.module.catalog.ArtistItem>()?.firstOrNull()?.id
             } else artistId
             if (onlineId == null) {
                 if (_page.value == null) _loadFailed.value = true

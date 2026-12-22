@@ -36,12 +36,12 @@ import com.riki.chordwave.ui.screens.search.SearchGlassTopBar
 import com.riki.chordwave.ui.screens.search.SearchHorizontalPadding
 import com.riki.chordwave.ui.screens.search.searchTopBarHeight
 import com.riki.chordwave.viewmodels.ShelfAlbum
-import com.riki.chordwave.module.catalog.AlbumItem
-import com.riki.chordwave.module.catalog.CatalogArtistRef as InnertubeArtist
-import com.riki.chordwave.module.catalog.ArtistItem
-import com.riki.chordwave.module.catalog.PlaylistItem
-import com.riki.chordwave.module.catalog.SongItem
-import com.riki.chordwave.module.catalog.CatalogItem
+import com.mochyy.mochymusic.module.catalog.AlbumItem
+import com.mochyy.mochymusic.module.catalog.CatalogArtistRef as InnertubeArtist
+import com.mochyy.mochymusic.module.catalog.ArtistItem
+import com.mochyy.mochymusic.module.catalog.PlaylistItem
+import com.mochyy.mochymusic.module.catalog.SongItem
+import com.mochyy.mochymusic.module.catalog.CatalogItem
 
 // shared page frame for every library screen with a collapsing title and subtitle, a pinned search pill and the caller's content below, each screen's search only covers its own contents so the field lives in the scaffold
 @Composable

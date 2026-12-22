@@ -2,8 +2,8 @@
 
 package com.riki.chordwave.modules
 
-import com.riki.chordwave.module.AccountState
-import com.riki.chordwave.module.ModuleIdentity
+import com.mochyy.mochymusic.module.AccountState
+import com.mochyy.mochymusic.module.ModuleIdentity
 
 enum class FlairTone { Green, Amber, Red, Blue, Pink, Neutral }
 

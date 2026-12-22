@@ -5,7 +5,7 @@ package com.riki.chordwave.importer
 import android.content.Context
 import com.riki.chordwave.db.MusicDatabase
 import com.riki.chordwave.models.toMediaMetadata
-import com.riki.chordwave.module.catalog.SongItem
+import com.mochyy.mochymusic.module.catalog.SongItem
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob

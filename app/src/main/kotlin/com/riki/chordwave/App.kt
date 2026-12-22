@@ -22,10 +22,10 @@ import coil3.request.allowHardware
 import coil3.request.allowRgb565
 import coil3.request.crossfade
 import com.riki.chordwave.backend.CatalogBackend
-import com.riki.chordwave.module.catalog.CatalogLocale
-import com.riki.chordwave.module.catalog.IpVersion
-import com.riki.chordwave.module.catalog.extractBrandPageId
-import com.riki.chordwave.module.catalog.normalizeDataSyncId
+import com.mochyy.mochymusic.module.catalog.CatalogLocale
+import com.mochyy.mochymusic.module.catalog.IpVersion
+import com.mochyy.mochymusic.module.catalog.extractBrandPageId
+import com.mochyy.mochymusic.module.catalog.normalizeDataSyncId
 import com.riki.chordwave.constants.*
 import com.riki.chordwave.di.ApplicationScope
 import com.riki.chordwave.i18n.AppLanguage

@@ -232,11 +232,11 @@ private fun ProviderRow(
                     InfoPill(text = stringResource(R.string.pc_star_github), filled = false, onClick = { runCatching { uriHandler.openUri(sourceUrl) } })
                 }
                 // monochrome asked to be supported where people use it, so its donation page is one tap from the song
-                if (from.providerId == com.riki.chordwave.module.monochrome.MonochromeModule.Id) {
+                if (from.providerId == com.mochyy.mochymusic.module.monochrome.MonochromeModule.Id) {
                     InfoPill(
                         text = stringResource(R.string.monochrome_support_open),
                         filled = false,
-                        onClick = { runCatching { uriHandler.openUri(com.riki.chordwave.module.monochrome.MonochromeModule.DonateUrl) } },
+                        onClick = { runCatching { uriHandler.openUri(com.mochyy.mochymusic.module.monochrome.MonochromeModule.DonateUrl) } },
                     )
                 }
                 if (hasProviders || from.providerId != PlayingFrom.Device) {

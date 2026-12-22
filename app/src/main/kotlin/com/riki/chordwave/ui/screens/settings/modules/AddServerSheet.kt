@@ -27,7 +27,7 @@ import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.riki.chordwave.R
-import com.riki.chordwave.module.ServerProblem
+import com.mochyy.mochymusic.module.ServerProblem
 import com.riki.chordwave.ui.component.PopupSheetHandle
 import com.riki.chordwave.ui.component.PopupSheetState
 import com.riki.chordwave.ui.component.SheetPillButton

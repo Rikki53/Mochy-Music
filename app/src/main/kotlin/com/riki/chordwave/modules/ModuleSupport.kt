@@ -7,7 +7,7 @@ import androidx.datastore.preferences.core.edit
 import androidx.datastore.preferences.core.intPreferencesKey
 import androidx.datastore.preferences.core.longPreferencesKey
 import androidx.datastore.preferences.core.stringPreferencesKey
-import com.riki.chordwave.module.MochyModule
+import com.mochyy.mochymusic.module.MochyModule
 import com.riki.chordwave.modules.local.LocalModule
 import com.riki.chordwave.modules.security.ModuleUrlGuard
 import com.riki.chordwave.modules.web.WebModule

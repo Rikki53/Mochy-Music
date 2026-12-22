@@ -55,7 +55,7 @@ import androidx.media3.exoplayer.offline.DownloadService
 import androidx.navigation.NavController
 import coil3.compose.AsyncImage
 import com.riki.chordwave.backend.CatalogBackend
-import com.riki.chordwave.module.catalog.SongItem
+import com.mochyy.mochymusic.module.catalog.SongItem
 import com.riki.chordwave.LocalDatabase
 import com.riki.chordwave.LocalDownloadUtil
 import com.riki.chordwave.LocalPlayerConnection

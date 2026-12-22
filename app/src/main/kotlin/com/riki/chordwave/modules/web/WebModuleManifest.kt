@@ -2,9 +2,9 @@
 
 package com.riki.chordwave.modules.web
 
-import com.riki.chordwave.module.FieldKind
-import com.riki.chordwave.module.ModuleField
-import com.riki.chordwave.module.StreamOption
+import com.mochyy.mochymusic.module.FieldKind
+import com.mochyy.mochymusic.module.ModuleField
+import com.mochyy.mochymusic.module.StreamOption
 import com.riki.chordwave.modules.skin.GlassChange
 import com.riki.chordwave.modules.skin.SkinParser
 import kotlinx.serialization.Serializable

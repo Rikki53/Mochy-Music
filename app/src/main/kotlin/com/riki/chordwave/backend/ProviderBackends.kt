@@ -2,17 +2,17 @@
 
 package com.riki.chordwave.backend
 
-import com.riki.chordwave.module.CanvasModule
-import com.riki.chordwave.module.CoverModule
-import com.riki.chordwave.module.ExtendedMetadataModule
-import com.riki.chordwave.module.TrackQuery
+import com.mochyy.mochymusic.module.CanvasModule
+import com.mochyy.mochymusic.module.CoverModule
+import com.mochyy.mochymusic.module.ExtendedMetadataModule
+import com.mochyy.mochymusic.module.TrackQuery
 import com.riki.chordwave.modules.graph.AppRoutes
 import com.riki.chordwave.modules.graph.ProviderStats
 import com.riki.chordwave.modules.graph.Slot
-import com.riki.chordwave.module.catalog.ArtistEditorial
-import com.riki.chordwave.module.catalog.CanvasArtwork
-import com.riki.chordwave.module.catalog.CoverCandidate
-import com.riki.chordwave.module.catalog.SongDetailBundle
+import com.mochyy.mochymusic.module.catalog.ArtistEditorial
+import com.mochyy.mochymusic.module.catalog.CanvasArtwork
+import com.mochyy.mochymusic.module.catalog.CoverCandidate
+import com.mochyy.mochymusic.module.catalog.SongDetailBundle
 import com.riki.chordwave.utils.OfflineMode
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers

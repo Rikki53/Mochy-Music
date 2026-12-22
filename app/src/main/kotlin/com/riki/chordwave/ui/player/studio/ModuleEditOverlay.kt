@@ -51,7 +51,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.riki.chordwave.R
 import com.riki.chordwave.di.ModulesEntryPoint
-import com.riki.chordwave.module.FieldKind
+import com.mochyy.mochymusic.module.FieldKind
 import com.riki.chordwave.modules.ModuleEntry
 import com.riki.chordwave.modules.skin.ActiveSkin
 import com.riki.chordwave.modules.skin.SkinEditPart

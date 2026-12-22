@@ -3,7 +3,7 @@
 package com.riki.chordwave.utils
 
 import com.riki.chordwave.models.ArtistGroup
-import com.riki.chordwave.module.catalog.ArtistPage
+import com.mochyy.mochymusic.module.catalog.ArtistPage
 import java.util.concurrent.ConcurrentHashMap
 
 // what an artist's page shows at the top, the round photo from youtube music and the banner, motion and name logo from apple music when apple has them, with image urls ready to load

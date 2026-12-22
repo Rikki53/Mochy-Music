@@ -41,11 +41,11 @@ import com.riki.chordwave.importer.SyncUndo
 import com.riki.chordwave.importer.YouTubeLikesMemory
 import com.riki.chordwave.importer.YouTubePlaylistMirror
 import com.riki.chordwave.models.toMediaMetadata
-import com.riki.chordwave.module.catalog.AlbumItem
-import com.riki.chordwave.module.catalog.ArtistItem
-import com.riki.chordwave.module.catalog.PlaylistItem
-import com.riki.chordwave.module.catalog.SongItem
-import com.riki.chordwave.module.catalog.hasYouTubeAuthCookie
+import com.mochyy.mochymusic.module.catalog.AlbumItem
+import com.mochyy.mochymusic.module.catalog.ArtistItem
+import com.mochyy.mochymusic.module.catalog.PlaylistItem
+import com.mochyy.mochymusic.module.catalog.SongItem
+import com.mochyy.mochymusic.module.catalog.hasYouTubeAuthCookie
 import com.riki.chordwave.modules.ModuleRegistry
 import com.riki.chordwave.playlistcover.PlaylistCoverStore
 import com.riki.chordwave.scrobble.Scrobbler

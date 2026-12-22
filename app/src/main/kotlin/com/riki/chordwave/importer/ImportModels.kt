@@ -4,7 +4,7 @@ package com.riki.chordwave.importer
 
 import com.riki.chordwave.App
 import com.riki.chordwave.R
-import com.riki.chordwave.module.catalog.SongItem
+import com.mochyy.mochymusic.module.catalog.SongItem
 
 data class ImportedTrack(
     val title: String,
@@ -161,7 +161,7 @@ internal fun SongItem.toImportedTrack() = ImportedTrack(
 )
 
 /** converts a track from a built-in ServiceIntegrationModule into an importer track */
-fun com.riki.chordwave.module.IntegrationTrack.toImportedTrack() = ImportedTrack(
+fun com.mochyy.mochymusic.module.IntegrationTrack.toImportedTrack() = ImportedTrack(
     title = title,
     artist = artist,
     album = album,
@@ -173,7 +173,7 @@ fun com.riki.chordwave.module.IntegrationTrack.toImportedTrack() = ImportedTrack
 )
 
 /** converts a resolved link result from a ServiceIntegrationModule into a ParsedImport */
-fun com.riki.chordwave.module.ResolvedLinkResult.toParsedImport(provider: ImportSource): ParsedImport {
+fun com.mochyy.mochymusic.module.ResolvedLinkResult.toParsedImport(provider: ImportSource): ParsedImport {
     val importedTracks = tracks.map { it.toImportedTrack() }
     val author = ownerName?.let { PlaylistAuthor(name = it, avatarUrl = ownerAvatarUrl, profileUrl = ownerUrl) }
     val origin = PlaylistOrigin(remoteId = id, remoteUrl = shareUrl, author = author)

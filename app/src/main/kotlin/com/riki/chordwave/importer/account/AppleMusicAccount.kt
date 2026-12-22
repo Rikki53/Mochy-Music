@@ -12,8 +12,8 @@ import com.riki.chordwave.importer.long
 import com.riki.chordwave.importer.obj
 import com.riki.chordwave.importer.path
 import com.riki.chordwave.importer.string
-import com.riki.chordwave.module.AppleMusicFavorites
-import com.riki.chordwave.module.ServiceIds
+import com.mochyy.mochymusic.module.AppleMusicFavorites
+import com.mochyy.mochymusic.module.ServiceIds
 import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.JsonPrimitive
 import kotlinx.serialization.json.booleanOrNull

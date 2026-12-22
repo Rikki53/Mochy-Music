@@ -16,7 +16,7 @@ import com.riki.chordwave.models.toMediaMetadata
 import com.riki.chordwave.utils.dataStore
 import com.riki.chordwave.utils.get
 import com.riki.chordwave.backend.CatalogBackend
-import com.riki.chordwave.module.catalog.SongItem
+import com.mochyy.mochymusic.module.catalog.SongItem
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.async
 import kotlinx.coroutines.awaitAll

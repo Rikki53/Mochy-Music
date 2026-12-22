@@ -37,7 +37,7 @@ import com.riki.chordwave.constants.AppleMusicSyncPlaylistsKey
 import com.riki.chordwave.constants.NavidromeSyncHistoryKey
 import com.riki.chordwave.constants.NavidromeSyncLikesKey
 import com.riki.chordwave.constants.NavidromeSyncPlaylistsKey
-import com.riki.chordwave.module.ServiceIds
+import com.mochyy.mochymusic.module.ServiceIds
 import com.riki.chordwave.modules.graph.Slot
 import com.riki.chordwave.modules.graph.SlotRows
 import com.riki.chordwave.modules.graph.SlotView

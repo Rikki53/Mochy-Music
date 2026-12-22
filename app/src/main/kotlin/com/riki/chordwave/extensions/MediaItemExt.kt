@@ -5,7 +5,7 @@ package com.riki.chordwave.extensions
 import android.os.Bundle
 import androidx.media3.common.MediaItem
 import androidx.media3.common.MediaMetadata.MEDIA_TYPE_MUSIC
-import com.riki.chordwave.module.catalog.SongItem
+import com.mochyy.mochymusic.module.catalog.SongItem
 import com.riki.chordwave.db.entities.Song
 import com.riki.chordwave.importer.LocalArtwork
 import com.riki.chordwave.models.MediaMetadata

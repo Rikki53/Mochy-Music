@@ -30,7 +30,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
-import com.riki.chordwave.module.catalog.ArtistItem
+import com.mochyy.mochymusic.module.catalog.ArtistItem
 import com.riki.chordwave.LocalDatabase
 import com.riki.chordwave.LocalPlayerConnection
 import com.riki.chordwave.R

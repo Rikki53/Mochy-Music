@@ -2,15 +2,15 @@
 
 package com.riki.chordwave.modules.graph
 
-import com.riki.chordwave.module.CanvasModule
-import com.riki.chordwave.module.CatalogModule
-import com.riki.chordwave.module.CoverModule
-import com.riki.chordwave.module.ExtendedMetadataModule
-import com.riki.chordwave.module.IntegrationCapability
-import com.riki.chordwave.module.MochyModule
-import com.riki.chordwave.module.ModuleFeature
-import com.riki.chordwave.module.ServiceIntegrationModule
-import com.riki.chordwave.module.bridge.BridgedModule
+import com.mochyy.mochymusic.module.CanvasModule
+import com.mochyy.mochymusic.module.CatalogModule
+import com.mochyy.mochymusic.module.CoverModule
+import com.mochyy.mochymusic.module.ExtendedMetadataModule
+import com.mochyy.mochymusic.module.IntegrationCapability
+import com.mochyy.mochymusic.module.MochyModule
+import com.mochyy.mochymusic.module.ModuleFeature
+import com.mochyy.mochymusic.module.ServiceIntegrationModule
+import com.mochyy.mochymusic.module.bridge.BridgedModule
 import com.riki.chordwave.modules.AudioModule
 import com.riki.chordwave.modules.ModuleEntry
 

@@ -6,8 +6,8 @@ import android.content.Context
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.riki.chordwave.backend.CatalogBackend
-import com.riki.chordwave.module.catalog.filterExplicit
-import com.riki.chordwave.module.catalog.ExplorePage
+import com.mochyy.mochymusic.module.catalog.filterExplicit
+import com.mochyy.mochymusic.module.catalog.ExplorePage
 import com.riki.chordwave.constants.HideExplicitKey
 import com.riki.chordwave.db.MusicDatabase
 import com.riki.chordwave.utils.dataStore

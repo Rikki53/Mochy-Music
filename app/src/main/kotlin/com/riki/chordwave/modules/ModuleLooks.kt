@@ -35,7 +35,7 @@ import com.riki.chordwave.constants.PlaylistStyleKey
 import com.riki.chordwave.constants.PureBlackKey
 import com.riki.chordwave.constants.SelectedThemeColorKey
 import com.riki.chordwave.constants.ThumbnailCornerRadiusKey
-import com.riki.chordwave.module.LookSetting
+import com.mochyy.mochymusic.module.LookSetting
 import com.riki.chordwave.modules.skin.parseHexColor
 import com.riki.chordwave.utils.dataStore
 import kotlinx.coroutines.sync.Mutex

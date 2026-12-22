@@ -1,7 +1,7 @@
 package com.riki.chordwave.importer
 
-import com.riki.chordwave.module.IntegrationHistoryEntry
-import com.riki.chordwave.module.IntegrationTrack
+import com.mochyy.mochymusic.module.IntegrationHistoryEntry
+import com.mochyy.mochymusic.module.IntegrationTrack
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue

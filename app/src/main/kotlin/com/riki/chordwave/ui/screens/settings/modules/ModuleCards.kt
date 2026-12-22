@@ -30,9 +30,9 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.riki.chordwave.R
-import com.riki.chordwave.module.AccountState
-import com.riki.chordwave.module.ItemListModule
-import com.riki.chordwave.module.ModuleFeature
+import com.mochyy.mochymusic.module.AccountState
+import com.mochyy.mochymusic.module.ItemListModule
+import com.mochyy.mochymusic.module.ModuleFeature
 import com.riki.chordwave.modules.ModuleEntry
 import com.riki.chordwave.modules.ModuleOrigin
 import com.riki.chordwave.modules.SourceModules

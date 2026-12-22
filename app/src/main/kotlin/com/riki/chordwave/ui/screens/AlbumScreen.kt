@@ -97,7 +97,7 @@ import com.riki.chordwave.ui.utils.backToMain
 import com.riki.chordwave.utils.makeTimeString
 import com.riki.chordwave.utils.rememberPreference
 import com.riki.chordwave.viewmodels.AlbumViewModel
-import com.riki.chordwave.module.catalog.AlbumItem
+import com.mochyy.mochymusic.module.catalog.AlbumItem
 
 @OptIn(ExperimentalFoundationApi::class, ExperimentalMaterial3Api::class)
 @Composable

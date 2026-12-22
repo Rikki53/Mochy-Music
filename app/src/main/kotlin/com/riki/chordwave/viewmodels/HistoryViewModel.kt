@@ -6,7 +6,7 @@ import android.content.Context
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.riki.chordwave.backend.CatalogBackend
-import com.riki.chordwave.module.catalog.HistoryPage
+import com.mochyy.mochymusic.module.catalog.HistoryPage
 import com.riki.chordwave.constants.HideVideoSongsKey
 import com.riki.chordwave.constants.HistorySource
 import com.riki.chordwave.constants.YtPullHistoryKey

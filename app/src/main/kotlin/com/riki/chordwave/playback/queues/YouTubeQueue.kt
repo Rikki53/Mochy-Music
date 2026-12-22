@@ -4,9 +4,9 @@ package com.riki.chordwave.playback.queues
 
 import androidx.media3.common.MediaItem
 import com.riki.chordwave.backend.CatalogBackend
-import com.riki.chordwave.module.catalog.SongItem
-import com.riki.chordwave.module.catalog.WatchEndpoint
-import com.riki.chordwave.module.catalog.NextResult
+import com.mochyy.mochymusic.module.catalog.SongItem
+import com.mochyy.mochymusic.module.catalog.WatchEndpoint
+import com.mochyy.mochymusic.module.catalog.NextResult
 import com.riki.chordwave.extensions.toMediaItem
 import com.riki.chordwave.models.MediaMetadata
 import com.riki.chordwave.utils.AiMusicFilter
@@ -23,7 +23,7 @@ class YouTubeQueue(
     private var failedPageLoads = 0
 
     @Volatile
-    var lastQueueChips: List<com.riki.chordwave.module.catalog.QueueChip> = emptyList()
+    var lastQueueChips: List<com.mochyy.mochymusic.module.catalog.QueueChip> = emptyList()
         private set
 
     override val isSongRadio: Boolean get() = isSongRadioEndpoint(endpoint)
@@ -135,7 +135,7 @@ class YouTubeQueue(
 
     private suspend fun fallbackSimilarItems(
         seedId: String,
-        relatedEndpoint: com.riki.chordwave.module.catalog.BrowseEndpoint?,
+        relatedEndpoint: com.mochyy.mochymusic.module.catalog.BrowseEndpoint?,
     ): List<MediaItem> {
         val resolvedRelated = relatedEndpoint
             ?: runCatching { CatalogBackend.next(WatchEndpoint(videoId = seedId)).getOrNull()?.relatedEndpoint }.getOrNull()

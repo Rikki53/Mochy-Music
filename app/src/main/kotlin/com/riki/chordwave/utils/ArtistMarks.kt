@@ -6,7 +6,7 @@ import android.content.Context
 import android.content.SharedPreferences
 import androidx.core.content.edit
 import com.riki.chordwave.models.MediaMetadata
-import com.riki.chordwave.module.catalog.CatalogArtistRef
+import com.mochyy.mochymusic.module.catalog.CatalogArtistRef
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 

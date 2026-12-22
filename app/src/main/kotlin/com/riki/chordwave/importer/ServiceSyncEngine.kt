@@ -26,10 +26,10 @@ import com.riki.chordwave.extensions.isInternetConnected
 import com.riki.chordwave.models.MediaMetadata
 import com.riki.chordwave.models.toMediaMetadata
 import com.riki.chordwave.modules.graph.AppRoutes
-import com.riki.chordwave.module.IntegrationPlaylist
-import com.riki.chordwave.module.IntegrationTrack
-import com.riki.chordwave.module.ServiceIds
-import com.riki.chordwave.module.catalog.SongItem
+import com.mochyy.mochymusic.module.IntegrationPlaylist
+import com.mochyy.mochymusic.module.IntegrationTrack
+import com.mochyy.mochymusic.module.ServiceIds
+import com.mochyy.mochymusic.module.catalog.SongItem
 import com.riki.chordwave.utils.dataStore
 import com.riki.chordwave.utils.get
 import com.riki.chordwave.viewmodels.ServiceHomeProvider

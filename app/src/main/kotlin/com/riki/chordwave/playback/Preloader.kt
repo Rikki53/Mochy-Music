@@ -32,9 +32,9 @@ import com.riki.chordwave.constants.PreloadWholeSong
 import com.riki.chordwave.constants.PreloadWholeSongKey
 import com.riki.chordwave.extensions.metadata
 import com.riki.chordwave.extensions.toEnum
-import com.riki.chordwave.module.SourceStream
-import com.riki.chordwave.module.StreamFormat
-import com.riki.chordwave.module.TrackQuery
+import com.mochyy.mochymusic.module.SourceStream
+import com.mochyy.mochymusic.module.StreamFormat
+import com.mochyy.mochymusic.module.TrackQuery
 import com.riki.chordwave.modules.SourceModules
 import com.riki.chordwave.modules.graph.AppRoutes
 import com.riki.chordwave.modules.graph.Slot

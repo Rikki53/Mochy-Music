@@ -4,7 +4,7 @@ package com.riki.chordwave.playback.queues
 
 import androidx.media3.common.MediaItem
 import com.riki.chordwave.backend.CatalogBackend
-import com.riki.chordwave.module.catalog.SongItem
+import com.mochyy.mochymusic.module.catalog.SongItem
 import com.riki.chordwave.extensions.toMediaItem
 import com.riki.chordwave.models.MediaMetadata
 import kotlinx.coroutines.Dispatchers.IO

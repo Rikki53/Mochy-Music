@@ -36,11 +36,11 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import coil3.compose.SubcomposeAsyncImage
 import com.riki.chordwave.R
-import com.riki.chordwave.module.AccountState
-import com.riki.chordwave.module.ModuleFeature
-import com.riki.chordwave.module.NO_ACCOUNT_LABEL
-import com.riki.chordwave.module.ServiceIds
-import com.riki.chordwave.module.monochrome.MonochromeModule
+import com.mochyy.mochymusic.module.AccountState
+import com.mochyy.mochymusic.module.ModuleFeature
+import com.mochyy.mochymusic.module.NO_ACCOUNT_LABEL
+import com.mochyy.mochymusic.module.ServiceIds
+import com.mochyy.mochymusic.module.monochrome.MonochromeModule
 import com.riki.chordwave.modules.ModuleEntry
 import com.riki.chordwave.modules.ModuleOrigin
 import com.riki.chordwave.modules.browser.ModuleFeed

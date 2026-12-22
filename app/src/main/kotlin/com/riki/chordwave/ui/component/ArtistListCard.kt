@@ -34,7 +34,7 @@ import androidx.compose.ui.unit.sp
 import coil3.compose.AsyncImage
 import com.riki.chordwave.R
 import com.riki.chordwave.models.ArtistGroup
-import com.riki.chordwave.module.catalog.CatalogItem
+import com.mochyy.mochymusic.module.catalog.CatalogItem
 import com.riki.chordwave.ui.theme.CircleShape
 import com.riki.chordwave.ui.theme.RoundedCornerShape
 import com.riki.chordwave.ui.utils.resize

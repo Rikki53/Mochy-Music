@@ -1,7 +1,7 @@
 package com.riki.chordwave.ui.player.video
 
-import com.riki.chordwave.module.catalog.BackendVideoFormat
-import com.riki.chordwave.module.catalog.BackendVideoStreams
+import com.mochyy.mochymusic.module.catalog.BackendVideoFormat
+import com.mochyy.mochymusic.module.catalog.BackendVideoStreams
 import com.riki.chordwave.ui.player.videoCropTransform
 import com.riki.chordwave.utils.VideoStreams
 import com.riki.chordwave.utils.VideoTrack

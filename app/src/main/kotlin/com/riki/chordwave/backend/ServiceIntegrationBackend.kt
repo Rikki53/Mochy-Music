@@ -2,14 +2,14 @@
 
 package com.riki.chordwave.backend
 
-import com.riki.chordwave.module.AccountState
-import com.riki.chordwave.module.IntegrationCategory
-import com.riki.chordwave.module.IntegrationSearchResult
-import com.riki.chordwave.module.IntegrationShelf
-import com.riki.chordwave.module.IntegrationTopStats
-import com.riki.chordwave.module.IntegrationTrack
-import com.riki.chordwave.module.ResolvedLinkResult
-import com.riki.chordwave.module.ServiceIntegrationModule
+import com.mochyy.mochymusic.module.AccountState
+import com.mochyy.mochymusic.module.IntegrationCategory
+import com.mochyy.mochymusic.module.IntegrationSearchResult
+import com.mochyy.mochymusic.module.IntegrationShelf
+import com.mochyy.mochymusic.module.IntegrationTopStats
+import com.mochyy.mochymusic.module.IntegrationTrack
+import com.mochyy.mochymusic.module.ResolvedLinkResult
+import com.mochyy.mochymusic.module.ServiceIntegrationModule
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow

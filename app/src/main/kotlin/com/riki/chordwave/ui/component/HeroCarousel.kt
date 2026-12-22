@@ -105,7 +105,7 @@ import coil3.imageLoader
 import coil3.request.ImageRequest
 import coil3.request.crossfade
 import com.riki.chordwave.R
-import com.riki.chordwave.module.catalog.CanvasArtwork
+import com.mochyy.mochymusic.module.catalog.CanvasArtwork
 import com.riki.chordwave.constants.CanvasThumbnailAnimationKey
 import com.riki.chordwave.constants.CanvasWifiOnlyKey
 import com.riki.chordwave.constants.DisableBlurKey
@@ -126,12 +126,12 @@ import com.riki.chordwave.ui.utils.isTvLayout
 import com.riki.chordwave.ui.utils.isWideLayout
 import com.riki.chordwave.utils.rememberPreference
 import com.riki.chordwave.viewmodels.DailyDiscoverItem
-import com.riki.chordwave.module.catalog.AlbumItem
-import com.riki.chordwave.module.catalog.ArtistItem
-import com.riki.chordwave.module.catalog.PlaylistItem
-import com.riki.chordwave.module.catalog.SongItem
-import com.riki.chordwave.module.catalog.WatchEndpoint
-import com.riki.chordwave.module.catalog.CatalogItem
+import com.mochyy.mochymusic.module.catalog.AlbumItem
+import com.mochyy.mochymusic.module.catalog.ArtistItem
+import com.mochyy.mochymusic.module.catalog.PlaylistItem
+import com.mochyy.mochymusic.module.catalog.SongItem
+import com.mochyy.mochymusic.module.catalog.WatchEndpoint
+import com.mochyy.mochymusic.module.catalog.CatalogItem
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.drop

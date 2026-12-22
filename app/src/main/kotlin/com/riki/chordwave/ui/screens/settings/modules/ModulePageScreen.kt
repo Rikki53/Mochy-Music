@@ -133,7 +133,7 @@ import com.riki.chordwave.ui.theme.CircleShape
 import com.riki.chordwave.ui.theme.InterFontFamily
 import com.riki.chordwave.ui.theme.RoundedCornerShape
 import com.riki.chordwave.viewmodels.ModulesViewModel
-import com.riki.chordwave.module.catalog.WatchEndpoint
+import com.mochyy.mochymusic.module.catalog.WatchEndpoint
 import dagger.hilt.android.EntryPointAccessors
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow

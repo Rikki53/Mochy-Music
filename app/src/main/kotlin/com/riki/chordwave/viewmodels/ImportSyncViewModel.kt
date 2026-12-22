@@ -25,8 +25,8 @@ import com.riki.chordwave.importer.YouTubeAccountSwitch
 import com.riki.chordwave.importer.YouTubeSyncManager
 import com.riki.chordwave.importer.YtSyncState
 import com.riki.chordwave.importer.parseImportCsv
-import com.riki.chordwave.module.catalog.CatalogAccount
-import com.riki.chordwave.module.catalog.extractBrandPageId
+import com.mochyy.mochymusic.module.catalog.CatalogAccount
+import com.mochyy.mochymusic.module.catalog.extractBrandPageId
 import com.riki.chordwave.utils.SyncState
 import com.riki.chordwave.utils.dataStore
 import dagger.hilt.android.lifecycle.HiltViewModel

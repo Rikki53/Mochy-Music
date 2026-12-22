@@ -4,10 +4,10 @@ package com.riki.chordwave.modules.graph
 
 import androidx.annotation.DrawableRes
 import com.riki.chordwave.R
-import com.riki.chordwave.module.AccountState
-import com.riki.chordwave.module.ModuleFeature
-import com.riki.chordwave.module.ServiceIds
-import com.riki.chordwave.module.monochrome.MonochromeModule
+import com.mochyy.mochymusic.module.AccountState
+import com.mochyy.mochymusic.module.ModuleFeature
+import com.mochyy.mochymusic.module.ServiceIds
+import com.mochyy.mochymusic.module.monochrome.MonochromeModule
 import com.riki.chordwave.modules.ModuleEntry
 import com.riki.chordwave.modules.SourceModules
 

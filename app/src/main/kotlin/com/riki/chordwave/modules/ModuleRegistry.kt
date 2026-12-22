@@ -15,23 +15,23 @@ import com.riki.chordwave.constants.AllowLocalNetworkKey
 import com.riki.chordwave.constants.EnableMonochromeBackendKey
 import com.riki.chordwave.db.MusicDatabase
 import com.riki.chordwave.eq.mixer.ModuleProcessors
-import com.riki.chordwave.module.AccountState
-import com.riki.chordwave.module.HttpRequest
-import com.riki.chordwave.module.HttpResponse
-import com.riki.chordwave.module.LibExpose
-import com.riki.chordwave.module.LookModule
-import com.riki.chordwave.module.MODULE_API_VERSION
-import com.riki.chordwave.module.MochyModule
-import com.riki.chordwave.module.ModuleArt
-import com.riki.chordwave.module.ModuleFeature
-import com.riki.chordwave.module.ModuleField
-import com.riki.chordwave.module.ModuleFields
-import com.riki.chordwave.module.ModuleHost
-import com.riki.chordwave.module.ModuleStorage
-import com.riki.chordwave.module.WebCheck
-import com.riki.chordwave.module.bridge.BridgedModule
-import com.riki.chordwave.module.jiosaavn.JioSaavnModule
-import com.riki.chordwave.module.monochrome.MonochromeModule
+import com.mochyy.mochymusic.module.AccountState
+import com.mochyy.mochymusic.module.HttpRequest
+import com.mochyy.mochymusic.module.HttpResponse
+import com.mochyy.mochymusic.module.LibExpose
+import com.mochyy.mochymusic.module.LookModule
+import com.mochyy.mochymusic.module.MODULE_API_VERSION
+import com.mochyy.mochymusic.module.MochyModule
+import com.mochyy.mochymusic.module.ModuleArt
+import com.mochyy.mochymusic.module.ModuleFeature
+import com.mochyy.mochymusic.module.ModuleField
+import com.mochyy.mochymusic.module.ModuleFields
+import com.mochyy.mochymusic.module.ModuleHost
+import com.mochyy.mochymusic.module.ModuleStorage
+import com.mochyy.mochymusic.module.WebCheck
+import com.mochyy.mochymusic.module.bridge.BridgedModule
+import com.mochyy.mochymusic.module.jiosaavn.JioSaavnModule
+import com.mochyy.mochymusic.module.monochrome.MonochromeModule
 import com.riki.chordwave.modules.code.CodeModules
 import com.riki.chordwave.modules.code.CodeSkinModule
 import com.riki.chordwave.modules.graph.AppGraphStore
@@ -1289,7 +1289,7 @@ class ModuleRegistry @Inject constructor(
     // blocks module apks from touching internal app classes while keeping the module api and kotlin runtime visible
     private class ApiOnlyParent(parent: ClassLoader) : ClassLoader(parent) {
         override fun loadClass(name: String, resolve: Boolean): Class<*> {
-            val isMochyInternal = name.startsWith("com.riki.chordwave.") && !name.startsWith("com.riki.chordwave.module.")
+            val isMochyInternal = name.startsWith("com.riki.chordwave.") && !name.startsWith("com.mochyy.mochymusic.module.")
             val isInnerTube = name.startsWith("com.music.innertube.")
             if (isMochyInternal || isInnerTube) throw ClassNotFoundException("lol nope: $name")
             return super.loadClass(name, resolve)
@@ -1313,6 +1313,6 @@ class ModuleRegistry @Inject constructor(
         // a release with a debug and a release zip: debug, fast and profileable builds are signed with the debug key
         private val PreferDebugZips = com.riki.chordwave.BuildConfig.BUILD_TYPE != "release"
         const val ModuleAction = "com.riki.chordwave.SOURCE_MODULE"
-        const val EntryMetaKey = "com.riki.chordwave.module.entry"
+        const val EntryMetaKey = "com.mochyy.mochymusic.module.entry"
     }
 }

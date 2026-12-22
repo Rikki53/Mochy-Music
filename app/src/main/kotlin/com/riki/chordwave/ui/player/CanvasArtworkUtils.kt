@@ -19,8 +19,8 @@ import com.riki.chordwave.modules.graph.SlotItems
 import com.riki.chordwave.constants.KeepCanvasesKey
 import com.riki.chordwave.constants.SpotifyCanvasKey
 import com.riki.chordwave.extensions.toEnum
-import com.riki.chordwave.module.TrackQuery
-import com.riki.chordwave.module.catalog.CanvasArtwork
+import com.mochyy.mochymusic.module.TrackQuery
+import com.mochyy.mochymusic.module.catalog.CanvasArtwork
 import com.riki.chordwave.utils.DataSaver
 import com.riki.chordwave.utils.dataStore
 import com.riki.chordwave.utils.get

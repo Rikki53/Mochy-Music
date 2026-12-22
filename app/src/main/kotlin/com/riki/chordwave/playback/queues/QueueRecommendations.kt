@@ -13,7 +13,7 @@ import com.riki.chordwave.importer.ImportMatches
 import com.riki.chordwave.importer.ImportSource
 import com.riki.chordwave.importer.TrackMatcher
 import com.riki.chordwave.models.MediaMetadata
-import com.riki.chordwave.module.ServiceIds
+import com.mochyy.mochymusic.module.ServiceIds
 import com.riki.chordwave.modules.graph.AppRoutes
 import com.riki.chordwave.modules.graph.ProviderStats
 import com.riki.chordwave.modules.graph.Slot

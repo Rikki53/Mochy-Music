@@ -20,10 +20,10 @@ import com.riki.chordwave.ui.menu.addToPlaylistKeepingSync
 import com.riki.chordwave.utils.dataStore
 import com.riki.chordwave.utils.get
 import com.riki.chordwave.backend.CatalogBackend
-import com.riki.chordwave.module.catalog.SongItem
-import com.riki.chordwave.module.catalog.WatchEndpoint
-import com.riki.chordwave.module.catalog.filterExplicit
-import com.riki.chordwave.module.catalog.filterVideoSongs
+import com.mochyy.mochymusic.module.catalog.SongItem
+import com.mochyy.mochymusic.module.catalog.WatchEndpoint
+import com.mochyy.mochymusic.module.catalog.filterExplicit
+import com.mochyy.mochymusic.module.catalog.filterVideoSongs
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.async
 import kotlinx.coroutines.awaitAll
@@ -75,7 +75,7 @@ internal fun rememberSongSearch(needle: String, library: List<Song>?): SongSearc
         results = SongSearchResults(query = needle, library = hits, online = null, onlineFailed = false)
 
         val found = withContext(Dispatchers.IO) {
-            CatalogBackend.search(needle, com.riki.chordwave.module.catalog.SearchFilter.FILTER_SONG).getOrNull()?.items
+            CatalogBackend.search(needle, com.mochyy.mochymusic.module.catalog.SearchFilter.FILTER_SONG).getOrNull()?.items
                 ?.filterIsInstance<SongItem>()
                 ?.filterExplicit(context.dataStore.get(HideExplicitKey, false))
                 ?.filterVideoSongs(context.dataStore.get(HideVideoSongsKey, false))
@@ -144,7 +144,7 @@ private suspend fun songsLike(seed: Song): List<SongItem> {
 /** A song imported from the phone has no YouTube id: find its YouTube copy by title and artist. */
 private suspend fun findOnYouTube(song: Song): String? {
     val query = listOfNotNull(song.song.title, song.artists.firstOrNull()?.name).joinToString(" ")
-    return CatalogBackend.search(query, com.riki.chordwave.module.catalog.SearchFilter.FILTER_SONG).getOrNull()?.items
+    return CatalogBackend.search(query, com.mochyy.mochymusic.module.catalog.SearchFilter.FILTER_SONG).getOrNull()?.items
         ?.filterIsInstance<SongItem>()
         ?.firstOrNull()
         ?.id

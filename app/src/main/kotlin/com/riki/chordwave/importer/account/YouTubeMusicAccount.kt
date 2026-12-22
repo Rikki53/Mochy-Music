@@ -7,7 +7,7 @@ import com.riki.chordwave.R
 import com.riki.chordwave.importer.ImportedTrack
 import com.riki.chordwave.importer.toImportedTrack
 import com.riki.chordwave.backend.CatalogBackend
-import com.riki.chordwave.module.catalog.PlaylistItem
+import com.mochyy.mochymusic.module.catalog.PlaylistItem
 import com.riki.chordwave.backend.completed
 
 private const val LIKED_ID = "LM"

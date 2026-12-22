@@ -3,8 +3,8 @@
 package com.riki.chordwave.lyrics
 
 import android.content.Context
-import com.riki.chordwave.module.LyricsModule
-import com.riki.chordwave.module.TrackQuery
+import com.mochyy.mochymusic.module.LyricsModule
+import com.mochyy.mochymusic.module.TrackQuery
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 

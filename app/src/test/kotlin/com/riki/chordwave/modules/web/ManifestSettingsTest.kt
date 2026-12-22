@@ -1,6 +1,6 @@
 package com.riki.chordwave.modules.web
 
-import com.riki.chordwave.module.FieldKind
+import com.mochyy.mochymusic.module.FieldKind
 import com.riki.chordwave.modules.skin.ActionTarget
 import com.riki.chordwave.modules.skin.PageBlock
 import com.riki.chordwave.modules.skin.SkinParser

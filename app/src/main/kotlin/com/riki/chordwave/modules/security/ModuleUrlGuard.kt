@@ -1,8 +1,8 @@
 package com.riki.chordwave.modules.security
 
-import com.riki.chordwave.module.HttpRequest
-import com.riki.chordwave.module.HttpResponse
-import com.riki.chordwave.module.SourceStream
+import com.mochyy.mochymusic.module.HttpRequest
+import com.mochyy.mochymusic.module.HttpResponse
+import com.mochyy.mochymusic.module.SourceStream
 import com.riki.chordwave.utils.LanHttpClient
 import com.riki.chordwave.utils.OwnPorts
 import okhttp3.CookieJar

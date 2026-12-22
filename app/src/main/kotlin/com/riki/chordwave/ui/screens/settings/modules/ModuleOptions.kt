@@ -42,9 +42,9 @@ import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.riki.chordwave.R
-import com.riki.chordwave.module.FieldKind
-import com.riki.chordwave.module.ModuleField
-import com.riki.chordwave.module.StreamOption
+import com.mochyy.mochymusic.module.FieldKind
+import com.mochyy.mochymusic.module.ModuleField
+import com.mochyy.mochymusic.module.StreamOption
 import com.riki.chordwave.modules.ModuleEntry
 import com.riki.chordwave.modules.web.FieldRange
 import com.riki.chordwave.ui.component.AppSwitch

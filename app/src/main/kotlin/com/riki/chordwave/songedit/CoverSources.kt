@@ -4,7 +4,7 @@ package com.riki.chordwave.songedit
 
 import androidx.compose.runtime.Immutable
 import com.riki.chordwave.backend.CoverBackend
-import com.riki.chordwave.module.TrackQuery
+import com.mochyy.mochymusic.module.TrackQuery
 import com.riki.chordwave.modules.ModuleMetadata
 import com.riki.chordwave.utils.OfflineMode
 import kotlinx.coroutines.CancellationException

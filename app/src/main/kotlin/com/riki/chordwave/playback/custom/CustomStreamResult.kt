@@ -9,7 +9,7 @@ data class CustomStreamResult(
     /** an HLS playlist rather than a file (source modules) */
     val isHls: Boolean = false,
     /** Widevine-protected: trades the device CDM's challenge for a license (source modules) */
-    val widevineLicense: com.riki.chordwave.module.LicenseServer? = null,
+    val widevineLicense: com.mochyy.mochymusic.module.LicenseServer? = null,
     // the key the stream is cached under when it isn't the song's media id, a source module's stream has one of its own so it never shares bytes with the song's youtube stream
     val cacheKey: String? = null,
     val guardedSource: androidx.media3.datasource.DataSource.Factory? = null,

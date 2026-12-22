@@ -699,7 +699,7 @@ class PlayerConnection(
 
     fun refreshQueueMoods() = service.refreshQueueMoods()
 
-    fun selectQueueMood(chip: com.riki.chordwave.module.catalog.QueueChip) = service.selectQueueMood(chip)
+    fun selectQueueMood(chip: com.mochyy.mochymusic.module.catalog.QueueChip) = service.selectQueueMood(chip)
 
     fun playNext(item: MediaItem) = playNext(listOf(item))
 

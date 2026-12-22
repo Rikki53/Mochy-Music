@@ -2,7 +2,7 @@
 
 package com.riki.chordwave.modules.web
 
-import com.riki.chordwave.module.ModuleField
+import com.mochyy.mochymusic.module.ModuleField
 import com.riki.chordwave.modules.security.ModuleUrlGuard
 import com.riki.chordwave.modules.skin.SkinGlass
 import java.io.File

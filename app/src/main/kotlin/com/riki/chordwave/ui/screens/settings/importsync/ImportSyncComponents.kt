@@ -50,7 +50,7 @@ import com.riki.chordwave.ui.theme.RoundedCornerShape
 import com.riki.chordwave.utils.rememberPreference
 import com.riki.chordwave.viewmodels.ImportSyncViewModel
 import com.riki.chordwave.viewmodels.PendingImport
-import com.riki.chordwave.module.catalog.hasYouTubeAuthCookie
+import com.mochyy.mochymusic.module.catalog.hasYouTubeAuthCookie
 
 const val ImportSyncRoute = "import_sync"
 const val ImportProvidersRoute = "import_providers"

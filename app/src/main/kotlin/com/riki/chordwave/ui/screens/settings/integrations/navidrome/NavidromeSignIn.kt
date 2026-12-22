@@ -36,7 +36,7 @@ import androidx.navigation.NavController
 import com.riki.chordwave.R
 import com.riki.chordwave.constants.AllowHttpKey
 import com.riki.chordwave.constants.AllowLocalNetworkKey
-import com.riki.chordwave.module.AccountState
+import com.mochyy.mochymusic.module.AccountState
 import com.riki.chordwave.ui.screens.settings.SecuritySettingsRoute
 import com.riki.chordwave.ui.screens.settings.integrations.discord.DiscordCard
 import com.riki.chordwave.ui.screens.settings.integrations.discord.DiscordCardTitle

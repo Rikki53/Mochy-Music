@@ -2,9 +2,9 @@
 
 package com.riki.chordwave.modules
 
-import com.riki.chordwave.module.MetadataModule
-import com.riki.chordwave.module.TrackMetadata
-import com.riki.chordwave.module.TrackQuery
+import com.mochyy.mochymusic.module.MetadataModule
+import com.mochyy.mochymusic.module.TrackMetadata
+import com.mochyy.mochymusic.module.TrackQuery
 import com.riki.chordwave.modules.security.ModuleUrlGuard
 import kotlinx.coroutines.async
 import kotlinx.coroutines.awaitAll

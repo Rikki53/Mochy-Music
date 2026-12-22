@@ -3,8 +3,8 @@
 package com.riki.chordwave.models
 
 import androidx.compose.runtime.Immutable
-import com.riki.chordwave.module.catalog.SongItem
-import com.riki.chordwave.module.catalog.WatchEndpoint.Companion.MUSIC_VIDEO_TYPE_ATV
+import com.mochyy.mochymusic.module.catalog.SongItem
+import com.mochyy.mochymusic.module.catalog.WatchEndpoint.Companion.MUSIC_VIDEO_TYPE_ATV
 import com.riki.chordwave.db.entities.Song
 import com.riki.chordwave.db.entities.SongEntity
 import com.riki.chordwave.ui.utils.resize

@@ -48,7 +48,7 @@ import com.riki.chordwave.LocalPlayerConnection
 import com.riki.chordwave.R
 import com.riki.chordwave.constants.AudioQuality
 import com.riki.chordwave.constants.AudioQualityKey
-import com.riki.chordwave.module.StreamOption
+import com.mochyy.mochymusic.module.StreamOption
 import com.riki.chordwave.modules.SourceModules
 import com.riki.chordwave.playback.ProviderSwitch
 import com.riki.chordwave.playback.ProviderSwitchState

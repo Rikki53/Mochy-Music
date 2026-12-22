@@ -14,9 +14,9 @@ import com.riki.chordwave.LocalPlayerConnection
 import com.riki.chordwave.backend.CatalogBackend
 import com.riki.chordwave.constants.YtVideoBackgroundLyricsSyncKey
 import com.riki.chordwave.db.entities.LyricsEntity.Companion.LYRICS_NOT_FOUND
-import com.riki.chordwave.module.catalog.SearchFilter
-import com.riki.chordwave.module.catalog.SongItem
-import com.riki.chordwave.module.catalog.WatchEndpoint
+import com.mochyy.mochymusic.module.catalog.SearchFilter
+import com.mochyy.mochymusic.module.catalog.SongItem
+import com.mochyy.mochymusic.module.catalog.WatchEndpoint
 import com.riki.chordwave.songedit.SongEdits
 import com.riki.chordwave.utils.VideoStreams
 import com.riki.chordwave.utils.rememberPreference

@@ -86,8 +86,8 @@ import com.riki.chordwave.importer.LocalSongRemoval
 import com.riki.chordwave.utils.followAppProxy
 import com.riki.chordwave.utils.hasOriginIsland
 import com.riki.chordwave.backend.CatalogBackend
-import com.riki.chordwave.module.catalog.SongItem
-import com.riki.chordwave.module.catalog.WatchEndpoint
+import com.mochyy.mochymusic.module.catalog.SongItem
+import com.mochyy.mochymusic.module.catalog.WatchEndpoint
 import com.riki.chordwave.MainActivity
 import com.riki.chordwave.R
 import com.riki.chordwave.car.CarLyrics
@@ -177,7 +177,7 @@ import com.riki.chordwave.constants.SkipSilenceInstantKey
 import com.riki.chordwave.constants.SkipSilenceKey
 import com.riki.chordwave.constants.StopPlaybackOnTaskRemovedKey
 import com.riki.chordwave.constants.IpVersionKey
-import com.riki.chordwave.module.catalog.IpVersion
+import com.mochyy.mochymusic.module.catalog.IpVersion
 import okhttp3.Dns
 import java.net.InetAddress
 import java.net.Inet4Address
@@ -255,7 +255,7 @@ import com.riki.chordwave.utils.NetworkConnectivityObserver
 import com.riki.chordwave.scrobble.ScrobbleTimer
 import com.riki.chordwave.scrobble.Scrobbler
 import com.riki.chordwave.utils.SyncUtils
-import com.riki.chordwave.module.catalog.BackendAudioStream
+import com.mochyy.mochymusic.module.catalog.BackendAudioStream
 import com.riki.chordwave.constants.ShowStreamSourceToastKey
 import com.riki.chordwave.constants.YtReportPlaysKey
 import com.riki.chordwave.constants.ForcePlaybackKey
@@ -640,7 +640,7 @@ class MusicService :
     private val qualityUpgrader by lazy { QualityUpgradeDirector({ scope }, QualityUpgradeHost()) }
     /** the note the player shows while a song moves over to its better copy */
     val qualityUpgrade: StateFlow<QualityUpgradeNotice?> get() = qualityUpgrader.notice
-    private class UpgradedStream(val providerId: String, val stream: com.riki.chordwave.module.SourceStream, val at: Long = System.currentTimeMillis())
+    private class UpgradedStream(val providerId: String, val stream: com.mochyy.mochymusic.module.SourceStream, val at: Long = System.currentTimeMillis())
     // copies found lately, so the song coming round again plays its copy at once, and songs no provider ahead of youtube had
     private val upgradedStreams = java.util.concurrent.ConcurrentHashMap<String, UpgradedStream>()
     private val upgradeMissedAt = java.util.concurrent.ConcurrentHashMap<String, Long>()
@@ -930,7 +930,7 @@ class MusicService :
     private val playReporter by lazy { YouTubePlayReporter({ scope }, { player.currentPosition }) }
 
     val automixItems = MutableStateFlow<List<MediaItem>>(emptyList())
-    val queueMoodChips = MutableStateFlow<List<com.riki.chordwave.module.catalog.QueueChip>>(emptyList())
+    val queueMoodChips = MutableStateFlow<List<com.mochyy.mochymusic.module.catalog.QueueChip>>(emptyList())
     val queueMoodLoading = MutableStateFlow(false)
     private var queueMoodSeedId: String? = null
     private var queueMoodJob: Job? = null
@@ -3213,7 +3213,7 @@ class MusicService :
     }
 
     /** Switches upcoming non-manual queue tracks to a pack-provided mood chip while keeping the current song & manual queue intact. */
-    fun selectQueueMood(chip: com.riki.chordwave.module.catalog.QueueChip) {
+    fun selectQueueMood(chip: com.mochyy.mochymusic.module.catalog.QueueChip) {
         if (!CatalogBackend.queueMoodsEnabled.value || !playerInitialized.value) return
         val endpoint = chip.endpoint ?: return
         val currentId = player.currentMediaItem?.mediaId ?: return
@@ -4842,7 +4842,7 @@ class MusicService :
     }
 
     // swaps a music video for its studio upload when the setting is on, even when the stream pack ignores preferStudio
-    private suspend fun resolveAudioStreamWithStudio(mediaId: String): Result<com.riki.chordwave.module.catalog.BackendAudioStream> {
+    private suspend fun resolveAudioStreamWithStudio(mediaId: String): Result<com.mochyy.mochymusic.module.catalog.BackendAudioStream> {
         val metered = connectivityManager.isActiveNetworkMetered
         if (studioForVideos) {
             val meta = currentMediaMetadata.value?.takeIf { it.id == mediaId }
@@ -5224,7 +5224,7 @@ class MusicService :
             }
         }
         // a real listen streamed from monochrome counts toward the day's ask for support
-        if (playTimeMs >= historyDurationMs && resolvedSourceIds[mediaItem.mediaId] == com.riki.chordwave.module.monochrome.MonochromeModule.Id) {
+        if (playTimeMs >= historyDurationMs && resolvedSourceIds[mediaItem.mediaId] == com.mochyy.mochymusic.module.monochrome.MonochromeModule.Id) {
             scope.launch(Dispatchers.IO) { com.riki.chordwave.modules.MonochromeSupport.countSong(dataStore) }
         }
 
@@ -6263,8 +6263,8 @@ class MusicService :
 
     private fun moduleStream(
         mediaId: String,
-        module: com.riki.chordwave.module.SourceModule,
-        stream: com.riki.chordwave.module.SourceStream,
+        module: com.mochyy.mochymusic.module.SourceModule,
+        stream: com.mochyy.mochymusic.module.SourceStream,
     ): com.riki.chordwave.playback.custom.CustomStreamResult {
         noteModuleStream(mediaId, module.info.id, module.info.name, stream)
         return moduleStreamResult(mediaId, module.info.id, module.info.name, stream)
@@ -6274,17 +6274,17 @@ class MusicService :
     private fun moduleStreamSource(
         mediaId: String,
         providerId: String,
-        stream: com.riki.chordwave.module.SourceStream,
+        stream: com.mochyy.mochymusic.module.SourceStream,
     ): Pair<String, DataSource.Factory?> {
         val variant = listOf(stream.matched.id, stream.codec, stream.sampleRateHz, stream.qualityLabel).hashCode()
         val cacheKey = "$ModuleCacheKeyPrefix$providerId|$variant|$mediaId"
         val restricted = com.riki.chordwave.modules.security.ModuleTraffic.restricted(providerId) ||
-            providerId == com.riki.chordwave.module.monochrome.MonochromeModule.Id ||
-            providerId == com.riki.chordwave.module.jiosaavn.JioSaavnModule.Id
+            providerId == com.mochyy.mochymusic.module.monochrome.MonochromeModule.Id ||
+            providerId == com.mochyy.mochymusic.module.jiosaavn.JioSaavnModule.Id
         if (!restricted) moduleStreamHeaders[cacheKey] = stream.headers
         val guardedSource = if (restricted) {
             val source = ModuleStreamFactory(providerId, stream.url, stream.headers)
-            if (playerCacheLimit != 0 && stream.format == com.riki.chordwave.module.StreamFormat.Progressive) {
+            if (playerCacheLimit != 0 && stream.format == com.mochyy.mochymusic.module.StreamFormat.Progressive) {
                 CacheDataSource.Factory().setCache(playerCache).setUpstreamDataSourceFactory(source)
                     .setFlags(FLAG_IGNORE_CACHE_ON_ERROR)
             } else source
@@ -6297,22 +6297,22 @@ class MusicService :
         mediaId: String,
         providerId: String,
         providerName: String,
-        stream: com.riki.chordwave.module.SourceStream,
+        stream: com.mochyy.mochymusic.module.SourceStream,
     ): com.riki.chordwave.playback.custom.CustomStreamResult {
         val (cacheKey, guardedSource) = moduleStreamSource(mediaId, providerId, stream)
         return com.riki.chordwave.playback.custom.CustomStreamResult(
             streamUrl = stream.url,
-            isHls = stream.format == com.riki.chordwave.module.StreamFormat.Hls,
-            isDash = stream.format == com.riki.chordwave.module.StreamFormat.Dash,
+            isHls = stream.format == com.mochyy.mochymusic.module.StreamFormat.Hls,
+            isDash = stream.format == com.mochyy.mochymusic.module.StreamFormat.Dash,
             source = "$providerName · ${stream.qualityLabel}",
-            widevineLicense = (stream.drm as? com.riki.chordwave.module.StreamDrm.Widevine)?.license,
+            widevineLicense = (stream.drm as? com.mochyy.mochymusic.module.StreamDrm.Widevine)?.license,
             cacheKey = cacheKey,
             guardedSource = guardedSource,
         )
     }
 
     // the song plays from this module now: its badge, its "playing from" and its place in history
-    private fun noteModuleStream(mediaId: String, providerId: String, providerName: String, stream: com.riki.chordwave.module.SourceStream) {
+    private fun noteModuleStream(mediaId: String, providerId: String, providerName: String, stream: com.mochyy.mochymusic.module.SourceStream) {
         resolvedSourceIds[mediaId] = providerId
         // the youtube path saves the song, a module has to as well or its plays never reach history
         scope.launch(Dispatchers.IO) { recoverSong(mediaId) }
@@ -6507,9 +6507,9 @@ class MusicService :
     }
 
     /** the song as a module looks for it: its saved row, or the queue's own copy for a song played straight from search that isn't saved yet */
-    private suspend fun trackQueryOf(mediaId: String): com.riki.chordwave.module.TrackQuery? {
+    private suspend fun trackQueryOf(mediaId: String): com.mochyy.mochymusic.module.TrackQuery? {
         database.song(mediaId).first()?.let {
-            return com.riki.chordwave.module.TrackQuery(
+            return com.mochyy.mochymusic.module.TrackQuery(
                 title = it.song.title,
                 artists = it.artists.map { a -> a.name },
                 album = it.song.albumName ?: it.album?.title,
@@ -6519,7 +6519,7 @@ class MusicService :
         }
         // only the youtube path saves a new song, so without this every module was passed over for it
         val queued = withContext(Dispatchers.Main) { player.findNextMediaItemById(mediaId)?.metadata } ?: return null
-        return com.riki.chordwave.module.TrackQuery(
+        return com.mochyy.mochymusic.module.TrackQuery(
             title = queued.title,
             artists = queued.artists.map { it.name },
             album = queued.album?.title,
@@ -6529,17 +6529,17 @@ class MusicService :
     }
 
     private suspend fun resolveWith(
-        module: com.riki.chordwave.module.SourceModule,
+        module: com.mochyy.mochymusic.module.SourceModule,
         mediaId: String,
-        overrideQuery: com.riki.chordwave.module.TrackQuery? = null,
-    ): com.riki.chordwave.module.SourceStream? {
+        overrideQuery: com.mochyy.mochymusic.module.TrackQuery? = null,
+    ): com.mochyy.mochymusic.module.SourceStream? {
         val track = overrideQuery ?: trackQueryOf(mediaId) ?: return null
         val exactId = overrideQuery?.videoId
         if (exactId != null && com.riki.chordwave.modules.web.ProviderCatalog.parse(exactId)?.first == module.info.id) {
             return sourceModules.exact(exactId, track)?.stream
         }
         val result = module.resolve(track, sourceModules.playbackPicks(module.info.id, module))
-        return (result as? com.riki.chordwave.module.ResolveResult.Found)?.stream
+        return (result as? com.mochyy.mochymusic.module.ResolveResult.Found)?.stream
             ?.let { com.riki.chordwave.modules.security.ModuleUrlGuard.sanitizeStream(it, sourceModules.reachOf(module.info.id)) }
             ?.takeIf { com.riki.chordwave.modules.DeviceDecoders.canPlay(it) }
     }
@@ -6576,7 +6576,7 @@ class MusicService :
         )
     }
 
-    private fun formatYouTubeQuality(stream: com.riki.chordwave.module.catalog.BackendAudioStream): String? {
+    private fun formatYouTubeQuality(stream: com.mochyy.mochymusic.module.catalog.BackendAudioStream): String? {
         val codec = when {
             stream.mimeType.contains("opus", ignoreCase = true) -> "Opus"
             stream.mimeType.contains("mp4a", ignoreCase = true) || stream.mimeType.contains("aac", ignoreCase = true) -> "AAC"
@@ -6612,7 +6612,7 @@ class MusicService :
         override suspend fun resolveWithQuery(
             providerId: String,
             mediaId: String,
-            query: com.riki.chordwave.module.TrackQuery,
+            query: com.mochyy.mochymusic.module.TrackQuery,
             videoId: String?,
         ): ForcedRoute? = withContext(Dispatchers.IO) {
             if (providerId == com.riki.chordwave.modules.SourceModules.YouTubeId) {
@@ -6731,7 +6731,7 @@ class MusicService :
         override val blendAhead: Int get() = if (skipBlend) this@MusicService.blendAhead else 0
         override suspend fun awaitPlaying() { isPlayingFlow.first { it } }
         override fun openSource(): DataSource = createDataSourceFactory().createDataSource()
-        override fun moduleSource(moduleId: String, mediaId: String, stream: com.riki.chordwave.module.SourceStream): Pair<String, DataSource.Factory> {
+        override fun moduleSource(moduleId: String, mediaId: String, stream: com.mochyy.mochymusic.module.SourceStream): Pair<String, DataSource.Factory> {
             val (key, guarded) = moduleStreamSource(mediaId, moduleId, stream)
             return key to (guarded ?: createDataSourceFactory())
         }

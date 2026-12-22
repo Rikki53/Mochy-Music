@@ -10,15 +10,15 @@ import com.riki.chordwave.backend.ServiceIntegrationBackend
 import com.riki.chordwave.lyrics.LyricsProviderRegistry
 import com.riki.chordwave.lyrics.ModuleLyricsProvider
 import com.riki.chordwave.lyrics.PackLyricsProvider
-import com.riki.chordwave.module.CanvasModule
-import com.riki.chordwave.module.CatalogModule
-import com.riki.chordwave.module.CoverModule
-import com.riki.chordwave.module.ExtendedMetadataModule
-import com.riki.chordwave.module.LyricsModule
-import com.riki.chordwave.module.MetadataModule
-import com.riki.chordwave.module.ModuleFeature
-import com.riki.chordwave.module.MultiLyricsModule
-import com.riki.chordwave.module.bridge.BridgedModule
+import com.mochyy.mochymusic.module.CanvasModule
+import com.mochyy.mochymusic.module.CatalogModule
+import com.mochyy.mochymusic.module.CoverModule
+import com.mochyy.mochymusic.module.ExtendedMetadataModule
+import com.mochyy.mochymusic.module.LyricsModule
+import com.mochyy.mochymusic.module.MetadataModule
+import com.mochyy.mochymusic.module.ModuleFeature
+import com.mochyy.mochymusic.module.MultiLyricsModule
+import com.mochyy.mochymusic.module.bridge.BridgedModule
 import com.riki.chordwave.modules.ModuleEntry
 import com.riki.chordwave.modules.ModuleMetadata
 

@@ -56,8 +56,8 @@ import com.riki.chordwave.ui.component.SettingsItem
 import com.riki.chordwave.ui.screens.settings.ValueTitle
 import kotlin.math.roundToInt
 import com.riki.chordwave.constants.StudioForVideosKey
-import com.riki.chordwave.module.ServiceIds
-import com.riki.chordwave.module.monochrome.MonochromeModule
+import com.mochyy.mochymusic.module.ServiceIds
+import com.mochyy.mochymusic.module.monochrome.MonochromeModule
 import com.riki.chordwave.modules.SourceModules
 import com.riki.chordwave.modules.graph.QualityView
 import com.riki.chordwave.modules.graph.Slot

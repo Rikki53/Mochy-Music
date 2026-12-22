@@ -7,8 +7,8 @@ import com.riki.chordwave.db.entities.Album
 import com.riki.chordwave.db.entities.Artist
 import com.riki.chordwave.db.entities.LocalItem
 import com.riki.chordwave.db.entities.Song
-import com.riki.chordwave.module.catalog.CatalogItem
-import com.riki.chordwave.module.catalog.SongItem
+import com.mochyy.mochymusic.module.catalog.CatalogItem
+import com.mochyy.mochymusic.module.catalog.SongItem
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.combine
 

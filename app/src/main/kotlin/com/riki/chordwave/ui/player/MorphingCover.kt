@@ -116,7 +116,7 @@ import com.riki.chordwave.ui.player.flagship.SkipCycleState
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withTimeoutOrNull
 import kotlinx.coroutines.isActive
-import com.riki.chordwave.module.catalog.CanvasArtwork
+import com.mochyy.mochymusic.module.catalog.CanvasArtwork
 import com.riki.chordwave.LocalGlassState
 import com.riki.chordwave.constants.CanvasThumbnailAnimationKey
 import com.riki.chordwave.constants.CanvasWifiOnlyKey

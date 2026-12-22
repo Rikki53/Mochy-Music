@@ -12,7 +12,7 @@
       "name": "Navidrome",
       "displayName": "Navidrome",
       "description": "Streams your self-hosted Navidrome / OpenSubsonic server in lossless quality and integrates your playlists, albums, genres, and starred songs",
-      "entryClass": "com.riki.chordwave.module.navidrome.NavidromeModule",
+      "entryClass": "com.mochyy.mochymusic.module.navidrome.NavidromeModule",
       "capabilities": ["audio", "search", "playlist", "album", "radio", "account_sync", "integration"],
       "defaultPriority": 75,
       "requiresAccount": true,

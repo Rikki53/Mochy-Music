@@ -1,8 +1,8 @@
 package com.riki.chordwave.playback
 
-import com.riki.chordwave.module.SourceModule
-import com.riki.chordwave.module.SourceStream
-import com.riki.chordwave.module.monochrome.MonochromeModule
+import com.mochyy.mochymusic.module.SourceModule
+import com.mochyy.mochymusic.module.SourceStream
+import com.mochyy.mochymusic.module.monochrome.MonochromeModule
 import com.riki.chordwave.playback.audio.AudioSpectrum
 import kotlin.math.abs
 import kotlin.math.max

@@ -32,8 +32,8 @@ import androidx.compose.ui.unit.sp
 import com.riki.chordwave.R
 import com.riki.chordwave.ui.theme.CircleShape
 import com.riki.chordwave.ui.theme.InterFontFamily
-import com.riki.chordwave.module.catalog.SongItem
-import com.riki.chordwave.module.catalog.CatalogItem
+import com.mochyy.mochymusic.module.catalog.SongItem
+import com.mochyy.mochymusic.module.catalog.CatalogItem
 import com.riki.chordwave.ui.theme.RoundedCornerShape
 import com.riki.chordwave.ui.theme.squarable
 

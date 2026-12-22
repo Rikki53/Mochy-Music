@@ -5,7 +5,7 @@ package com.riki.chordwave.modules.pack.sandbox
 import android.os.Parcel
 import android.os.ParcelFileDescriptor
 import android.os.Parcelable
-import com.riki.chordwave.module.bridge.shared.BridgeResponse
+import com.mochyy.mochymusic.module.bridge.shared.BridgeResponse
 import java.io.ByteArrayOutputStream
 import java.io.IOException
 import java.nio.ByteBuffer

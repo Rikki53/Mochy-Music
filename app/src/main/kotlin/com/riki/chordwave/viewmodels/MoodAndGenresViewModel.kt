@@ -11,9 +11,9 @@ import androidx.lifecycle.viewModelScope
 import com.riki.chordwave.R
 import com.riki.chordwave.backend.CatalogBackend
 import com.riki.chordwave.backend.ServiceIntegrationBackend
-import com.riki.chordwave.module.catalog.BrowseEndpoint
-import com.riki.chordwave.module.catalog.CatalogItem
-import com.riki.chordwave.module.catalog.MoodAndGenres
+import com.mochyy.mochymusic.module.catalog.BrowseEndpoint
+import com.mochyy.mochymusic.module.catalog.CatalogItem
+import com.mochyy.mochymusic.module.catalog.MoodAndGenres
 import com.riki.chordwave.utils.reportException
 import dagger.hilt.android.lifecycle.HiltViewModel
 import dagger.hilt.android.qualifiers.ApplicationContext

@@ -7,7 +7,7 @@ import com.riki.chordwave.db.MusicDatabase
 import com.riki.chordwave.utils.DataSaver
 import com.riki.chordwave.utils.youtubeIdOrNull
 import com.riki.chordwave.backend.CatalogBackend
-import com.riki.chordwave.module.catalog.ReplayMarker
+import com.mochyy.mochymusic.module.catalog.ReplayMarker
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 

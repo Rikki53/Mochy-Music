@@ -43,7 +43,7 @@ import androidx.navigation.NavController
 import com.riki.chordwave.importer.ServiceSyncEngine
 import com.riki.chordwave.LocalPlayerConnection
 import com.riki.chordwave.R
-import com.riki.chordwave.module.AccountState
+import com.mochyy.mochymusic.module.AccountState
 import com.riki.chordwave.ui.component.DefaultDialog
 import com.riki.chordwave.ui.component.LocalZoomOutOverlayState
 import com.riki.chordwave.ui.component.SubSettingsScaffold

@@ -93,7 +93,7 @@ import com.riki.chordwave.ui.theme.InterFontFamily
 import com.riki.chordwave.ui.theme.RoundedCornerShape
 import com.riki.chordwave.ui.utils.ShowMediaInfo
 import com.riki.chordwave.backend.CatalogBackend
-import com.riki.chordwave.module.catalog.SongItem
+import com.mochyy.mochymusic.module.catalog.SongItem
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job

@@ -37,8 +37,8 @@ fun Modifier.homeSharedElement(
 }
 
 // the key an album or playlist cover hands its page over with, matching the one the page itself grows from, and anything that doesn't open a cover page has none
-fun coverTransitionKey(item: com.riki.chordwave.module.catalog.CatalogItem): String? = when (item) {
-    is com.riki.chordwave.module.catalog.AlbumItem -> "album-${item.id}"
-    is com.riki.chordwave.module.catalog.PlaylistItem -> "playlist-${item.id}"
+fun coverTransitionKey(item: com.mochyy.mochymusic.module.catalog.CatalogItem): String? = when (item) {
+    is com.mochyy.mochymusic.module.catalog.AlbumItem -> "album-${item.id}"
+    is com.mochyy.mochymusic.module.catalog.PlaylistItem -> "playlist-${item.id}"
     else -> null
 }

@@ -5,7 +5,7 @@ package com.riki.chordwave.playback
 import android.os.SystemClock
 import com.riki.chordwave.backend.CatalogBackend
 import com.riki.chordwave.models.MediaMetadata
-import com.riki.chordwave.module.catalog.StreamTrackingInfo
+import com.mochyy.mochymusic.module.catalog.StreamTrackingInfo
 import com.riki.chordwave.utils.reportException
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.CoroutineScope

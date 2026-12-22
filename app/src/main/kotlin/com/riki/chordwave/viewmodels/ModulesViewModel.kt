@@ -10,21 +10,21 @@ import androidx.lifecycle.viewModelScope
 import androidx.media3.common.C
 import androidx.media3.common.util.UnstableApi
 import com.riki.chordwave.R
-import com.riki.chordwave.module.AccountState
-import com.riki.chordwave.module.DiagnosticStep
-import com.riki.chordwave.module.ItemListModule
-import com.riki.chordwave.module.ItemProblem
-import com.riki.chordwave.module.ItemsAdded
-import com.riki.chordwave.module.LyricsModule
-import com.riki.chordwave.module.MetadataModule
-import com.riki.chordwave.module.ModuleFeature
-import com.riki.chordwave.module.ModuleItem
-import com.riki.chordwave.module.ModuleServer
-import com.riki.chordwave.module.ResolveResult
-import com.riki.chordwave.module.ServerListModule
-import com.riki.chordwave.module.ServerProblem
-import com.riki.chordwave.module.StreamDrm
-import com.riki.chordwave.module.TrackQuery
+import com.mochyy.mochymusic.module.AccountState
+import com.mochyy.mochymusic.module.DiagnosticStep
+import com.mochyy.mochymusic.module.ItemListModule
+import com.mochyy.mochymusic.module.ItemProblem
+import com.mochyy.mochymusic.module.ItemsAdded
+import com.mochyy.mochymusic.module.LyricsModule
+import com.mochyy.mochymusic.module.MetadataModule
+import com.mochyy.mochymusic.module.ModuleFeature
+import com.mochyy.mochymusic.module.ModuleItem
+import com.mochyy.mochymusic.module.ModuleServer
+import com.mochyy.mochymusic.module.ResolveResult
+import com.mochyy.mochymusic.module.ServerListModule
+import com.mochyy.mochymusic.module.ServerProblem
+import com.mochyy.mochymusic.module.StreamDrm
+import com.mochyy.mochymusic.module.TrackQuery
 import com.riki.chordwave.modules.CatalogModule
 import com.riki.chordwave.modules.ModuleCatalog
 import com.riki.chordwave.modules.ModuleRegistry
@@ -33,7 +33,7 @@ import com.riki.chordwave.modules.pack.PackModules
 import com.riki.chordwave.modules.pack.PreparedPack
 import com.riki.chordwave.pack.PackModuleEntry
 import com.riki.chordwave.backend.CatalogBackend
-import com.riki.chordwave.module.catalog.SongItem
+import com.mochyy.mochymusic.module.catalog.SongItem
 import org.json.JSONObject
 import com.riki.chordwave.playback.custom.WidevineDrm
 import dagger.hilt.android.lifecycle.HiltViewModel
@@ -192,7 +192,7 @@ class ModulesViewModel @Inject constructor(
             _searching.value = true
             kotlinx.coroutines.delay(350)
             val items = withContext(Dispatchers.IO) {
-                CatalogBackend.search(query, com.riki.chordwave.module.catalog.SearchFilter.FILTER_SONG).getOrNull()?.items.orEmpty().filterIsInstance<SongItem>().take(8)
+                CatalogBackend.search(query, com.mochyy.mochymusic.module.catalog.SearchFilter.FILTER_SONG).getOrNull()?.items.orEmpty().filterIsInstance<SongItem>().take(8)
             }
             _found.value = items
             _searching.value = false
@@ -349,7 +349,7 @@ class ModulesViewModel @Inject constructor(
         password: String,
         legacyAuth: Boolean,
     ): AccountState {
-        val id = com.riki.chordwave.module.ServiceIds.NAVIDROME
+        val id = com.mochyy.mochymusic.module.ServiceIds.NAVIDROME
         val module = registry.module(id) ?: return AccountState.Expired(context.getString(R.string.s3_navidrome_pack_missing))
         val payload = JSONObject().apply {
             put("url", serverUrl.trim())
@@ -360,7 +360,7 @@ class ModulesViewModel @Inject constructor(
         val state = withContext(Dispatchers.IO) {
             runCatching {
                 module.onSignInHeader(
-                    com.riki.chordwave.module.ServiceHeaders.NAVIDROME_CREDENTIALS,
+                    com.mochyy.mochymusic.module.ServiceHeaders.NAVIDROME_CREDENTIALS,
                     payload,
                     serverUrl.trim(),
                 )
@@ -569,7 +569,7 @@ class ModulesViewModel @Inject constructor(
 
     // plays the stream in a throwaway muted player until two seconds have been decoded, the whole path playback takes with the playlist, segments, drm sessions and the decoder and nothing faked
     @androidx.annotation.OptIn(UnstableApi::class)
-    private suspend fun checkPlayback(id: String, stream: com.riki.chordwave.module.SourceStream): String {
+    private suspend fun checkPlayback(id: String, stream: com.mochyy.mochymusic.module.SourceStream): String {
         val safe = com.riki.chordwave.modules.security.ModuleUrlGuard.sanitizeStream(stream, registry.reachOf(id))
             ?: throw java.io.IOException(context.getString(R.string.s3_module_test_blocked_url))
         val drm = safe.drm as? StreamDrm.Widevine
@@ -592,7 +592,7 @@ class ModulesViewModel @Inject constructor(
             val item = androidx.media3.common.MediaItem.Builder()
                 .setUri(safe.url)
                 .apply {
-                    if (safe.format == com.riki.chordwave.module.StreamFormat.Hls) setMimeType(androidx.media3.common.MimeTypes.APPLICATION_M3U8)
+                    if (safe.format == com.mochyy.mochymusic.module.StreamFormat.Hls) setMimeType(androidx.media3.common.MimeTypes.APPLICATION_M3U8)
                     if (drm != null) setDrmConfiguration(
                         androidx.media3.common.MediaItem.DrmConfiguration.Builder(C.WIDEVINE_UUID).setMultiSession(true).build()
                     )
