@@ -770,8 +770,8 @@ private fun ActiveRoomSheetContent(
         if (canViewProfile || canTransfer || canKick) {
             popup.show(surface = TogetherColors.Sheet, tag = "together_member_action") {
                 val items = buildList {
-                    if (canViewProfile) {
-                        val handle = member.handle
+                    val handle = member.handle
+                    if (canViewProfile && handle != null) {
                         add(
                             Material3MenuItemData(
                                 title = { Text(stringResource(R.string.together_view_profile)) },
@@ -779,7 +779,7 @@ private fun ActiveRoomSheetContent(
                                 onClick = {
                                     popup.dismiss()
                                     onClose()
-                                    navController.navigate(SocialRoutes.profile(handle))
+                                    navController?.navigate(SocialRoutes.profile(handle))
                                 },
                             ),
                         )
