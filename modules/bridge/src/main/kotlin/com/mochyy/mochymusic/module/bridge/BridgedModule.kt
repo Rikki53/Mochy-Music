@@ -727,7 +727,7 @@ open class BridgedModule private constructor(private val bridge: ModuleBridge, a
             val about = Wire.aboutFrom(Wire.objectOf(bridge.open(entry)))
             val version = about.info.apiVersion
             if (version != MODULE_API_VERSION && version != 3) {
-                throw IOException("It's made for module API $version, this Mochy has $MODULE_API_VERSION")
+                throw IOException("It's made for module API $version, this ChordWave has $MODULE_API_VERSION")
             }
             if (about.info.id.isBlank()) throw IOException("It doesn't say what it is")
             return when {

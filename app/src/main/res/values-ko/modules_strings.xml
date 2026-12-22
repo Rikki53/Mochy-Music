@@ -128,7 +128,7 @@
     <string name="modules_file_not_signed">이 ZIP에는 신뢰할 수 없는 코드가 들어 있어요. 설정 → 보안 및 개인정보에서 스크립트 접근을 확인하세요.</string>
     <string name="modules_code_broken">모듈 코드를 시작하지 못했어요. 다른 ChordWave 버전용으로 제작되었을 수 있어요.</string>
     <string name="modules_github_no_release">해당 GitHub 프로젝트에 아직 릴리즈가 없어요. 제작자에게 모듈의 .zip을 첨부한 릴리즈 게시를 요청하세요.</string>
-    <string name="modules_github_no_module">최신 릴리즈에 모듈이 없어요. ChordWave는 glass.mochyymodule.zip처럼 이름에 \"mochyymodule\"이 포함된 .zip을 찾아요.</string>
+    <string name="modules_github_no_module">최신 릴리즈에 모듈이 없어요. ChordWave는 glass.chordwavemodule.zip처럼 이름에 \"chordwavemodule\"이 포함된 .zip을 찾아요.</string>
     <string name="skin_customise_row">%1$s 맞춤 설정</string>
     <string name="skin_customise_title">맞춤 설정</string>
     <string name="skin_audio_lossy">손실</string>

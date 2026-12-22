@@ -141,7 +141,7 @@
     <string name="modules_file_not_signed">无法安装：此 .zip 带有自己的应用代码，而 ChordWave 只运行使用 ChordWave 自身密钥签名的代码。其作者可以改以 .mochypck 模块包的形式发布，ChordWave 会在沙盒中运行它。</string>
     <string name="modules_code_broken">此模块的代码未能启动。它可能是为其他版本的 ChordWave 制作的。</string>
     <string name="modules_github_no_release">该 GitHub 项目尚未发布正式版本。请让制作者发布一个附带模块 .zip 文件的版本。</string>
-    <string name="modules_github_no_module">最新版本中没有模块。ChordWave 会查找名称中包含 \"mochyymodule\" 的 .zip 文件，例如 glass.mochyymodule.zip。</string>
+    <string name="modules_github_no_module">最新版本中没有模块。ChordWave 会查找名称中包含 \"chordwavemodule\" 的 .zip 文件，例如 glass.chordwavemodule.zip。</string>
     <string name="skin_customise_row">自定义 %1$s</string>
     <string name="skin_customise_title">自定义</string>
     <string name="skin_audio_lossy">有损</string>

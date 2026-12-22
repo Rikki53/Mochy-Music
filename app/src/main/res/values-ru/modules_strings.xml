@@ -142,7 +142,7 @@
     <string name="modules_file_not_signed">Невозможно установить: этот .zip содержит собственный код приложения, а ChordWave запускает только код, подписанный собственным ключом ChordWave. Автор может выпустить его как пакет модулей .mochypck - их ChordWave запускает в изолированной песочнице.</string>
     <string name="modules_code_broken">Код этого модуля не запустился. Возможно, он создан для другой версии ChordWave.</string>
     <string name="modules_github_no_release">В этом проекте GitHub ещё нет опубликованных релизов. Попросите автора выпустить релиз с прикреплённым .zip-файлом модуля.</string>
-    <string name="modules_github_no_module">В последнем релизе нет модуля. ChordWave ищет .zip-файл с \"mochyymodule\" в названии, например glass.mochyymodule.zip.</string>
+    <string name="modules_github_no_module">В последнем релизе нет модуля. ChordWave ищет .zip-файл с \"chordwavemodule\" в названии, например glass.chordwavemodule.zip.</string>
     <string name="skin_customise_row">Настроить %1$s</string>
     <string name="skin_customise_title">Настройка</string>
     <string name="skin_audio_lossy">Сжатый</string>
