@@ -566,7 +566,7 @@ class ModuleRegistry @Inject constructor(
         data class NotSigned(val author: String? = null, val name: String? = null) : LinkCheck
         /** a github project with no published release */
         data object NoRelease : LinkCheck
-        /** the newest release has no zip with mochyymodule in its name */
+        /** the release has no zip with chordwavemodule or mochyymodule in its name */
         data object NoModuleInRelease : LinkCheck
     }
 

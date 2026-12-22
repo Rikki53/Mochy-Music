@@ -235,13 +235,6 @@
     </string-array>
     <string name="module_store_next">Next</string>
     <string name="module_store_read_first">Read to the end to continue</string>
-    <string name="module_store_fork_title">You\'re using a fork</string>
-    <string name="module_store_fork_body">This copy of ChordWave isn\'t an official build, so the Module Store turned it away.</string>
-    <string name="module_store_fork_users_title">What this means for you</string>
-    <string name="module_store_fork_users">You can\'t open the Module Store in this copy. Everything else works, including modules you add yourself. To use the store, get ChordWave from its official releases.</string>
-    <string name="module_store_fork_devs_title">Building your own ChordWave?</string>
-    <string name="module_store_fork_devs">The store only answers official builds, which carry a key that isn\'t in the public code. To take it out of your fork, set FeedUrl to an empty string in modules/browser/ModuleFeed.kt: the Module Store card leaves Settings and the store switches itself off.</string>
-    <string name="module_store_fork_get">Get official ChordWave</string>
     <string name="experimental_simulate_fork_title">Pretend to be a fork</string>
     <string name="module_store_update_title">There\'s an update</string>
     <string name="module_store_update_versions">%1$s → %2$s</string>
@@ -257,7 +250,7 @@
     <string name="module_store_pack_link">Added from its link</string>
     <string name="module_store_previews">Preview</string>
     <string name="module_store_preview">A preview of %1$s</string>
-    <string name="module_store_open_post">Open its post on Discord</string>
+    <string name="module_store_open_post">Open its release on GitHub</string>
     <string name="module_store_gone">This module isn\'t in the store any more.</string>
     <!-- buttons and notes on a module's own pages, and on pages a module shows in place of ChordWave's -->
     <string name="module_page_play">Play</string>

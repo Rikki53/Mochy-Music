@@ -157,7 +157,8 @@ fun ModuleBrowserScreen(
     // the chips' slot follows the rankings, the updates row, the best in rows, the search by tiles, and the all modules title, one item each
     val bestRows = BestKinds.count { !store?.best?.get(it).isNullOrEmpty() }
     // the store's own header comes first, so it counts too
-    val chipsIndex = 1 + (if (rankings.isEmpty()) 0 else 1) + (if (pending.isEmpty()) 0 else 1) + bestRows + 1 + 1
+    val searchBy = store?.let { it.collections[StoreChart.HiRes].orEmpty().isNotEmpty() || it.collections[StoreChart.Minigames].orEmpty().isNotEmpty() } == true
+    val chipsIndex = 1 + (if (rankings.isEmpty()) 0 else 1) + (if (pending.isEmpty()) 0 else 1) + bestRows + (if (searchBy) 1 else 0) + 1
     val veil = rememberVeil(list)
 
     fun signIn() {
@@ -237,7 +238,7 @@ fun ModuleBrowserScreen(
                         StoreMessage(current, onSignIn = { if (termsAccepted < StoreTermsVersion) welcome() else signIn() }, onPasteToken = ::pasteToken, onRetry = viewModel::reload, onJoin = { link -> context.openDevUrl(link ?: DiscordUrl) })
                     }
                 }
-                if (person != null) {
+                if (person != null && person.name.isNotBlank()) {
                     item(key = "sign-out", contentType = "footer") {
                         Text(
                             stringResource(R.string.module_browser_sign_out),
@@ -305,10 +306,13 @@ private fun LazyListScope.storeItems(
             BestIn(kind, best, added, fetching, onOpen, onAction)
         }
     }
-    item(key = "search-by", contentType = "search-by") {
-        Column(Modifier.padding(start = StorePadding, end = StorePadding, bottom = 26.dp)) {
-            BrowserSectionTitle(stringResource(R.string.module_store_search_by), Modifier.padding(bottom = 14.dp))
-            SearchByTiles(store, onChart)
+    // the search by tiles lead to the mods' collections; ChordWave's catalog has none, so they stay away instead of opening empty pages
+    if (store.collections[StoreChart.HiRes].orEmpty().isNotEmpty() || store.collections[StoreChart.Minigames].orEmpty().isNotEmpty()) {
+        item(key = "search-by", contentType = "search-by") {
+            Column(Modifier.padding(start = StorePadding, end = StorePadding, bottom = 26.dp)) {
+                BrowserSectionTitle(stringResource(R.string.module_store_search_by), Modifier.padding(bottom = 14.dp))
+                SearchByTiles(store, onChart)
+            }
         }
     }
     item(key = CategoriesKey, contentType = "title") {
@@ -481,7 +485,7 @@ private fun StoreMessage(page: FeedResult, onSignIn: () -> Unit, onPasteToken: (
                 onSecondary = onRetry,
             )
         }
-        FeedResult.Unofficial -> ForkNote(padded)
+        FeedResult.Unofficial -> BrowserNote(null, stringResource(R.string.module_browser_offline), padded, secondary = stringResource(R.string.module_browser_try_again), onSecondary = onRetry)
         FeedResult.WarmingUp -> BrowserNote(null, stringResource(R.string.module_browser_warming), padded, secondary = stringResource(R.string.module_browser_try_again), onSecondary = onRetry)
         FeedResult.Offline -> BrowserNote(null, stringResource(R.string.module_browser_offline), padded, secondary = stringResource(R.string.module_browser_try_again), onSecondary = onRetry)
         FeedResult.NotSetUp -> BrowserNote(null, stringResource(R.string.module_browser_not_set_up), padded)
@@ -589,13 +593,28 @@ internal fun addedModules(entries: List<ModuleEntry>) = AddedModules(
     versions = entries.associate { it.id to it.module.info.version },
     installedAt = entries.mapNotNull { entry -> entry.installedAt?.let { entry.id to it } }.toMap(),
     updatable = entries.filter { it.update != null }.map { it.id }.toSet(),
-    linkEntries = entries.mapNotNull { entry -> entry.source?.link?.let { linkKey(it) to entry.id } }.toMap(),
+    linkEntries = entries.mapNotNull { entry ->
+        val source = entry.source ?: return@mapNotNull null
+        val key = if (source is com.riki.chordwave.modules.ModuleSource.GitHub && source.tag.isNotBlank()) {
+            "github.com/${source.owner.lowercase()}/${source.repo.lowercase()}/releases/tag/${source.tag.lowercase()}"
+        } else {
+            linkKey(source.link)
+        }
+        key to entry.id
+    }.toMap(),
 )
 
-// the same project however its link was typed: no scheme, www or trailing slash, and only owner/repo for github
+// the same project however its link was typed: no scheme, www or trailing slash, and only owner/repo for github —
+// unless the link names a release tag, which is kept: ChordWave's catalog holds many modules in one repo, one release each
 private fun linkKey(link: String): String {
     val bare = link.trim().lowercase().substringAfter("://").removePrefix("www.").trimEnd('/')
-    return if (bare.startsWith("github.com/")) bare.split('/').take(3).joinToString("/") else bare
+    if (!bare.startsWith("github.com/")) return bare
+    val parts = bare.split('/')
+    return if (parts.getOrNull(3) == "releases" && parts.getOrNull(4) == "tag" && parts.getOrNull(5) != null) {
+        parts.take(6).joinToString("/")
+    } else {
+        parts.take(3).joinToString("/")
+    }
 }
 
 internal fun actionFor(module: FeedModule, added: AddedModules): BrowserAction {
