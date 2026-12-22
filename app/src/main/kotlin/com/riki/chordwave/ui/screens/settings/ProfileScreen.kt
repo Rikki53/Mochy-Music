@@ -179,6 +179,7 @@ import com.riki.chordwave.ui.screens.settings.devspace.DevPlaygroundRoute
 import com.riki.chordwave.ui.screens.settings.modules.ModuleBrowserRoute
 import com.riki.chordwave.ui.screens.setup.onboarding.IdCardAspect
 import com.riki.chordwave.ui.screens.setup.onboarding.ProfileIdCard
+import com.riki.chordwave.ui.screens.social.SocialRoutes
 import com.riki.chordwave.ui.screens.update.rememberUpdateState
 import com.riki.chordwave.ui.screens.update.showAboutSheet
 import com.riki.chordwave.ui.screens.update.showUpdateSheet
@@ -337,7 +338,7 @@ fun ProfileScreen(navController: NavController) {
     }
     val measurer = rememberTextMeasurer()
     val giant = remember {
-        GiantTextState("MOCHY", filledRows = 0..0).apply { color = { lerp(HeaderSurfaceText, StoryTextDark, expand) } }
+        GiantTextState("CHORDWAVE", filledRows = 0..0).apply { color = { lerp(HeaderSurfaceText, StoryTextDark, expand) } }
     }
 
     // whether there's a recap waiting, so the pull hint can say so now and then
@@ -914,7 +915,43 @@ fun ProfileScreen(navController: NavController) {
                             )
                         }
                         Spacer(Modifier.height(12.dp))
-                        // ChordWave hides the Discord bar banner and Socials entry
+                        MascotBannerCard(
+                            mascotRes = R.drawable.mochy_box,
+                            title = stringResource(R.string.profile_module_store),
+                            onClick = {
+                                navController.navigate(
+                                    if (ModuleFeed.FeedUrl.isNotBlank()) ModuleBrowserRoute else "modules",
+                                )
+                            },
+                        )
+
+                        val menuState = com.riki.chordwave.ui.component.LocalMenuState.current
+                        val rewrapCard = com.riki.chordwave.ui.component.rememberRewrapHero()
+
+                        Spacer(Modifier.height(26.dp))
+                        SectionHeading(stringResource(R.string.profile_section_mochy_stuff))
+                        if (rewrapCard != null) {
+                            com.riki.chordwave.ui.component.RewrapPillBanner(
+                                card = rewrapCard,
+                                onClick = { menuState.showRewarpStory() },
+                            )
+                            Spacer(Modifier.height(12.dp))
+                        }
+                        VersionCard(
+                            hasUpdate = hasUpdate,
+                            onCardClick = { zoomOutState.showUpdateSheet(updateState, onOpenDevSpace = openDevSpace) },
+                        )
+                        Spacer(Modifier.height(12.dp))
+                        DeveloperCard(onClick = { zoomOutState.showAboutSheet(onOpenDevSpace = openDevSpace) })
+                        Spacer(Modifier.height(12.dp))
+                        // ChordWave hides the Support (donation) tile; Playground takes the full row
+                        PlaygroundTile(
+                            onClick = { navController.navigate(DevPlaygroundRoute) },
+                            modifier = Modifier.fillMaxWidth(),
+                        )
+                        Spacer(Modifier.height(12.dp))
+                        // ChordWave hides the Discord bar banner; Socials is the listen-together entry
+                        SocialsTile(onClick = { navController.navigate(SocialRoutes.Socials) })
                         Spacer(Modifier.height(180.dp))
                     }
                     },
