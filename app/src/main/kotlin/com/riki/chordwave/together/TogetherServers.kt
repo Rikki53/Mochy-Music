@@ -1,11 +1,9 @@
-// the listen 2gather servers this phone knows: mochy's own plus any you add, and whether each one answers
+// the listen 2gather servers this phone knows: ChordWave's own plus any you add, and whether each one answers
 
 package com.riki.chordwave.together
 
 import android.content.Context
 import androidx.core.content.edit
-import com.riki.chordwave.social.OfficialApp
-import com.riki.chordwave.social.SocialServer
 import com.riki.chordwave.utils.AppProxy
 import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.Dispatchers
@@ -55,10 +53,23 @@ class TogetherServers @Inject constructor(@ApplicationContext private val contex
             .build()
     }
 
-    private val _servers = MutableStateFlow(listOf(Official) + saved())
+    // the old official server is gone: a saved pick or list entry pointing at it moves to the ChordWave default
+    private val migratedSaved = saved().filterNot { it in LegacyOfficial }
+    private val _servers = MutableStateFlow(listOf(Default) + migratedSaved)
     val servers: StateFlow<List<String>> = _servers.asStateFlow()
 
-    private val _selected = MutableStateFlow(prefs.getString(SelectedKey, null)?.takeIf { it in _servers.value } ?: Official)
+    private val _selected = MutableStateFlow(
+        prefs.getString(SelectedKey, null)?.takeIf { it in _servers.value } ?: Default,
+    )
+
+    init {
+        if (migratedSaved.size != saved().size || prefs.getString(SelectedKey, null) in LegacyOfficial) {
+            prefs.edit {
+                putString(ServersKey, JSONArray(migratedSaved).toString())
+                putString(SelectedKey, _selected.value)
+            }
+        }
+    }
     val selected: StateFlow<String> = _selected.asStateFlow()
 
     fun select(url: String) {
@@ -78,28 +89,21 @@ class TogetherServers @Inject constructor(@ApplicationContext private val contex
     }
 
     fun remove(url: String) {
-        if (url == Official) return
+        if (url == Default) return
         _servers.value = _servers.value - url
         prefs.edit { putString(ServersKey, JSONArray(_servers.value.drop(1)).toString()) }
-        if (_selected.value == url) select(Official)
+        if (_selected.value == url) select(Default)
     }
 
-    // checks reachability and official-app verification so forks show a warning sign on mochy's official server
+    // checks reachability; ChordWave's own server needs no signed request, unlike the old official one
     suspend fun check(url: String): ServerCheck = withContext(Dispatchers.IO) {
-        val official = url == Official
-        val builder = Request.Builder().url("$url/l2g/health")
-        val request = if (official) {
-            OfficialApp.signRequest(context, builder, "GET", "/l2g/health", "") ?: return@withContext ServerCheck.Blocked
-        } else {
-            builder.build()
-        }
+        val request = Request.Builder().url("$url/l2g/health").build()
         runCatching {
             client.newCall(request).execute().use { response ->
                 if (response.code == 403) return@use ServerCheck.Blocked
                 if (!response.isSuccessful) return@use ServerCheck.Unreachable
                 val parsed = json.decodeFromString<ServerHealth>(response.body.string())
                 if (parsed.protocol != ProtocolVersion) return@use ServerCheck.Unreachable
-                if (official && parsed.officialOnly && !parsed.appVerified) return@use ServerCheck.Blocked
                 ServerCheck.Ready(parsed)
             }
         }.getOrElse { ServerCheck.Unreachable }
@@ -114,7 +118,10 @@ class TogetherServers @Inject constructor(@ApplicationContext private val contex
     }.getOrDefault(emptyList())
 
     companion object {
-        const val Official = SocialServer.Official
+        // TODO(deploy): fill in the real ChordWave listen together server URL once it is deployed
+        const val Default = "https://chordwave-l2g.example.workers.dev"
+        // the removed upstream official server, only kept here so saved picks migrate off it
+        private val LegacyOfficial = setOf("https://mochy.fun", "http://mochy.fun", "https://www.mochy.fun")
         const val ProtocolVersion = 1
         private const val ServersKey = "servers"
         private const val SelectedKey = "selected"

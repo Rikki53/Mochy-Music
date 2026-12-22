@@ -316,14 +316,14 @@ internal fun TogetherServersSheetBody() {
                 val health = (status as? ServerCheck.Ready)?.health
                 ServerStatusMark(status)
                 Column(Modifier.weight(1f)) {
-                    SocialText(health?.name?.takeIf { it.isNotBlank() } ?: TogetherServers.label(url), 15.sp)
+                    SocialText(health?.name?.takeIf { it.isNotBlank() } ?: if (url == TogetherServers.Default) stringResource(R.string.together_chordwave_server) else TogetherServers.label(url), 15.sp)
                     if (status is ServerCheck.Blocked) {
                         SocialText(stringResource(R.string.together_official_only_short), 11.sp, color = TogetherColors.Warning, weight = FontWeight.Medium)
-                    } else if (url != TogetherServers.Official) {
+                    } else if (url != TogetherServers.Default) {
                         SocialText(stringResource(R.string.socials_third_party), 11.sp, color = Color(0xFF9A9AA0), weight = FontWeight.Medium)
                     }
                 }
-                if (url != TogetherServers.Official) {
+                if (url != TogetherServers.Default) {
                     SocialText(
                         stringResource(R.string.together_remove_server),
                         12.sp,

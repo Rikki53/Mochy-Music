@@ -11,7 +11,6 @@ import com.riki.chordwave.eq.stage.StageObject
 import com.riki.chordwave.eq.stage.StagePresets
 import com.riki.chordwave.eq.stage.StageSettings
 import com.riki.chordwave.eq.stage.StageWalls
-import com.riki.chordwave.social.OfficialApp
 import com.riki.chordwave.social.SharedTrack
 import com.riki.chordwave.social.SocialAccount
 import com.riki.chordwave.social.Socials
@@ -45,7 +44,6 @@ import kotlinx.serialization.json.jsonObject
 import kotlinx.serialization.json.jsonPrimitive
 import kotlinx.serialization.json.longOrNull
 import kotlinx.serialization.json.put
-import okhttp3.HttpUrl.Companion.toHttpUrl
 import okhttp3.MediaType.Companion.toMediaType
 import okhttp3.OkHttpClient
 import okhttp3.Request
@@ -112,18 +110,12 @@ class Together @Inject constructor(
 
     /** Makes a room on [server] and joins it as the host; null when it worked. */
     suspend fun create(server: String, size: Int, roomBased: Boolean, roomPassword: String?): RoomProblem? {
-        val official = server == TogetherServers.Official
         val body = buildJsonObject {
             put("size", size)
             put("roomBased", roomBased)
             if (roomPassword != null) put("password", roomPassword)
         }
-        var reply = request("POST", "$server/l2g/rooms", body, official, roomPassword)
-        // refresh the session once if the server reports stale or missing membership
-        if (reply is HttpReply.Refused && (reply.code == "member_stale" || reply.code == "not_member")) {
-            socials.connect()
-            reply = request("POST", "$server/l2g/rooms", body, official, roomPassword)
-        }
+        val reply = request("POST", "$server/l2g/rooms", body, roomPassword)
         val made = when (reply) {
             is HttpReply.Ok -> runCatching { json.parseToJsonElement(reply.body).jsonObject }.getOrNull() ?: return RoomProblem.Refused("server")
             is HttpReply.Refused -> return RoomProblem.Refused(reply.code)
@@ -131,18 +123,13 @@ class Together @Inject constructor(
         }
         val code = made.string("code") ?: return RoomProblem.Refused("server")
         val wsUrl = made.string("socket") ?: return RoomProblem.Refused("server")
-        enter(server, official, code, wsUrl, made.string("hostKey"), roomPassword, size, roomBased)
+        enter(server, code, wsUrl, made.string("hostKey"), roomPassword, size, roomBased)
         return null
     }
 
     /** Joins the room with [code] on [server]; null when it worked. */
     suspend fun join(server: String, code: String, roomPassword: String?): RoomProblem? {
-        val official = server == TogetherServers.Official
-        var reply = request("GET", "$server/l2g/rooms/$code", null, official, roomPassword)
-        if (reply is HttpReply.Refused && (reply.code == "member_stale" || reply.code == "not_member")) {
-            socials.connect()
-            reply = request("GET", "$server/l2g/rooms/$code", null, official, roomPassword)
-        }
+        val reply = request("GET", "$server/l2g/rooms/$code", null, roomPassword)
         val info = when (reply) {
             is HttpReply.Ok -> runCatching { json.parseToJsonElement(reply.body).jsonObject }.getOrNull() ?: return RoomProblem.Refused("server")
             is HttpReply.Refused -> return RoomProblem.Refused(reply.code)
@@ -150,7 +137,7 @@ class Together @Inject constructor(
         }
         val size = info["size"]?.jsonPrimitive?.intOrNull ?: 4
         val roomBased = info["roomBased"]?.jsonPrimitive?.contentOrNull == "true"
-        enter(server, official, code, info.string("socket") ?: "${server.replace("http", "ws")}/l2g/rooms/$code/ws", null, roomPassword, size, roomBased)
+        enter(server, code, info.string("socket") ?: "${server.replace("http", "ws")}/l2g/rooms/$code/ws", null, roomPassword, size, roomBased)
         return null
     }
 
@@ -170,7 +157,7 @@ class Together @Inject constructor(
         }
         localHost = LocalHost(room, server, discovery.advertise(code, port), ticks)
         localTarget = "127.0.0.1" to port
-        enter("local", false, code, "", key, null, size, roomBased, local = true)
+        enter("local", code, "", key, null, size, roomBased, local = true)
         return null
     }
 
@@ -179,7 +166,7 @@ class Together @Inject constructor(
         close()
         val found = discovery.find(code) ?: return RoomProblem.Refused("no_such_room")
         localTarget = found
-        enter("local", false, code, "", null, null, 2, false, local = true)
+        enter("local", code, "", null, null, 2, false, local = true)
         return null
     }
 
@@ -343,14 +330,14 @@ class Together @Inject constructor(
         _problems.tryEmit(problem)
     }
 
-    private fun enter(server: String, official: Boolean, code: String, socket: String, key: String?, roomPassword: String?, size: Int, roomBased: Boolean, local: Boolean = false) {
+    private fun enter(server: String, code: String, socket: String, key: String?, roomPassword: String?, size: Int, roomBased: Boolean, local: Boolean = false) {
         if (!local) close()
         socketUrl = socket
         hostKey = key
         password = roomPassword
         reconnects = 0
         userToggled3d = false
-        _room.value = RoomUi(server = server, local = local, official = official, code = code, size = size, roomBased = roomBased, isHost = key != null, use3d = roomBased)
+        _room.value = RoomUi(server = server, local = local, code = code, size = size, roomBased = roomBased, isHost = key != null, use3d = roomBased)
         connect()
     }
 
@@ -367,42 +354,11 @@ class Together @Inject constructor(
             return
         }
         val url = socketUrl ?: return
-        val official = _room.value?.official == true
-        val headers = if (official) {
-            if (!OfficialApp.isAllowed(context)) {
-                problem(RoomProblem.Refused(OfficialApp.UnofficialCode))
-                close()
-                return
-            }
-            val session = socials.session ?: ""
-            val path = runCatching { url.replaceFirst(Regex("^ws"), "http").toHttpUrl().encodedPath }.getOrNull() ?: return
-            val (time, sig) = OfficialApp.sign(context, "GET", path, session) ?: run {
-                problem(RoomProblem.Refused(OfficialApp.UnofficialCode))
-                close()
-                return
-            }
-            buildMap {
-                if (session.isNotEmpty()) put("Authorization", "Bearer $session")
-                put("X-Mochy-Time", time)
-                put("X-Mochy-Sign", sig)
-            }
-        } else {
-            emptyMap()
-        }
         socket = RoomSocket(
-            client, url, headers,
+            client, url, emptyMap(),
             onOpen = { scope.launch { sayHello() } },
             onMessage = { message -> scope.launch { safeReceive(message) } },
-            onDrop = { code, reason ->
-                scope.launch {
-                    if (code == 403 && reason == OfficialApp.UnofficialCode) {
-                        problem(RoomProblem.Refused(OfficialApp.UnofficialCode))
-                        close()
-                    } else {
-                        dropped()
-                    }
-                }
-            },
+            onDrop = { _, _ -> scope.launch { dropped() } },
         ).also { it.open() }
     }
 
@@ -639,20 +595,11 @@ class Together @Inject constructor(
         data object Offline : HttpReply
     }
 
-    private suspend fun request(method: String, url: String, body: JsonObject?, official: Boolean, roomPassword: String?): HttpReply = withContext(Dispatchers.IO) {
+    private suspend fun request(method: String, url: String, body: JsonObject?, roomPassword: String?): HttpReply = withContext(Dispatchers.IO) {
         val builder = Request.Builder().url(url).method(method, body?.toString()?.toRequestBody("application/json".toMediaType()))
         if (roomPassword != null) builder.header("X-Room-Password", roomPassword)
-        val built = if (official) {
-            val session = socials.session
-            if (session != null) builder.header("Authorization", "Bearer $session")
-            val path = runCatching { url.toHttpUrl().encodedPath }.getOrNull() ?: return@withContext HttpReply.Offline
-            OfficialApp.signRequest(context, builder, method, path, session ?: "")
-                ?: return@withContext HttpReply.Refused(403, OfficialApp.UnofficialCode)
-        } else {
-            builder.build()
-        }
         runCatching {
-            client.newCall(built).execute().use { response ->
+            client.newCall(builder.build()).execute().use { response ->
                 val text = response.body.string()
                 if (response.isSuccessful) HttpReply.Ok(text)
                 else HttpReply.Refused(response.code, runCatching { json.parseToJsonElement(text).jsonObject.string("error") }.getOrNull() ?: "server")

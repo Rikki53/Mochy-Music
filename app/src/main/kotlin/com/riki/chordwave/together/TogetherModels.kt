@@ -72,7 +72,6 @@ internal data class RoomSnapshot(
 data class RoomUi(
     val server: String,
     val local: Boolean,
-    val official: Boolean,
     val code: String,
     val size: Int,
     val roomBased: Boolean,

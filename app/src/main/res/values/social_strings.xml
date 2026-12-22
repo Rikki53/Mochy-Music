@@ -160,8 +160,9 @@
     <string name="together_suggest">Suggest to room</string>
     <string name="together_suggested">Suggested to the room</string>
     <string name="together_not_member">Rooms on ChordWave\'s server are for members of ChordWave\'s Discord server.</string>
-    <string name="together_official_only_short">Official ChordWave only</string>
-    <string name="together_unofficial_app">ChordWave\'s official server only allows official ChordWave builds.</string>
+    <string name="together_official_only_short">This server refused the connection</string>
+    <string name="together_chordwave_server">ChordWave server</string>
+    <string name="together_unofficial_app">This server refused the connection. Try another server.</string>
     <string name="together_signed_out">Sign in on the Socials page to use ChordWave\'s server.</string>
     <string name="together_no_room">There\'s no room with that code.</string>
     <string name="together_room_full">That room is full.</string>
