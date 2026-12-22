@@ -58,7 +58,9 @@ import com.riki.chordwave.ui.component.TopToaster
 import com.riki.chordwave.ui.screens.audiolab.LabBackButton
 import com.riki.chordwave.ui.screens.profile.ProfileMorphState
 import com.riki.chordwave.ui.screens.profile.reveal
+import com.riki.chordwave.ui.screens.together.GoogleSignInGate
 import com.riki.chordwave.ui.screens.together.TogetherColors
+import com.riki.chordwave.ui.screens.together.rememberGoogleSignedIn
 import com.riki.chordwave.ui.screens.together.showRoomSheet
 import com.riki.chordwave.ui.theme.RoundedCornerShape
 import com.riki.chordwave.ui.utils.stableStatusBars
@@ -181,9 +183,13 @@ private fun SocialsLanding(
                             ActiveRoomCard(room = liveRoom, myAvatarFallback = null, onClick = { menuState.showRoomSheet(navController) })
                         } else if (onListenTogether != null) {
                             SocialText(stringResource(R.string.together_title), 12.sp, modifier = Modifier.padding(bottom = 8.dp))
-                            Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                                SocialTile(R.drawable.connect_people, stringResource(R.string.socials_third_party), { onListenTogether(false) }, Modifier.weight(1f), height = 70.dp)
-                                SocialTile(R.drawable.connect_people, stringResource(R.string.socials_local), { onListenTogether(true) }, Modifier.weight(1f), height = 70.dp)
+                            if (rememberGoogleSignedIn()) {
+                                Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                                    SocialTile(R.drawable.connect_people, stringResource(R.string.socials_third_party), { onListenTogether(false) }, Modifier.weight(1f), height = 70.dp)
+                                    SocialTile(R.drawable.connect_people, stringResource(R.string.socials_local), { onListenTogether(true) }, Modifier.weight(1f), height = 70.dp)
+                                }
+                            } else {
+                                GoogleSignInGate()
                             }
                         }
                     }

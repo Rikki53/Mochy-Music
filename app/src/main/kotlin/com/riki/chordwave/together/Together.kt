@@ -12,8 +12,6 @@ import com.riki.chordwave.eq.stage.StagePresets
 import com.riki.chordwave.eq.stage.StageSettings
 import com.riki.chordwave.eq.stage.StageWalls
 import com.riki.chordwave.social.SharedTrack
-import com.riki.chordwave.social.SocialAccount
-import com.riki.chordwave.social.Socials
 import com.riki.chordwave.utils.AppProxy
 import com.riki.chordwave.utils.dataStore
 import dagger.hilt.android.qualifiers.ApplicationContext
@@ -56,7 +54,6 @@ import kotlin.random.Random
 @Singleton
 class Together @Inject constructor(
     @ApplicationContext private val context: Context,
-    private val socials: Socials,
     private val audioLab: com.riki.chordwave.eq.AudioLabStore,
 ) {
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate)
@@ -364,19 +361,17 @@ class Together @Inject constructor(
 
     private suspend fun sayHello() {
         val current = _room.value ?: return
-        // other people's servers only ever get the name this phone goes by, never a login
-        val me = (socials.account.value as? SocialAccount.SignedIn)?.me
-        val name = (if (current.local) me?.name else null)?.takeIf { it.isNotBlank() }
+        // rooms only ever get the google display name, handle and picture, never a login or cookie
+        val me = GoogleIdentityLoader.load(context)
+        val name = me?.name?.takeIf { it.isNotBlank() }
             ?: context.dataStore.data.first()[UsernameKey]?.takeIf { it.isNotBlank() }
             ?: android.os.Build.MODEL
         send(buildJsonObject {
             put("t", "hello")
             put("v", TogetherServers.ProtocolVersion)
             put("name", name.take(32))
-            if (current.local) {
-                me?.handle?.let { put("handle", it) }
-                me?.avatar?.let { put("avatar", it) }
-            }
+            me?.handle?.let { put("handle", it) }
+            me?.avatar?.let { put("avatar", it) }
             password?.let { put("password", it) }
             hostKey?.let { put("hostKey", it) }
             current.memberId?.let { put("memberId", it) }

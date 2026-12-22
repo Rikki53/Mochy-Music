@@ -76,6 +76,7 @@ import androidx.compose.ui.unit.sp
 import androidx.navigation.NavController
 import coil3.compose.AsyncImage
 import com.riki.chordwave.R
+import com.riki.chordwave.constants.InnerTubeCookieKey
 import com.riki.chordwave.constants.ProfilePicUriKey
 import com.riki.chordwave.constants.SimulateForkKey
 import com.riki.chordwave.di.SocialsEntryPoint
@@ -91,6 +92,7 @@ import com.riki.chordwave.together.ServerHealth
 import com.riki.chordwave.together.Together
 import com.riki.chordwave.together.TogetherServers
 import com.riki.chordwave.ui.component.AppSwitch
+import com.riki.chordwave.ui.component.LocalMenuState
 import com.riki.chordwave.ui.component.CodeBoxes
 import com.riki.chordwave.ui.component.Material3MenuGroup
 import com.riki.chordwave.ui.component.Material3MenuItemData
@@ -106,6 +108,7 @@ import com.riki.chordwave.ui.screens.social.SocialAvatar
 import com.riki.chordwave.ui.screens.social.SocialPill
 import com.riki.chordwave.ui.screens.social.SocialRoutes
 import com.riki.chordwave.ui.screens.social.SocialText
+import com.riki.chordwave.ui.screens.settings.importsync.showYouTubeSignInSheet
 import com.riki.chordwave.ui.screens.social.SocialTile
 import com.riki.chordwave.ui.theme.CircleShape
 import com.riki.chordwave.ui.theme.InterFontFamily
@@ -202,6 +205,26 @@ fun PopupSheetState.showRoomSheet(navController: NavController? = null) {
     }
 }
 
+
+// listen together is for google-signed-in listeners only: without a login the hub offers sign-in instead of rooms
+@Composable
+internal fun rememberGoogleSignedIn(): Boolean {
+    val (cookie) = rememberPreference(InnerTubeCookieKey, "")
+    return cookie.isNotBlank()
+}
+
+@Composable
+internal fun GoogleSignInGate(modifier: Modifier = Modifier) {
+    val menuState = LocalMenuState.current
+    Column(modifier) {
+        SocialText(stringResource(R.string.together_google_title), 20.sp, weight = FontWeight.Bold, tracking = -0.03f)
+        Spacer(Modifier.height(8.dp))
+        SocialText(stringResource(R.string.together_google_desc), 14.sp, color = Color(0xFFB4B4BA), weight = FontWeight.Medium)
+        Spacer(Modifier.height(16.dp))
+        SocialPill(stringResource(R.string.together_google_sign_in), onClick = { menuState.showYouTubeSignInSheet() })
+    }
+}
+
 @Composable
 internal fun ListenTogetherHubBody(
     local: Boolean,
@@ -256,9 +279,13 @@ internal fun ListenTogetherHubBody(
             ServerPill(selected, check = currentCheck, onClick = onOpenServers)
         }
         Spacer(Modifier.height(20.dp))
-        Row(horizontalArrangement = Arrangement.spacedBy(12.dp), modifier = Modifier.fillMaxWidth()) {
-            SocialTile(R.drawable.connect_people, stringResource(R.string.together_join), guardAction(onJoin), Modifier.weight(1f), height = 74.dp, color = TogetherColors.Tile)
-            SocialTile(R.drawable.connect_people, stringResource(R.string.together_make), guardAction(onCreate), Modifier.weight(1f), height = 74.dp, color = TogetherColors.Tile)
+        if (rememberGoogleSignedIn()) {
+            Row(horizontalArrangement = Arrangement.spacedBy(12.dp), modifier = Modifier.fillMaxWidth()) {
+                SocialTile(R.drawable.connect_people, stringResource(R.string.together_join), guardAction(onJoin), Modifier.weight(1f), height = 74.dp, color = TogetherColors.Tile)
+                SocialTile(R.drawable.connect_people, stringResource(R.string.together_make), guardAction(onCreate), Modifier.weight(1f), height = 74.dp, color = TogetherColors.Tile)
+            }
+        } else {
+            GoogleSignInGate()
         }
     }
 }
@@ -386,6 +413,20 @@ internal fun CreateRoomBody(
     var making by remember { mutableStateOf(false) }
     val needsPassword = !local && health?.needsPassword == true
 
+    if (!rememberGoogleSignedIn()) {
+        Column(
+            Modifier
+                .fillMaxWidth()
+                .navigationBarsPadding()
+                .padding(start = 22.dp, end = 22.dp, top = if (inSheet) sheetHandleRoom() + 8.dp else 14.dp, bottom = 28.dp),
+        ) {
+            LabBackButton(onBack = onBack)
+            Spacer(Modifier.height(18.dp))
+            GoogleSignInGate()
+        }
+        return
+    }
+
     fun make() {
         making = true
         scope.launch {
@@ -490,11 +531,12 @@ internal fun JoinRoomBody(
     var joining by remember { mutableStateOf(false) }
     val focus = remember { FocusRequester() }
     val needsPassword = !local && health?.needsPassword == true
+    val googleSignedIn = rememberGoogleSignedIn()
     LaunchedEffect(Unit) { runCatching { focus.requestFocus() } }
 
     LaunchedEffect(code, password) {
         // no "already joining" check: a new code or password cancels the older try, which may not have unlocked yet
-        if (code.length != 6 || (needsPassword && password.isBlank())) return@LaunchedEffect
+        if (!googleSignedIn || code.length != 6 || (needsPassword && password.isBlank())) return@LaunchedEffect
         // wait until the password stops changing, so a half-typed one isn't tried
         if (needsPassword) kotlinx.coroutines.delay(800)
         joining = true
@@ -513,6 +555,19 @@ internal fun JoinRoomBody(
     }
 
     val topPadding = if (inSheet) sheetHandleRoom() + 8.dp else 14.dp
+    if (!googleSignedIn) {
+        Column(
+            Modifier
+                .fillMaxWidth()
+                .navigationBarsPadding()
+                .padding(start = 22.dp, end = 22.dp, top = topPadding, bottom = 28.dp),
+        ) {
+            LabBackButton(onBack = onBack)
+            Spacer(Modifier.height(18.dp))
+            GoogleSignInGate()
+        }
+        return
+    }
     Column(
         Modifier
             .fillMaxWidth()

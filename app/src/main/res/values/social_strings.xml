@@ -162,6 +162,9 @@
     <string name="together_not_member">Rooms on ChordWave\'s server are for members of ChordWave\'s Discord server.</string>
     <string name="together_official_only_short">This server refused the connection</string>
     <string name="together_chordwave_server">ChordWave server</string>
+    <string name="together_google_title">Sign in with Google to listen together</string>
+    <string name="together_google_desc">Listen together uses your Google account name and picture in rooms. Sign in to ChordWave with Google to create or join one.</string>
+    <string name="together_google_sign_in">Sign in with Google</string>
     <string name="together_unofficial_app">This server refused the connection. Try another server.</string>
     <string name="together_signed_out">Sign in on the Socials page to use ChordWave\'s server.</string>
     <string name="together_no_room">There\'s no room with that code.</string>
