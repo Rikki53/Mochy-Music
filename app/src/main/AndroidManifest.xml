@@ -60,7 +60,7 @@
         </intent>
         <!-- source modules installed as their own app (modules/SourceModules.kt) -->
         <intent>
-            <action android:name="com.riki.chordwave.SOURCE_MODULE" />
+            <action android:name="com.mochyy.mochymusic.SOURCE_MODULE" />
         </intent>
         <!-- the song share sends straight to these three -->
         <package android:name="com.instagram.android" />

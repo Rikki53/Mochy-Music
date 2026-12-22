@@ -1312,7 +1312,7 @@ class ModuleRegistry @Inject constructor(
         private val ServiceResources = setOf("search", "stream", "lyrics", "metadata")
         // a release with a debug and a release zip: debug, fast and profileable builds are signed with the debug key
         private val PreferDebugZips = com.riki.chordwave.BuildConfig.BUILD_TYPE != "release"
-        const val ModuleAction = "com.riki.chordwave.SOURCE_MODULE"
+        const val ModuleAction = "com.mochyy.mochymusic.SOURCE_MODULE"
         const val EntryMetaKey = "com.mochyy.mochymusic.module.entry"
     }
 }
