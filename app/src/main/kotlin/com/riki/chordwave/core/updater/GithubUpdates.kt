@@ -13,7 +13,7 @@ import java.io.File
 import java.net.HttpURLConnection
 import java.net.URL
 
-const val GithubOwner = "realidkroo"
+const val GithubOwner = "Rikki53"
 const val GithubRepo = "Mochy-Music"
 
 const val GithubProfileUrl = "https://github.com/$GithubOwner"
@@ -85,8 +85,10 @@ fun parseFullVersion(text: String): FullVersion {
 
 private const val CacheTtlMillis = 15L * 60L * 1000L
 
-// older releases in this repo are the app under its old ids (musicfy, then com.riki.chordwave), so updating or "downgrading" to one would add a second app instead
-private val FirstReleaseWithThisId = FullVersion(major = 10, minor = 0, patch = 0)
+// ChordWave's first release in this repo is 1.5.29 (all under com.riki.chordwave), so
+// releases from 1.5.29 on count — the upstream Mochy cutoff 10.0.0 would throw away every
+// ChordWave release (1.5.x/1.6.x < 10.0.0) and hide both the update check and "Downgrade to".
+private val FirstReleaseWithThisId = FullVersion(major = 1, minor = 5, patch = 29)
 
 /** A release with the version it was parsed to, so it can be compared without parsing again. */
 private class ParsedRelease(val version: FullVersion, val release: GithubRelease)

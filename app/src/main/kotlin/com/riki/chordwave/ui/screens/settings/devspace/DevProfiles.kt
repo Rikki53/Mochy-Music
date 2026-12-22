@@ -46,9 +46,6 @@ import coil3.compose.AsyncImage
 import coil3.request.ImageRequest
 import coil3.request.transformations
 import com.riki.chordwave.R
-import com.riki.chordwave.core.updater.DiscordUrl
-import com.riki.chordwave.core.updater.InstagramUrl
-import com.riki.chordwave.core.updater.ThreadsUrl
 import com.riki.chordwave.ui.component.LocalZoomOutOverlayState
 import com.riki.chordwave.ui.component.pressBounce
 import com.riki.chordwave.ui.screens.donate.showDonateSheet
