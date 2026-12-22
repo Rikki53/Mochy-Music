@@ -48,7 +48,6 @@ import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBarScrollBehavior
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
-import com.riki.chordwave.ui.screens.social.showInviteCollaboratorSheet
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.produceState
 import androidx.compose.ui.platform.LocalUriHandler
@@ -468,11 +467,8 @@ fun LocalPlaylistScreen(
             kotlinx.coroutines.delay(SharedRefreshMs)
         }
     }
-    val onCreatorClick: ((CreatorUi) -> Unit)? = if (members.isNotEmpty()) {
-        { creator: CreatorUi ->
-            members.firstOrNull { it.name == creator.name }?.let { navController.navigate(com.riki.chordwave.ui.screens.social.SocialRoutes.profile(it.handle)) }
-        }
-    } else imported?.authorUrl?.let { url ->
+    // ChordWave: shared-playlist members live on the official server, so no social profile to open
+    val onCreatorClick: ((CreatorUi) -> Unit)? = if (members.isNotEmpty()) null else imported?.authorUrl?.let { url ->
         { _: CreatorUi ->
             // a youtube channel opens in the app, anything else on its own site
             val channel = YouTubeChannelRegex.find(url)?.groupValues?.get(1)
@@ -557,15 +553,8 @@ fun LocalPlaylistScreen(
                     onMixIt = { enterMixItMode() },
                     navController = navController,
                     // only playlists that live here can be shared: not youtube's, and not a copy that follows someone else's
-                    onCollaborate = if (currentPlaylist.playlist.browseId == null && currentPlaylist.playlist.remoteRole != com.riki.chordwave.social.SharedPlaylists.Follower) {
-                        {
-                            menuState.dismiss()
-                            menuState.showInviteCollaboratorSheet(
-                                makeInvite = { viewModel.invite() },
-                                openSocials = { navController.navigate(com.riki.chordwave.ui.screens.social.SocialRoutes.Socials) },
-                            )
-                        }
-                    } else null,
+                    // ChordWave: collaborator invites need the official socials server, hidden
+                    onCollaborate = null,
                     stopSharingLabel = when (currentPlaylist.playlist.remoteRole) {
                         com.riki.chordwave.social.SharedPlaylists.Owner -> R.string.playlist_stop_sharing
                         com.riki.chordwave.social.SharedPlaylists.Editor -> R.string.playlist_leave_shared

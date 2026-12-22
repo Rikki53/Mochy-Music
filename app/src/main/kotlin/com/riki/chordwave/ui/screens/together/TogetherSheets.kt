@@ -708,7 +708,7 @@ private fun ActiveRoomSheetContent(
 
     // holding any other listener opens a mochy sheet to view their profile, transfer host, or remove them
     val onMemberAction: (RoomMember) -> Unit = { member ->
-        val canViewProfile = !member.handle.isNullOrBlank() && navController != null
+        val canViewProfile = false // ChordWave: social profiles need the official server, hidden
         // a same-wi-fi room runs on its first host's phone and ends when they leave, so handing host over there would mislead
         val canTransfer = room.isHost && !member.host && !member.away && !room.local
         val canKick = room.isHost && !member.host

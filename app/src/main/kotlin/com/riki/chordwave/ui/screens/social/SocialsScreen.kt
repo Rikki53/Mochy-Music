@@ -151,18 +151,6 @@ private fun SocialsLanding(
         }
     }
 
-    fun signIn() {
-        scope.launch {
-            val uri = viewModel.signIn() ?: return@launch
-            try {
-                context.startActivity(Intent(Intent.ACTION_VIEW, uri).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
-            } catch (e: ActivityNotFoundException) {
-                viewModel.cancelWaiting()
-                Toast.makeText(context, context.getString(R.string.discord_no_browser_toast), Toast.LENGTH_LONG).show()
-            }
-        }
-    }
-
     val top = WindowInsets.stableStatusBars.asPaddingValues().calculateTopPadding()
     val backAction: () -> Unit = onClose ?: { navController.navigateUp() }
     SocialPage(dots = false, transparent = morphState != null) {
@@ -182,35 +170,9 @@ private fun SocialsLanding(
                     modifier = morphState?.let { Modifier.reveal(it, row = 1) } ?: Modifier,
                 ) {
                     SocialText(stringResource(R.string.socials_title), 34.sp, weight = FontWeight.Bold, tracking = -0.04f, modifier = Modifier.weight(1f))
-                    SocialPill(
-                        text = stringResource(R.string.socials_privacy),
-                        icon = null,
-                        onClick = { openLink(context, SocialRoutes.PrivacyUrl) },
-                    )
                 }
                 Spacer(Modifier.height(22.dp))
-                if (blocked) {
-                    SocialForkCard(
-                        onGetOfficial = { openLink(context, SocialRoutes.OfficialReleasesUrl) },
-                        modifier = morphState?.let { Modifier.reveal(it, row = 2) } ?: Modifier,
-                    )
-                } else {
-                    Column(morphState?.let { Modifier.reveal(it, row = 2) } ?: Modifier) {
-                        DiscordCard(
-                            connecting = account is SocialAccount.Connecting,
-                            onClick = ::signIn,
-                        )
-                        // for a phone that didn't come back from discord's page, the code it shows goes in here
-                        if (account !is SocialAccount.Connecting) {
-                            Spacer(Modifier.height(10.dp))
-                            SocialPill(
-                                text = stringResource(R.string.paste_token_title),
-                                icon = null,
-                                onClick = { menuState.showPasteTokenSheet { code -> viewModel.pasteCode(code) } },
-                            )
-                        }
-                    }
-                }
+                // ChordWave has no official socials server: no sign-in card here, listen together below stays
                 val liveRoom = activeRoom
                 if (liveRoom != null || onListenTogether != null) {
                     Spacer(Modifier.height(16.dp))
@@ -218,7 +180,7 @@ private fun SocialsLanding(
                         if (liveRoom != null) {
                             ActiveRoomCard(room = liveRoom, myAvatarFallback = null, onClick = { menuState.showRoomSheet(navController) })
                         } else if (onListenTogether != null) {
-                            SocialText(stringResource(R.string.socials_or_listen), 12.sp, modifier = Modifier.padding(bottom = 8.dp))
+                            SocialText(stringResource(R.string.together_title), 12.sp, modifier = Modifier.padding(bottom = 8.dp))
                             Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                                 SocialTile(R.drawable.connect_people, stringResource(R.string.socials_third_party), { onListenTogether(false) }, Modifier.weight(1f), height = 70.dp)
                                 SocialTile(R.drawable.connect_people, stringResource(R.string.socials_local), { onListenTogether(true) }, Modifier.weight(1f), height = 70.dp)
@@ -228,61 +190,6 @@ private fun SocialsLanding(
                 }
             }
         }
-    }
-}
-
-@Composable
-private fun DiscordCard(connecting: Boolean, onClick: () -> Unit, modifier: Modifier = Modifier) {
-    Row(
-        verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(16.dp),
-        modifier = modifier
-            .fillMaxWidth()
-            .height(78.dp)
-            .clip(RoundedCornerShape(16.dp))
-            .background(Color(0xFF232325))
-            .clickable(enabled = !connecting, onClick = onClick)
-            .padding(horizontal = 26.dp),
-    ) {
-        if (connecting) {
-            CircularProgressIndicator(color = Color.White, strokeWidth = 2.5.dp, modifier = Modifier.size(28.dp))
-        } else {
-            Icon(painterResource(R.drawable.discord), contentDescription = null, tint = Color.White, modifier = Modifier.size(36.dp))
-        }
-        SocialText(stringResource(if (connecting) R.string.socials_connecting else R.string.socials_login_discord), 15.sp)
-    }
-}
-
-@Composable
-private fun SocialForkCard(onGetOfficial: () -> Unit, modifier: Modifier = Modifier) {
-    Column(
-        verticalArrangement = Arrangement.spacedBy(12.dp),
-        modifier = modifier
-            .fillMaxWidth()
-            .clip(RoundedCornerShape(18.dp))
-            .background(Color(0xFF232325))
-            .padding(20.dp),
-    ) {
-        Row(
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(12.dp),
-        ) {
-            Icon(
-                painter = painterResource(R.drawable.warning),
-                contentDescription = null,
-                tint = TogetherColors.Warning,
-                modifier = Modifier.size(28.dp),
-            )
-            SocialText(stringResource(R.string.socials_fork_title), 18.sp, weight = FontWeight.Bold)
-        }
-        SocialText(stringResource(R.string.socials_unofficial), 13.sp, color = Color(0xFFB4B4BA), weight = FontWeight.Medium, maxLines = 3)
-        SocialPill(
-            text = stringResource(R.string.module_store_fork_get),
-            onClick = onGetOfficial,
-            icon = null,
-            color = Color.White,
-            ink = Color.Black,
-        )
     }
 }
 

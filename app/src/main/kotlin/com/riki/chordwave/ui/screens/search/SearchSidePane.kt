@@ -99,7 +99,7 @@ fun SearchSidePane(
     val peopleState by peopleViewModel.state.collectAsState()
     LaunchedEffect(query.text, selected) {
         if (selected == null) suggestionViewModel.query.value = query.text
-        peopleViewModel.query.value = if (selected == null) query.text else ""
+        peopleViewModel.query.value = "" // ChordWave: social people search hidden
     }
 
     val listState = rememberLazyListState()

@@ -1824,9 +1824,9 @@ class MainActivity : ComponentActivity() {
         // mochy.fun links are mochy's own pages, checked before the youtube paths below that share names like "playlist"
         if (uri.host.equals("mochy.fun", ignoreCase = true) || uri.host.equals("www.mochy.fun", ignoreCase = true)) {
             val id = safeRouteId(uri.pathSegments.getOrNull(1))
+            // ChordWave: social profiles and shared playlists live on the official server, which blocks this build; ignore those links
             when (uri.pathSegments.firstOrNull()) {
-                "user" -> id?.let { navController.navigate(com.riki.chordwave.ui.screens.social.SocialRoutes.profile(it)) }
-                "playlist" -> id?.let { openSharedPlaylist(it, safeRouteId(uri.getQueryParameter("invite")), navController) }
+                "user", "playlist" -> Unit
             }
             return
         }

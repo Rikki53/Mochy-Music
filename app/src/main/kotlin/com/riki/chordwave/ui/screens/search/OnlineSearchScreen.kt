@@ -109,7 +109,7 @@ fun OnlineSearchScreen(
     val viewState by viewModel.viewState.collectAsState()
     // people on mochy, only once signed in to socials
     val people by peopleViewModel.people.collectAsState()
-    LaunchedEffect(query) { peopleViewModel.query.value = query }
+    LaunchedEffect(query) { peopleViewModel.query.value = "" } // ChordWave: social people search hidden
     val context = androidx.compose.ui.platform.LocalContext.current
     val recentSearches by remember { RecentSearches.items(context) }.collectAsState()
 

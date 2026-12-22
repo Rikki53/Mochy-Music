@@ -314,7 +314,7 @@ fun SearchScreen(
                     LaunchedEffect(active, query.text) {
                         if (active) {
                             suggestionViewModel.query.value = query.text
-                            peopleViewModel.query.value = query.text
+                            peopleViewModel.query.value = "" // ChordWave: social people search hidden
                         }
                     }
                     DisposableEffect(peopleViewModel) {
