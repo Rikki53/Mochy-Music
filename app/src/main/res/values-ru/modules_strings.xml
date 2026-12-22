@@ -177,21 +177,21 @@
     <string name="module_browser_by_version">от %1$s · %2$s</string>
     <string name="module_browser_account">Вход выполнен как %1$s</string>
     <string name="module_browser_sign_in_title">Войти через Discord</string>
-    <string name="module_browser_sign_in_body">Эти модули размещены в Mochy\'s Bar в Discord, поэтому для их просмотра нужно войти в аккаунт и состоять на сервере.</string>
+    <string name="module_browser_sign_in_body">Эти модули размещены в ChordWave\'s Bar в Discord, поэтому для их просмотра нужно войти в аккаунт и состоять на сервере.</string>
     <string name="module_browser_sign_in">Войти через Discord</string>
     <string name="module_browser_no_browser">Не удалось открыть браузер для входа.</string>
-    <string name="module_browser_join_title">Сначала вступите в Mochy\'s Bar</string>
-    <string name="module_browser_join_body">Вы ещё не состоите в Mochy\'s Bar. Вступите на сервер, а затем вернитесь сюда и проверьте снова.</string>
-    <string name="module_browser_join_body_named">Вы вошли как %1$s, но ещё не состоите в Mochy\'s Bar. Вступите на сервер, а затем вернитесь сюда и проверьте снова.</string>
-    <string name="module_browser_join">Вступить в Mochy\'s Bar</string>
+    <string name="module_browser_join_title">Сначала вступите в ChordWave\'s Bar</string>
+    <string name="module_browser_join_body">Вы ещё не состоите в ChordWave\'s Bar. Вступите на сервер, а затем вернитесь сюда и проверьте снова.</string>
+    <string name="module_browser_join_body_named">Вы вошли как %1$s, но ещё не состоите в ChordWave\'s Bar. Вступите на сервер, а затем вернитесь сюда и проверьте снова.</string>
+    <string name="module_browser_join">Вступить в ChordWave\'s Bar</string>
     <string name="module_browser_check_again">Я вступил(а), проверить снова</string>
-    <string name="module_browser_warming">Обозреватель впервые считывает данные Mochy\'s Bar. Подождите минуту.</string>
+    <string name="module_browser_warming">Обозреватель впервые считывает данные ChordWave\'s Bar. Подождите минуту.</string>
     <string name="module_browser_offline">Не удалось подключиться к каталогу модулей. Проверьте подключение к сети и попробуйте снова.</string>
     <string name="module_browser_try_again">Повторить</string>
     <string name="module_browser_not_set_up">Каталог модулей ещё не настроен в этой сборке.</string>
     <string name="module_browser_nothing">По этому запросу пока ничего не найдено.</string>
     <string name="module_browser_fetch_failed">Не удалось скачать %1$s. Попробуйте чуть позже.</string>
-    <string name="module_browser_locked_note">%1$s - платный модуль. Получите его в Mochy\'s Bar, а затем вернитесь и добавьте сюда.</string>
+    <string name="module_browser_locked_note">%1$s - платный модуль. Получите его в ChordWave\'s Bar, а затем вернитесь и добавьте сюда.</string>
     <string name="module_browser_sign_out">Выйти из каталога</string>
     <string name="module_store_best">Лучший выбор</string>
     <plurals name="module_updates_available">
@@ -221,11 +221,11 @@
     <string name="module_store_terms_intro">Используя Хранилище модулей, вы соглашаетесь со следующим.</string>
     <string-array name="module_store_terms">
         <item>Что мы получаем из вашего аккаунта Discord</item>
-        <item>При входе хранилище запрашивает у Discord ваш ID пользователя, имя и аватар, а также информацию о том, состоите ли вы в Mochy\'s Bar и какие роли там имеете. На этом всё. Мы никогда не видим ваши сообщения, личные переписки, друзей, электронную почту или пароль.</item>
+        <item>При входе хранилище запрашивает у Discord ваш ID пользователя, имя и аватар, а также информацию о том, состоите ли вы в ChordWave\'s Bar и какие роли там имеете. На этом всё. Мы никогда не видим ваши сообщения, личные переписки, друзей, электронную почту или пароль.</item>
         <item>Что мы храним</item>
         <item>Сервер хранилища сохраняет ваш вход через Discord, чтобы каждые несколько минут проверять, что вы всё ещё состоите на сервере. На вашем телефоне хранится только случайный код сессии. Выход в нижней части хранилища удаляет эту сессию.</item>
-        <item>Участие в Mochy\'s Bar</item>
-        <item>Хранилище предназначено для участников Mochy\'s Bar. Если вы покинете сервер или вас исключат, доступ к хранилищу пропадёт. Уже добавленные модули продолжат работать.</item>
+        <item>Участие в ChordWave\'s Bar</item>
+        <item>Хранилище предназначено для участников ChordWave\'s Bar. Если вы покинете сервер или вас исключат, доступ к хранилищу пропадёт. Уже добавленные модули продолжат работать.</item>
         <item>Модули сообщества</item>
         <item>Модули создаются сообществом, а не разработчиками ChordWave. Добавляйте только те модули, которым доверяете; ChordWave не несёт ответственности за действия модулей.</item>
         <item>Платные модули</item>
@@ -318,7 +318,7 @@
     <string name="modules_rule_2">2. Нужен совместимый файл manifest.json</string>
     <string name="modules_rule_3">3. Если есть скрипты, нужен тот же ключ подписи</string>
     <string name="modules_rule_4">4. Для локального модуля включите локальный HTTP в настройках «Конфиденциальность и безопасность»</string>
-    <string name="modules_rule_5">5. См. mochy.fun/wiki/#modules-trouble</string>
+    <string name="modules_rule_5">5. См. ChordWave.fun/wiki/#modules-trouble</string>
     <string name="modules_rules_footnote">Не кричите на разработчиков ChordWave, если что-то не работает.</string>
     <string name="modules_blocked_title">Заблокировано</string>
     <string name="modules_blocked_not_signed_body">Этот модуль запускает собственный скрипт, а ключ подписи не совпадает с ключом этой версии приложения.</string>

@@ -148,7 +148,7 @@ Output MUST be a JSON array with EXACTLY $lineCount strings."""
                 }
                 .addHeader("Content-Type", "application/json")
                 .addHeader("HTTP-Referer", "https://github.com/Rikki53/Mochy-Music")
-                .addHeader("X-Title", "mochy")
+                .addHeader("X-Title", "ChordWave")
                 .post(jsonBody.toString().toRequestBody(JSON))
                 .build()
 

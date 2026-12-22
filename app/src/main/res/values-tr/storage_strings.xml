@@ -60,7 +60,7 @@
     <string name="storage_place_move_cache_message">Şu anki önbelleğin temizlenir ve ChordWave yeniden başlar, sonra çaldığın şarkılar yeni yerde tutulur.</string>
     <string name="storage_place_move_action">Taşı ve yeniden başlat</string>
     <string name="storage_export_sheet_title">İndirilen şarkıları dışa aktar</string>
-    <string name="storage_export_note">Seçtiğin yerin içindeki bir mochy-preserve klasörüne kopyalanırlar. İndirmelerin olduğu yerde kalır.</string>
+    <string name="storage_export_note">Seçtiğin yerin içindeki bir chordwave-preserve klasörüne kopyalanırlar. İndirmelerin olduğu yerde kalır.</string>
     <string name="storage_export_layout_playlists">Müzik ve çalma listeleri</string>
     <string name="storage_export_layout_playlists_detail">Her çalma listesi ve beğenilen şarkıların için bir klasör, gerisi Müzik\'e gider</string>
     <string name="storage_export_layout_albums">Albümler</string>

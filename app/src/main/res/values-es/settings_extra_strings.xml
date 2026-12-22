@@ -22,7 +22,7 @@
     <string name="cipher_status_not_loaded">No cargado</string>
     <string name="cipher_status_stale">Desactualizado - se actualiza en la próxima reproducción</string>
     <string name="cipher_status_ready">Listo</string>
-    <string name="cipher_card_description">YouTube firma las URL de sus transmisiones con un script del reproductor que cambia periódicamente. mochy guarda ese script en caché y lo vuelve a descargar automáticamente.</string>
+    <string name="cipher_card_description">YouTube firma las URL de sus transmisiones con un script del reproductor que cambia periódicamente. ChordWave guarda ese script en caché y lo vuelve a descargar automáticamente.</string>
     <string name="cipher_player_id">ID del reproductor</string>
     <string name="cipher_last_updated">Última actualización</string>
     <string name="cipher_script_size">Tamaño del script</string>

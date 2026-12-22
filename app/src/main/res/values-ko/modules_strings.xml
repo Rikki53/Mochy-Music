@@ -161,21 +161,21 @@
     <string name="module_browser_by_version">제작: %1$s · %2$s</string>
     <string name="module_browser_account">%1$s 계정으로 로그인됨</string>
     <string name="module_browser_sign_in_title">Discord로 로그인</string>
-    <string name="module_browser_sign_in_body">이 모듈은 Discord의 Mochy\'s Bar에서 제공해요. 모듈을 보려면 로그인하고 서버에 참여해야 해요.</string>
+    <string name="module_browser_sign_in_body">이 모듈은 Discord의 ChordWave\'s Bar에서 제공해요. 모듈을 보려면 로그인하고 서버에 참여해야 해요.</string>
     <string name="module_browser_sign_in">Discord로 로그인</string>
     <string name="module_browser_no_browser">로그인할 브라우저를 열지 못했어요.</string>
-    <string name="module_browser_join_title">먼저 Mochy\'s Bar에 참여하세요</string>
-    <string name="module_browser_join_body">아직 Mochy\'s Bar에 참여하지 않았어요. 참여한 뒤 돌아와 다시 확인하세요.</string>
-    <string name="module_browser_join_body_named">%1$s 계정으로 로그인했지만 아직 Mochy\'s Bar에 참여하지 않았어요. 참여한 뒤 돌아와 다시 확인하세요.</string>
-    <string name="module_browser_join">Mochy\'s Bar 참여</string>
+    <string name="module_browser_join_title">먼저 ChordWave\'s Bar에 참여하세요</string>
+    <string name="module_browser_join_body">아직 ChordWave\'s Bar에 참여하지 않았어요. 참여한 뒤 돌아와 다시 확인하세요.</string>
+    <string name="module_browser_join_body_named">%1$s 계정으로 로그인했지만 아직 ChordWave\'s Bar에 참여하지 않았어요. 참여한 뒤 돌아와 다시 확인하세요.</string>
+    <string name="module_browser_join">ChordWave\'s Bar 참여</string>
     <string name="module_browser_check_again">참여했어요. 다시 확인</string>
-    <string name="module_browser_warming">탐색기가 Mochy\'s Bar를 처음 읽고 있어요. 잠시 기다려 주세요.</string>
+    <string name="module_browser_warming">탐색기가 ChordWave\'s Bar를 처음 읽고 있어요. 잠시 기다려 주세요.</string>
     <string name="module_browser_offline">모듈 탐색기에 연결하지 못했어요. 연결을 확인한 뒤 다시 시도하세요.</string>
     <string name="module_browser_try_again">다시 시도</string>
     <string name="module_browser_not_set_up">이 빌드에는 모듈 탐색기가 아직 설정되지 않았어요.</string>
     <string name="module_browser_nothing">아직 일치하는 항목이 없어요.</string>
     <string name="module_browser_fetch_failed">%1$s을(를) 다운로드하지 못했어요. 잠시 후 다시 시도하세요.</string>
-    <string name="module_browser_locked_note">%1$s은(는) 유료 모듈이에요. Mochy\'s Bar에서 구매한 뒤 돌아와 추가하세요.</string>
+    <string name="module_browser_locked_note">%1$s은(는) 유료 모듈이에요. ChordWave\'s Bar에서 구매한 뒤 돌아와 추가하세요.</string>
     <string name="module_browser_sign_out">탐색기에서 로그아웃</string>
     <string name="module_adds_audio">오디오 효과</string>
     <string name="module_use_audio">켜 두면 믹서의 효과 추가 목록에 효과가 나타나요. 끄면 내 믹스에서 빠져요.</string>
@@ -615,11 +615,11 @@
     <string name="module_server_needs_local">이 서버는 로컬 네트워크나 Tailscale에 있어요. 이 모듈 페이지에서 로컬 네트워크 및 Tailscale을 켠 다음 다시 추가하세요.</string>
     <string-array name="module_store_terms">
         <item>Discord 계정에서 가져오는 정보</item>
-        <item>로그인하면 스토어가 Discord에 사용자 ID, 이름, 아바타, Mochy\'s Bar 가입 여부, 그 서버에서 가진 역할을 요청해요. 그게 전부예요. 메시지, DM, 친구, 이메일, 비밀번호는 절대 보지 않아요.</item>
+        <item>로그인하면 스토어가 Discord에 사용자 ID, 이름, 아바타, ChordWave\'s Bar 가입 여부, 그 서버에서 가진 역할을 요청해요. 그게 전부예요. 메시지, DM, 친구, 이메일, 비밀번호는 절대 보지 않아요.</item>
         <item>보관하는 정보</item>
         <item>스토어 서버는 몇 분마다 아직 서버에 있는지 확인하기 위해 Discord 로그인 정보를 보관해요. 휴대폰에는 무작위 세션 코드만 저장돼요. 스토어 하단에서 로그아웃하면 그 세션이 삭제돼요.</item>
-        <item>Mochy\'s Bar 멤버 유지</item>
-        <item>스토어는 Mochy\'s Bar 멤버 전용이에요. 서버를 나가거나 추방되면 스토어를 이용할 수 없어요. 이미 추가한 모듈은 계속 작동해요.</item>
+        <item>ChordWave\'s Bar 멤버 유지</item>
+        <item>스토어는 ChordWave\'s Bar 멤버 전용이에요. 서버를 나가거나 추방되면 스토어를 이용할 수 없어요. 이미 추가한 모듈은 계속 작동해요.</item>
         <item>커뮤니티 모듈</item>
         <item>모듈은 ChordWave가 아닌 커뮤니티가 만들어요. 믿을 수 있는 모듈만 추가하세요. ChordWave는 모듈의 동작에 책임지지 않아요.</item>
         <item>유료 모듈</item>

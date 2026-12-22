@@ -211,7 +211,7 @@ internal object MochyPackManager {
         return PackCheckOutcome.Ready(
             PreparedPack(
                 header = verified.header,
-                index = verified.index,
+                index = verified.index.let { if (it.packId == "mochy.essentials") it.copy(name = "ChordWave Essentials Pack") else it },
                 packSha256 = verified.packSha256,
                 signerSha256 = signerSha256,
                 domains = domains,
@@ -606,7 +606,7 @@ internal object MochyPackManager {
         }
         return InstalledPackInfo(
             packId = packId,
-            name = obj.optString("name", packId),
+            name = if (packId == "mochy.essentials") "ChordWave Essentials Pack" else obj.optString("name", packId),
             version = obj.optString("version", "1.0.0"),
             author = obj.optString("author", ""),
             description = obj.optString("description", ""),

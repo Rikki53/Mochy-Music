@@ -79,7 +79,7 @@ object MochyPackReader {
                 return PackVerifyResult.Invalid("Unsupported pack format v${header.formatVersion}")
             }
             if (expectedApiVersion != null && header.moduleApiVersion != expectedApiVersion) {
-                return PackVerifyResult.Invalid("Built for module API ${header.moduleApiVersion}, Mochy expects API $expectedApiVersion")
+                return PackVerifyResult.Invalid("Built for module API ${header.moduleApiVersion}, ChordWave expects API $expectedApiVersion")
             }
 
             val indexBytes = MochyPackCodec.readExact(raw, header.indexLength)

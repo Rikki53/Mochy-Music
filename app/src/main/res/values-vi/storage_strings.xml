@@ -57,7 +57,7 @@
     <string name="storage_place_move_cache_message">Bộ nhớ đệm hiện tại sẽ bị xóa và ChordWave khởi động lại, sau đó các bài hát bạn phát sẽ được giữ ở nơi mới.</string>
     <string name="storage_place_move_action">Chuyển và khởi động lại</string>
     <string name="storage_export_sheet_title">Xuất bài hát đã tải xuống</string>
-    <string name="storage_export_note">Chúng được sao chép vào thư mục mochy-preserve ở nơi bạn chọn. Các bài đã tải xuống vẫn ở nguyên chỗ cũ.</string>
+    <string name="storage_export_note">Chúng được sao chép vào thư mục chordwave-preserve ở nơi bạn chọn. Các bài đã tải xuống vẫn ở nguyên chỗ cũ.</string>
     <string name="storage_export_layout_playlists">Nhạc và danh sách phát</string>
     <string name="storage_export_layout_playlists_detail">Mỗi danh sách phát và bài hát đã thích có một thư mục, phần còn lại nằm trong Music</string>
     <string name="storage_export_layout_albums">Album</string>
@@ -101,7 +101,7 @@
     <string name="storage_clear_local_covers_action">Xóa ảnh bìa</string>
     <string name="storage_export_destination">Nơi xuất</string>
     <string name="storage_export_to_card">Xuất sang %1$s</string>
-    <string name="storage_export_card_detail">Lưu vào mochy-preserve trên thẻ nhớ của bạn</string>
+    <string name="storage_export_card_detail">Lưu vào chordwave-preserve trên thẻ nhớ của bạn</string>
     <string name="storage_export_pick_folder">Thư mục khác</string>
     <string name="storage_export_pick_folder_detail">Chọn bất kỳ thư mục nào trên điện thoại này hoặc thẻ nhớ</string>
 </resources>

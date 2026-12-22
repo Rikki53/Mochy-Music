@@ -104,7 +104,7 @@
     <string name="together_title">Listen 2gather</string>
     <string name="together_join">기존 방에\n참여하기</string>
     <string name="together_make">새 방\n만들기</string>
-    <string name="together_footer">Listen 2gather를 쓰려면 서버가 필요해요. 직접 서버를 운영할 수도 있고, mochy.fun에 안내가 있어요. 다른 서버를 쓰려면 위쪽 알약 버튼을 누르세요. 초록색은 ChordWave가 연결할 수 있다는 뜻이고, 빨간색은 연결할 수 없다는 뜻이에요. ChordWave 자체 서버는 Discord 로그인이 필요해요.</string>
+    <string name="together_footer">Listen 2gather를 쓰려면 서버가 필요해요. 직접 서버를 운영할 수도 있어요. 다른 서버를 쓰려면 위쪽 알약 버튼을 누르세요. 초록색은 ChordWave가 연결할 수 있다는 뜻이고, 빨간색은 연결할 수 없다는 뜻이에요.</string>
     <string name="together_servers">서버</string>
     <string name="together_add_server">서버 추가</string>
     <string name="together_server_hint">l2g.example.com</string>

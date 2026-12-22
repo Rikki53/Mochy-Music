@@ -176,21 +176,21 @@
     <string name="module_browser_by_version">作者 %1$s · %2$s</string>
     <string name="module_browser_account">已登录为 %1$s</string>
     <string name="module_browser_sign_in_title">使用 Discord 登录</string>
-    <string name="module_browser_sign_in_body">这些模块来自 Discord 上的 Mochy\'s Bar，因此需要登录并加入该服务器才能查看。</string>
+    <string name="module_browser_sign_in_body">这些模块来自 Discord 上的 ChordWave\'s Bar，因此需要登录并加入该服务器才能查看。</string>
     <string name="module_browser_sign_in">使用 Discord 登录</string>
     <string name="module_browser_no_browser">无法打开浏览器进行登录。</string>
-    <string name="module_browser_join_title">请先加入 Mochy\'s Bar</string>
-    <string name="module_browser_join_body">你尚未加入 Mochy\'s Bar。请加入后回到这里再次检查。</string>
-    <string name="module_browser_join_body_named">你已登录为 %1$s，但尚未加入 Mochy\'s Bar。请加入后回到这里再次检查。</string>
-    <string name="module_browser_join">加入 Mochy\'s Bar</string>
+    <string name="module_browser_join_title">请先加入 ChordWave\'s Bar</string>
+    <string name="module_browser_join_body">你尚未加入 ChordWave\'s Bar。请加入后回到这里再次检查。</string>
+    <string name="module_browser_join_body_named">你已登录为 %1$s，但尚未加入 ChordWave\'s Bar。请加入后回到这里再次检查。</string>
+    <string name="module_browser_join">加入 ChordWave\'s Bar</string>
     <string name="module_browser_check_again">我已加入，再次检查</string>
-    <string name="module_browser_warming">浏览器正在首次读取 Mochy\'s Bar，请稍等一分钟。</string>
+    <string name="module_browser_warming">浏览器正在首次读取 ChordWave\'s Bar，请稍等一分钟。</string>
     <string name="module_browser_offline">无法访问模块浏览器。请检查网络连接，然后重试。</string>
     <string name="module_browser_try_again">重试</string>
     <string name="module_browser_not_set_up">此版本尚未设置模块浏览器。</string>
     <string name="module_browser_nothing">这里还没有与之匹配的内容。</string>
     <string name="module_browser_fetch_failed">无法下载 %1$s。请稍后再试。</string>
-    <string name="module_browser_locked_note">%1$s 是付费模块。请先在 Mochy\'s Bar 获取它，然后回来添加。</string>
+    <string name="module_browser_locked_note">%1$s 是付费模块。请先在 ChordWave\'s Bar 获取它，然后回来添加。</string>
     <string name="module_browser_sign_out">退出浏览器登录</string>
     <string name="module_store_best">精选推荐</string>
     <plurals name="module_updates_available">
@@ -218,11 +218,11 @@
     <string name="module_store_terms_intro">使用模块商店即表示你同意以下条款。</string>
     <string-array name="module_store_terms">
         <item>我们从你的 Discord 账号获取的信息</item>
-        <item>登录时，商店会向 Discord 请求你的用户 ID、用户名和头像、你是否在 Mochy\'s Bar 中，以及你在其中的角色。仅此而已。我们看不到你的消息、私信、好友、邮箱或密码。</item>
+        <item>登录时，商店会向 Discord 请求你的用户 ID、用户名和头像、你是否在 ChordWave\'s Bar 中，以及你在其中的角色。仅此而已。我们看不到你的消息、私信、好友、邮箱或密码。</item>
         <item>我们保留的信息</item>
         <item>商店的服务器会保留你的 Discord 登录信息，以便每隔几分钟确认你是否仍在服务器中。你的手机只保留一个随机会话代码。在商店底部退出登录即可丢弃该会话。</item>
-        <item>留在 Mochy\'s Bar</item>
-        <item>模块商店仅面向 Mochy\'s Bar 的成员。如果你离开服务器或被移出，将无法再访问商店。已添加的模块会继续正常工作。</item>
+        <item>留在 ChordWave\'s Bar</item>
+        <item>模块商店仅面向 ChordWave\'s Bar 的成员。如果你离开服务器或被移出，将无法再访问商店。已添加的模块会继续正常工作。</item>
         <item>社区模块</item>
         <item>模块由社区制作，而非 ChordWave。只添加你信任的模块；ChordWave 不对模块的行为负责。</item>
         <item>付费模块</item>

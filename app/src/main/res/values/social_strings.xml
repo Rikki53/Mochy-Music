@@ -37,7 +37,7 @@
     <string name="social_shared_albums">shared albums</string>
     <string name="social_shared_artists">shared Artist</string>
     <string name="social_edit_profile">Edit profile</string>
-    <string name="social_follow">follow %1$s on mochy</string>
+    <string name="social_follow">follow %1$s on ChordWave</string>
     <string name="social_following">following %1$s</string>
     <string name="social_private">This profile is private</string>
     <string name="social_logout">Logout</string>
@@ -116,7 +116,7 @@
     <string name="together_title">Listen 2gather</string>
     <string name="together_join">Join existing\nroom</string>
     <string name="together_make">Make new\none</string>
-    <string name="together_footer">Listen 2gather needs a server. You can host your own, and mochy.fun has a guide for it. Tap the pill at the top to use another server: green means ChordWave can reach it, red means it can\'t. ChordWave\'s own server needs a Discord sign-in.</string>
+    <string name="together_footer">Listen 2gather needs a server. You can host your own. Tap the pill at the top to use another server: green means ChordWave can reach it, red means it can\'t.</string>
     <string name="together_servers">Servers</string>
     <string name="together_add_server">Add a server</string>
     <string name="together_server_hint">l2g.example.com</string>

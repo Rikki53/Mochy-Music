@@ -28,7 +28,7 @@
     <string name="update_status_failed">Güncellemeler denetlenemedi</string>
     <string name="update_status_offline">Çevrimdışı mı?</string>
     <string name="update_action_try_again">TEKRAR DENE</string>
-    <string name="update_install_permission_error">mochy için \"Bilinmeyen uygulamaları yükle\" iznini ver, sonra buradaki Yükle\'ye tekrar dokun.</string>
+    <string name="update_install_permission_error">ChordWave için \"Bilinmeyen uygulamaları yükle\" iznini ver, sonra buradaki Yükle\'ye tekrar dokun.</string>
     <string name="update_back_desc">Geri</string>
     <string name="update_changelog">Değişiklikler</string>
     <string name="update_to_be_installed">Yüklenecek -</string>

@@ -25,7 +25,7 @@
     <string name="cipher_status_not_loaded">Yüklenmedi</string>
     <string name="cipher_status_stale">Eski - sonraki oynatmada yenilenir</string>
     <string name="cipher_status_ready">Hazır</string>
-    <string name="cipher_card_description">YouTube akış URL\'lerini düzenli olarak değişen bir oynatıcı betiğiyle imzalar. mochy bu betiği önbelleğe alır ve kendiliğinden yeniden indirir.</string>
+    <string name="cipher_card_description">YouTube akış URL\'lerini düzenli olarak değişen bir oynatıcı betiğiyle imzalar. ChordWave bu betiği önbelleğe alır ve kendiliğinden yeniden indirir.</string>
     <string name="cipher_player_id">Oynatıcı kimliği</string>
     <string name="cipher_last_updated">Son güncellenme</string>
     <string name="cipher_script_size">Betik boyutu</string>

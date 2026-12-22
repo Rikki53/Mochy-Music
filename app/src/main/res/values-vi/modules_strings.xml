@@ -186,21 +186,21 @@
     <string name="module_browser_by_version">bởi %1$s · %2$s</string>
     <string name="module_browser_account">Đã đăng nhập với tên %1$s</string>
     <string name="module_browser_sign_in_title">Đăng nhập bằng Discord</string>
-    <string name="module_browser_sign_in_body">Những module này đến từ Mochy\'s Bar trên Discord, nên bạn cần đăng nhập và có mặt trong máy chủ để xem chúng.</string>
+    <string name="module_browser_sign_in_body">Những module này đến từ ChordWave\'s Bar trên Discord, nên bạn cần đăng nhập và có mặt trong máy chủ để xem chúng.</string>
     <string name="module_browser_sign_in">Đăng nhập bằng Discord</string>
     <string name="module_browser_no_browser">Không thể mở trình duyệt để đăng nhập.</string>
-    <string name="module_browser_join_title">Hãy tham gia Mochy\'s Bar trước</string>
-    <string name="module_browser_join_body">Bạn chưa ở trong Mochy\'s Bar. Hãy tham gia, rồi quay lại đây và kiểm tra lại.</string>
-    <string name="module_browser_join_body_named">Bạn đang đăng nhập với tên %1$s, nhưng chưa ở trong Mochy\'s Bar. Hãy tham gia, rồi quay lại đây và kiểm tra lại.</string>
-    <string name="module_browser_join">Tham gia Mochy\'s Bar</string>
+    <string name="module_browser_join_title">Hãy tham gia ChordWave\'s Bar trước</string>
+    <string name="module_browser_join_body">Bạn chưa ở trong ChordWave\'s Bar. Hãy tham gia, rồi quay lại đây và kiểm tra lại.</string>
+    <string name="module_browser_join_body_named">Bạn đang đăng nhập với tên %1$s, nhưng chưa ở trong ChordWave\'s Bar. Hãy tham gia, rồi quay lại đây và kiểm tra lại.</string>
+    <string name="module_browser_join">Tham gia ChordWave\'s Bar</string>
     <string name="module_browser_check_again">Tôi đã tham gia, kiểm tra lại</string>
-    <string name="module_browser_warming">Trình duyệt module đang đọc Mochy\'s Bar lần đầu. Hãy chờ một phút.</string>
+    <string name="module_browser_warming">Trình duyệt module đang đọc ChordWave\'s Bar lần đầu. Hãy chờ một phút.</string>
     <string name="module_browser_offline">Không thể kết nối tới trình duyệt module. Hãy kiểm tra kết nối và thử lại.</string>
     <string name="module_browser_try_again">Thử lại</string>
     <string name="module_browser_not_set_up">Trình duyệt module chưa được thiết lập trong bản dựng này.</string>
     <string name="module_browser_nothing">Chưa có gì ở đây khớp với nội dung đó.</string>
     <string name="module_browser_fetch_failed">Không thể tải xuống %1$s. Hãy thử lại sau ít phút.</string>
-    <string name="module_browser_locked_note">%1$s là module trả phí. Hãy mua nó trên Mochy\'s Bar, rồi quay lại và thêm.</string>
+    <string name="module_browser_locked_note">%1$s là module trả phí. Hãy mua nó trên ChordWave\'s Bar, rồi quay lại và thêm.</string>
     <string name="module_browser_sign_out">Đăng xuất khỏi trình duyệt</string>
     <string name="module_store_best">Lựa chọn hàng đầu</string>
     <plurals name="module_updates_available">
@@ -228,11 +228,11 @@
     <string name="module_store_terms_intro">Khi sử dụng Cửa hàng Module, bạn đồng ý với các điều khoản sau.</string>
     <string-array name="module_store_terms">
         <item>Những gì chúng tôi lấy từ tài khoản Discord của bạn</item>
-        <item>Khi bạn đăng nhập, cửa hàng sẽ hỏi Discord về ID người dùng, tên và ảnh đại diện của bạn, việc bạn có ở trong Mochy\'s Bar hay không, và các vai trò bạn có ở đó. Chỉ vậy thôi. Chúng tôi không bao giờ thấy tin nhắn, tin nhắn riêng tư, bạn bè, email hay mật khẩu của bạn.</item>
+        <item>Khi bạn đăng nhập, cửa hàng sẽ hỏi Discord về ID người dùng, tên và ảnh đại diện của bạn, việc bạn có ở trong ChordWave\'s Bar hay không, và các vai trò bạn có ở đó. Chỉ vậy thôi. Chúng tôi không bao giờ thấy tin nhắn, tin nhắn riêng tư, bạn bè, email hay mật khẩu của bạn.</item>
         <item>Những gì chúng tôi lưu giữ</item>
         <item>Máy chủ của cửa hàng lưu thông tin đăng nhập Discord của bạn để vài phút một lần kiểm tra xem bạn còn ở trong máy chủ hay không. Điện thoại của bạn chỉ lưu một mã phiên ngẫu nhiên. Đăng xuất ở cuối cửa hàng sẽ xóa phiên đó đi.</item>
-        <item>Ở lại trong Mochy\'s Bar</item>
-        <item>Cửa hàng dành cho các thành viên của Mochy\'s Bar. Nếu bạn rời máy chủ hoặc bị xóa, bạn sẽ mất quyền truy cập cửa hàng. Các module bạn đã thêm vẫn hoạt động bình thường.</item>
+        <item>Ở lại trong ChordWave\'s Bar</item>
+        <item>Cửa hàng dành cho các thành viên của ChordWave\'s Bar. Nếu bạn rời máy chủ hoặc bị xóa, bạn sẽ mất quyền truy cập cửa hàng. Các module bạn đã thêm vẫn hoạt động bình thường.</item>
         <item>Module cộng đồng</item>
         <item>Module do cộng đồng tạo ra, không phải ChordWave. Chỉ thêm những module bạn tin tưởng; ChordWave không chịu trách nhiệm về những gì module làm.</item>
         <item>Module trả phí</item>

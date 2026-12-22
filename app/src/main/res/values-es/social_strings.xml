@@ -106,7 +106,7 @@
     <string name="together_title">Listen 2gather</string>
     <string name="together_join">Unirse a una\nsala existente</string>
     <string name="together_make">Crear una\nnueva</string>
-    <string name="together_footer">Listen 2gather necesita un servidor. Puedes alojar el tuyo, y en mochy.fun hay una guía para hacerlo. Toca la píldora de arriba para usar otro servidor: verde significa que ChordWave puede conectarse y rojo que no. El servidor propio de ChordWave requiere iniciar sesión con Discord.</string>
+    <string name="together_footer">Listen 2gather necesita un servidor. Puedes alojar el tuyo. Toca la píldora de arriba para usar otro servidor: verde significa que ChordWave puede conectarse y rojo que no.</string>
     <string name="together_servers">Servidores</string>
     <string name="together_add_server">Agregar un servidor</string>
     <string name="together_server_hint">l2g.example.com</string>

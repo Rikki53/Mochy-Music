@@ -181,21 +181,21 @@
     <string name="module_browser_by_version">par %1$s · %2$s</string>
     <string name="module_browser_account">Connecté en tant que %1$s</string>
     <string name="module_browser_sign_in_title">Se connecter avec Discord</string>
-    <string name="module_browser_sign_in_body">Ces modules proviennent de Mochy\'s Bar sur Discord ; vous devez donc vous connecter et être membre du serveur pour les voir.</string>
+    <string name="module_browser_sign_in_body">Ces modules proviennent de ChordWave\'s Bar sur Discord ; vous devez donc vous connecter et être membre du serveur pour les voir.</string>
     <string name="module_browser_sign_in">Se connecter avec Discord</string>
     <string name="module_browser_no_browser">Impossible d\'ouvrir un navigateur pour la connexion.</string>
-    <string name="module_browser_join_title">Rejoignez d\'abord Mochy\'s Bar</string>
-    <string name="module_browser_join_body">Vous n\'êtes pas encore dans Mochy\'s Bar. Rejoignez le serveur, puis revenez ici et vérifiez à nouveau.</string>
-    <string name="module_browser_join_body_named">Vous êtes connecté en tant que %1$s, mais vous n\'êtes pas encore dans Mochy\'s Bar. Rejoignez le serveur, puis revenez ici et vérifiez à nouveau.</string>
-    <string name="module_browser_join">Rejoindre Mochy\'s Bar</string>
+    <string name="module_browser_join_title">Rejoignez d\'abord ChordWave\'s Bar</string>
+    <string name="module_browser_join_body">Vous n\'êtes pas encore dans ChordWave\'s Bar. Rejoignez le serveur, puis revenez ici et vérifiez à nouveau.</string>
+    <string name="module_browser_join_body_named">Vous êtes connecté en tant que %1$s, mais vous n\'êtes pas encore dans ChordWave\'s Bar. Rejoignez le serveur, puis revenez ici et vérifiez à nouveau.</string>
+    <string name="module_browser_join">Rejoindre ChordWave\'s Bar</string>
     <string name="module_browser_check_again">J\'ai rejoint, vérifier à nouveau</string>
-    <string name="module_browser_warming">Le navigateur parcourt Mochy\'s Bar pour la première fois. Patientez un instant.</string>
+    <string name="module_browser_warming">Le navigateur parcourt ChordWave\'s Bar pour la première fois. Patientez un instant.</string>
     <string name="module_browser_offline">Impossible d\'accéder au navigateur de modules. Vérifiez votre connexion et réessayez.</string>
     <string name="module_browser_try_again">Réessayer</string>
     <string name="module_browser_not_set_up">Le navigateur de modules n\'est pas encore configuré dans cette version.</string>
     <string name="module_browser_nothing">Aucun résultat ne correspond à cette recherche.</string>
     <string name="module_browser_fetch_failed">Impossible de télécharger %1$s. Réessayez dans un moment.</string>
-    <string name="module_browser_locked_note">%1$s est un module payant. Obtenez-le sur Mochy\'s Bar, puis revenez l\'ajouter.</string>
+    <string name="module_browser_locked_note">%1$s est un module payant. Obtenez-le sur ChordWave\'s Bar, puis revenez l\'ajouter.</string>
     <string name="module_browser_sign_out">Se déconnecter du navigateur</string>
     <string name="module_store_best">Meilleurs choix</string>
     <plurals name="module_updates_available">
@@ -218,11 +218,11 @@
     <string name="module_store_terms_intro">En utilisant la Boutique de modules, vous acceptez ce qui suit.</string>
     <string-array name="module_store_terms">
         <item>Ce que nous récupérons de votre compte Discord</item>
-        <item>Lorsque vous vous connectez, la boutique demande à Discord votre identifiant utilisateur, votre nom et votre avatar, si vous êtes membre de Mochy\'s Bar, ainsi que vos rôles sur le serveur. C\'est tout. Nous n\'avons jamais accès à vos messages, messages privés, amis, adresse e-mail ou mot de passe.</item>
+        <item>Lorsque vous vous connectez, la boutique demande à Discord votre identifiant utilisateur, votre nom et votre avatar, si vous êtes membre de ChordWave\'s Bar, ainsi que vos rôles sur le serveur. C\'est tout. Nous n\'avons jamais accès à vos messages, messages privés, amis, adresse e-mail ou mot de passe.</item>
         <item>Ce que nous conservons</item>
         <item>Le serveur de la boutique conserve votre connexion Discord afin de vérifier toutes les quelques minutes que vous êtes toujours sur le serveur. Votre téléphone ne conserve qu\'un code de session aléatoire. Se déconnecter en bas de la boutique supprime cette session.</item>
-        <item>Rester dans Mochy\'s Bar</item>
-        <item>La boutique est réservée aux membres de Mochy\'s Bar. Si vous quittez le serveur ou en êtes exclu, vous perdez l\'accès à la boutique. Les modules déjà ajoutés continuent de fonctionner.</item>
+        <item>Rester dans ChordWave\'s Bar</item>
+        <item>La boutique est réservée aux membres de ChordWave\'s Bar. Si vous quittez le serveur ou en êtes exclu, vous perdez l\'accès à la boutique. Les modules déjà ajoutés continuent de fonctionner.</item>
         <item>Modules de la communauté</item>
         <item>Les modules sont créés par la communauté, pas par ChordWave. N\'ajoutez que des modules auxquels vous faites confiance ; ChordWave n\'est pas responsable de ce que fait un module.</item>
         <item>Modules payants</item>

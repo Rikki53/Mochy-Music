@@ -26,7 +26,7 @@
     <string name="supplemental_install_here">Установить здесь</string>
     <string name="supplemental_update_open_web">Открыть в браузере</string>
     <string name="supplemental_update_snooze">нет, спасибо, напомнить через 24 часа</string>
-    <string name="supplemental_install_permission">Разрешите «Установку неизвестных приложений» для mochy, затем снова нажмите «Установить здесь».</string>
+    <string name="supplemental_install_permission">Разрешите «Установку неизвестных приложений» для ChordWave, затем снова нажмите «Установить здесь».</string>
     <string name="supplemental_featured_playlist">Избранный плейлист</string>
     <string name="supplemental_featured_songs">Избранные треки</string>
     <string name="supplemental_artist_new_releases">Новые релизы</string>

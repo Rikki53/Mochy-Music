@@ -60,7 +60,7 @@
     <string name="storage_place_move_cache_message">현재 캐시를 지우고 ChordWave를 다시 시작해요. 이후 재생하는 곡은 새 위치에 저장돼요.</string>
     <string name="storage_place_move_action">이동 후 다시 시작</string>
     <string name="storage_export_sheet_title">다운로드한 곡 내보내기</string>
-    <string name="storage_export_note">선택한 위치의 mochy-preserve 폴더에 복사해요. 기존 다운로드는 원래 위치에 유지돼요.</string>
+    <string name="storage_export_note">선택한 위치의 chordwave-preserve 폴더에 복사해요. 기존 다운로드는 원래 위치에 유지돼요.</string>
     <string name="storage_export_layout_playlists">음악 및 재생목록</string>
     <string name="storage_export_layout_playlists_detail">재생목록과 좋아요 표시한 곡별로 폴더를 만들고 나머지는 Music 폴더에 저장해요</string>
     <string name="storage_export_layout_albums">앨범</string>
@@ -97,7 +97,7 @@
     <string name="storage_clear_local_covers_action">커버 지우기</string>
     <string name="storage_export_destination">내보낼 위치</string>
     <string name="storage_export_to_card">%1$s에 내보내기</string>
-    <string name="storage_export_card_detail">메모리 카드의 mochy-preserve 폴더에 저장해요</string>
+    <string name="storage_export_card_detail">메모리 카드의 chordwave-preserve 폴더에 저장해요</string>
     <string name="storage_export_pick_folder">다른 폴더</string>
     <string name="storage_export_pick_folder_detail">폰이나 메모리 카드의 아무 폴더나 고르세요</string>
 </resources>

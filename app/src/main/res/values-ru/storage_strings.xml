@@ -72,7 +72,7 @@
     <string name="storage_place_move_action">Переместить и перезапустить</string>
 
     <string name="storage_export_sheet_title">Экспорт скачанных треков</string>
-    <string name="storage_export_note">Они копируются в папку mochy-preserve в выбранном вами месте. Ваши загрузки останутся там, где были.</string>
+    <string name="storage_export_note">Они копируются в папку chordwave-preserve в выбранном вами месте. Ваши загрузки останутся там, где были.</string>
     <string name="storage_export_layout_playlists">Музыка и плейлисты</string>
     <string name="storage_export_layout_playlists_detail">Отдельная папка для каждого плейлиста и любимых треков, остальное - в папке Music</string>
     <string name="storage_export_layout_albums">Альбомы</string>
@@ -82,7 +82,7 @@
     <string name="storage_export_pick">Выбрать папку</string>
     <string name="storage_export_destination">Куда экспортировать</string>
     <string name="storage_export_to_card">Экспортировать на %1$s</string>
-    <string name="storage_export_card_detail">Сохраняет в папку mochy-preserve на вашей карте памяти</string>
+    <string name="storage_export_card_detail">Сохраняет в папку chordwave-preserve на вашей карте памяти</string>
     <string name="storage_export_pick_folder">Другая папка</string>
     <string name="storage_export_pick_folder_detail">Выберите любую папку на этом телефоне или карте памяти</string>
     <string name="storage_export_progress">Экспорт… %1$d из %2$d</string>

@@ -163,13 +163,13 @@
     <string name="module_browser_by_version">Por %1$s · %2$s</string>
     <string name="module_browser_account">Sesión iniciada como %1$s</string>
     <string name="module_browser_sign_in_title">Iniciar sesión con Discord</string>
-    <string name="module_browser_sign_in_body">Estos módulos provienen de Mochy\'s Bar en Discord. Inicia sesión para verlos.</string>
+    <string name="module_browser_sign_in_body">Estos módulos provienen de ChordWave\'s Bar en Discord. Inicia sesión para verlos.</string>
     <string name="module_browser_sign_in">Iniciar sesión con Discord</string>
     <string name="module_browser_no_browser">No se encontró un navegador para iniciar sesión.</string>
-    <string name="module_browser_join_title">Únete primero a Mochy\'s Bar</string>
-    <string name="module_browser_join_body">Aún no estás en el servidor Mochy\'s Bar.</string>
-    <string name="module_browser_join_body_named">Sesión iniciada como %1$s, pero no estás en el servidor Mochy\'s Bar.</string>
-    <string name="module_browser_join">Unirse a Mochy\'s Bar</string>
+    <string name="module_browser_join_title">Únete primero a ChordWave\'s Bar</string>
+    <string name="module_browser_join_body">Aún no estás en el servidor ChordWave\'s Bar.</string>
+    <string name="module_browser_join_body_named">Sesión iniciada como %1$s, pero no estás en el servidor ChordWave\'s Bar.</string>
+    <string name="module_browser_join">Unirse a ChordWave\'s Bar</string>
     <string name="module_browser_check_again">Ya me uní, comprobar de nuevo</string>
     <string name="module_browser_warming">Cargando la tienda de módulos por primera vez…</string>
     <string name="module_browser_offline">No se pudo conectar a la tienda de módulos.</string>
@@ -177,7 +177,7 @@
     <string name="module_browser_not_set_up">La tienda de módulos no está disponible en esta versión.</string>
     <string name="module_browser_nothing">Nada por aquí coincide aún.</string>
     <string name="module_browser_fetch_failed">No se pudo descargar %1$s.</string>
-    <string name="module_browser_locked_note">%1$s es un módulo especial. Consíguelo en Mochy\'s Bar.</string>
+    <string name="module_browser_locked_note">%1$s es un módulo especial. Consíguelo en ChordWave\'s Bar.</string>
     <string name="module_browser_sign_out">Cerrar sesión en la tienda</string>
     <string name="module_store_best">Lo mejor de la comunidad</string>
     <string name="module_store_categories">Categorías</string>
@@ -190,10 +190,10 @@
     <string name="module_store_terms_intro">Al usar la Tienda de Módulos, aceptas lo siguiente.</string>
     <string-array name="module_store_terms">
         <item>Lo que solicitamos de tu cuenta de Discord</item>
-        <item>Al iniciar sesión, solicitamos tu ID de usuario, nombre, avatar y tu presencia en Mochy\'s Bar. Nunca accedemos a tus mensajes ni contraseñas.</item>
+        <item>Al iniciar sesión, solicitamos tu ID de usuario, nombre, avatar y tu presencia en ChordWave\'s Bar. Nunca accedemos a tus mensajes ni contraseñas.</item>
         <item>Lo que almacenamos</item>
         <item>El servidor verifica tu sesión periódicamente. Puedes cerrar sesión cuando quieras.</item>
-        <item>Permanecer en Mochy\'s Bar</item>
+        <item>Permanecer en ChordWave\'s Bar</item>
         <item>Si abandonas el servidor, perderás el acceso a la tienda. Los módulos ya añadidos seguirán funcionando.</item>
         <item>Módulos de la comunidad</item>
         <item>Los módulos son creados por usuarios de la comunidad. Instala únicamente módulos de confianza.</item>
@@ -576,7 +576,7 @@
     <string name="modules_rule_2">2. Necesita un manifest.json compatible</string>
     <string name="modules_rule_3">3. Necesita la misma clave de firma si tiene scripts</string>
     <string name="modules_rule_4">4. Si es un módulo local, activa HTTP local en los ajustes de Seguridad y privacidad</string>
-    <string name="modules_rule_5">5. Consulta mochy.fun/wiki/#modules-trouble</string>
+    <string name="modules_rule_5">5. Consulta ChordWave.fun/wiki/#modules-trouble</string>
     <string name="modules_rules_footnote">No les grites a los devs de ChordWave si no funciona.</string>
     <string name="modules_blocked_title">Bloqueado</string>
     <string name="modules_blocked_not_signed_body">Este módulo ejecuta su propio script y su clave de firma no coincide con la de esta versión de la app.</string>

@@ -24,7 +24,7 @@
     <string name="profile_module_store">Module store</string>
     <string name="profile_version_label">version</string>
     <string name="profile_join_bar_eyebrow">Lets have a fun!</string>
-    <string name="profile_join_bar_title">Join mochy bar!</string>
+    <string name="profile_join_bar_title">Join ChordWave bar!</string>
     <string name="profile_app_info_contributors">App info &amp; cool contributors</string>
     <string name="profile_support_project">Support the\nproject</string>
     <string name="profile_developer_playground">Developer\nplayground</string>
@@ -44,7 +44,7 @@
 
     <!-- Community & Settings -->
     <string name="profile_meet_dev_contributors">meet da dev and contributors :3</string>
-    <string name="profile_join_discord">Join mochy’s discord server!</string>
+    <string name="profile_join_discord">Join ChordWave’s discord server!</string>
     <string name="profile_discord_cd">Discord</string>
     <string name="profile_settings_title">Settings</string>
     <string name="profile_open_settings">Open settings</string>

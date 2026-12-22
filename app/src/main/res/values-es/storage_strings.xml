@@ -70,7 +70,7 @@
     <string name="storage_place_move_action">Mover y reiniciar</string>
 
     <string name="storage_export_sheet_title">Exportar canciones descargadas</string>
-    <string name="storage_export_note">Se copiarán en la carpeta mochy-preserve en la ubicación que elijas.</string>
+    <string name="storage_export_note">Se copiarán en la carpeta chordwave-preserve en la ubicación que elijas.</string>
     <string name="storage_export_layout_playlists">Música y listas de reproducción</string>
     <string name="storage_export_layout_playlists_detail">Una carpeta por cada lista y canciones preferidas, el resto va a Música</string>
     <string name="storage_export_layout_albums">Álbumes</string>
@@ -106,7 +106,7 @@
     <string name="storage_import_action">Elegir el .zip</string>
     <string name="storage_export_destination">Dónde exportar</string>
     <string name="storage_export_to_card">Exportar a %1$s</string>
-    <string name="storage_export_card_detail">Se guarda en mochy-preserve dentro de tu tarjeta de memoria</string>
+    <string name="storage_export_card_detail">Se guarda en chordwave-preserve dentro de tu tarjeta de memoria</string>
     <string name="storage_export_pick_folder">Otra carpeta</string>
     <string name="storage_export_pick_folder_detail">Elige cualquier carpeta de este teléfono o de una tarjeta de memoria</string>
 </resources>
