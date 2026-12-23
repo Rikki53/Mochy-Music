@@ -48,7 +48,7 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.dp
 import androidx.core.content.ContextCompat
-import androidx.core.graphics.PathParser
+import com.riki.chordwave.R
 import com.riki.chordwave.ui.component.BlurEffectCache
 import com.riki.chordwave.utils.AppIcon
 import kotlinx.coroutines.coroutineScope
@@ -144,10 +144,11 @@ private val SplashIconSize = 288.dp
 private const val SplashViewport = 235f
 private const val SplashMaskRadius = 96f / 288f * SplashViewport
 
-// ic_splash_mark and ic_mochy_mark are the same shapes; the splash one sits 58,48 further in
-private val MarkOffset = Offset(58f, 48f)
-private const val MarkViewportWidth = 128f
-private const val MarkViewportHeight = 139f
+// the ribbon inside ic_splash_mark/ic_launcher_mark, in splash units; the height is tuned so the
+// outline lands exactly on Home's logo, whose bitmap is stretched into its 31x34dp box
+private val MarkOffset = Offset(56.6f, 66.4f)
+private const val MarkViewportWidth = 121.3f
+private const val MarkViewportHeight = 107.2f
 
 // the splash viewport's centre: the point the flight scales around
 private val Pivot = Offset(SplashViewport / 2f, SplashViewport / 2f)
@@ -253,8 +254,8 @@ fun LaunchIntroOverlay(
     if (state.done) return
     val ready by rememberUpdatedState(essentialsReady)
     val currentHold by rememberUpdatedState(hold)
-    val art = remember { LaunchMarkArt() }
     val context = LocalContext.current
+    val art = remember { LaunchMarkArt(context) }
     // read once for the first frame: it has to match what the splash showed
     val iconArt = remember { state.icon?.let { LaunchIconArt(context, it) } }
 
@@ -425,41 +426,16 @@ private fun Density.placementAt(state: LaunchIntroState, size: IntSize): MarkPla
 }
 
 /** the two marks, in the splash drawable's units, ready to draw at any scale */
-private class LaunchMarkArt {
-    private val triangle = path(
-        "M163.5 96.3493C180.167 105.972 180.167 130.028 163.5 139.651L108 171.694C91.3333 181.316 " +
-            "70.5 169.288 70.5 150.043V85.9569C70.5 66.7119 91.3333 54.6838 108 64.3063L163.5 96.3493Z"
-    )
-    // the face: the little chevron and the smile under it
-    private val face = path("M97 112L108.5 98L120 112M110.325 125C111.871 133.439 121.868 148.704 142.944 149.92")
+private class LaunchMarkArt(context: Context) {
     private val mask = Path().apply { addCircle(Pivot.x, Pivot.y, SplashMaskRadius, Path.Direction.CW) }
 
-    // ic_splash_mark: a white shape with a dark outline and a dark face
-    private val fill = paint(android.graphics.Color.WHITE) { style = Paint.Style.FILL }
-    private val darkOutline = paint(0xFF212121.toInt()) {
-        style = Paint.Style.STROKE
-        strokeWidth = 19f
-        strokeJoin = Paint.Join.ROUND
-    }
-    private val darkFace = paint(0xFF212121.toInt()) {
-        style = Paint.Style.STROKE
-        strokeWidth = 11f
-        strokeCap = Paint.Cap.ROUND
-        strokeJoin = Paint.Join.ROUND
-    }
+    // ic_launcher_mark: the mint ribbon, in the same spot ic_splash_mark shows it on the system splash
+    private val filled = ContextCompat.getDrawable(context, R.drawable.ic_launcher_mark)
+        ?.mutate()?.apply { setBounds(0, 0, SplashViewport.toInt(), SplashViewport.toInt()) }
 
-    // ic_mochy_mark: the same outline and face, white, nothing filled
-    private val lightOutline = paint(android.graphics.Color.WHITE) {
-        style = Paint.Style.STROKE
-        strokeWidth = 19f
-        strokeJoin = Paint.Join.ROUND
-    }
-    private val lightFace = paint(android.graphics.Color.WHITE) {
-        style = Paint.Style.STROKE
-        strokeWidth = 11f
-        strokeCap = Paint.Cap.ROUND
-        strokeJoin = Paint.Join.ROUND
-    }
+    // ic_mochy_mark: the same ribbon in white, scaled so it sits exactly over the filled one
+    private val outline = ContextCompat.getDrawable(context, R.drawable.ic_mochy_mark)
+        ?.mutate()?.apply { setBounds(50, 53, 185, 189) }
 
     fun draw(canvas: android.graphics.Canvas, filledAlpha: Float, outlineAlpha: Float, filledScale: Float = 1f) {
         // each mark is faded as a whole, so its overlapping strokes never show through each other
@@ -467,26 +443,15 @@ private class LaunchMarkArt {
             canvas.saveLayerAlpha(LayerBounds, (filledAlpha * 255f).toInt())
             canvas.scale(filledScale, filledScale, Pivot.x, Pivot.y)
             canvas.clipPath(mask)
-            canvas.drawPath(triangle, fill)
-            canvas.drawPath(triangle, darkOutline)
-            canvas.drawPath(face, darkFace)
+            filled?.draw(canvas)
             canvas.restore()
         }
         if (outlineAlpha > 0.002f) {
             canvas.saveLayerAlpha(ArtBounds, (outlineAlpha * 255f).toInt())
-            canvas.drawPath(triangle, lightOutline)
-            canvas.drawPath(face, lightFace)
+            outline?.draw(canvas)
             canvas.restore()
         }
     }
-
-    private fun path(data: String): Path = PathParser.createPathFromPathData(data)
-
-    private inline fun paint(color: Int, setup: Paint.() -> Unit) =
-        Paint(Paint.ANTI_ALIAS_FLAG).apply {
-            this.color = color
-            setup()
-        }
 }
 
 /** the launcher icon as the splash drew it: its background and art through a circle, in splash units */
@@ -518,7 +483,7 @@ private class LaunchIconArt(context: Context, icon: AppIcon) {
 /** the icon and the mark at one point of the prelude, and the blur over both */
 private class PreludeLook(val iconAlpha: Float, val iconScale: Float, val markAlpha: Float, val markScale: Float, val blur: Float)
 
-// mochy winds up a little and zooms out, then the mark pops in past its size and settles while the ripple runs out
+// the icon winds up a little and zooms out, then the mark pops in past its size and settles while the ripple runs out
 private fun preludeLook(t: Float): PreludeLook {
     val out = (t / 0.5f).coerceIn(0f, 1f)
     val pop = ((t - 0.38f) / 0.62f).coerceIn(0f, 1f)
