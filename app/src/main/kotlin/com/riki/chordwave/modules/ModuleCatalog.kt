@@ -22,6 +22,10 @@ data class CatalogModule(
     val author: String?,
     /** a link to its icon, shown on its row before it's added */
     val icon: String? = null,
+    /** a link to its wide picture, shown on top of its store card and page */
+    val banner: String? = null,
+    /** links to its screenshots, shown beside its card and on its store page */
+    val previews: List<String> = emptyList(),
 )
 
 @Singleton
@@ -55,6 +59,10 @@ class ModuleCatalog @Inject constructor() {
                     adds = adds,
                     author = item.optString("author").takeIf { it.isNotBlank() },
                     icon = item.optString("icon").takeIf { it.startsWith("https://") },
+                    banner = item.optString("banner").takeIf { it.startsWith("https://") },
+                    previews = item.optJSONArray("previews")?.let { list ->
+                        (0 until list.length()).map { list.optString(it) }.filter { it.startsWith("https://") }
+                    }.orEmpty(),
                 )
             }
         }
