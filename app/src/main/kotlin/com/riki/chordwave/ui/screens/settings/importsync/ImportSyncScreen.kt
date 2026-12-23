@@ -156,7 +156,7 @@ fun ImportSyncScreen(
                     highlightKey = "Export to ChordWave CSV",
                     icon = painterResource(R.drawable.backup),
                     iconShape = CircleShape,
-                    onClick = { exportLauncher.launch("mochy-library-${LocalDate.now()}.csv") },
+                    onClick = { exportLauncher.launch("chordwave-library-${LocalDate.now()}.csv") },
                 ),
             ),
         )

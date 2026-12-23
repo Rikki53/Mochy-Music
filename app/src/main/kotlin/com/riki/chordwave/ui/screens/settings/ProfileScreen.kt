@@ -916,7 +916,7 @@ fun ProfileScreen(navController: NavController) {
                         }
                         Spacer(Modifier.height(12.dp))
                         MascotBannerCard(
-                            mascotRes = R.drawable.mochy_box,
+                            mascotRes = R.drawable.ic_launcher_anime,
                             title = stringResource(R.string.profile_module_store),
                             onClick = {
                                 navController.navigate(

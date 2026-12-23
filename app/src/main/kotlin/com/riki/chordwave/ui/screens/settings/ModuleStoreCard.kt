@@ -46,7 +46,7 @@ internal fun ModuleStoreCard(onClick: () -> Unit, modifier: Modifier = Modifier)
     ) {
         // the drawing ends at her jacket, so sitting on the card's bottom edge cuts her off there like the design
         Image(
-            rememberResourcePainter(R.drawable.mochy_box), null,
+            rememberResourcePainter(R.drawable.ic_launcher_anime), null,
             contentScale = ContentScale.Fit,
             modifier = Modifier.align(Alignment.Bottom).padding(top = 10.dp).fillMaxHeight(),
         )

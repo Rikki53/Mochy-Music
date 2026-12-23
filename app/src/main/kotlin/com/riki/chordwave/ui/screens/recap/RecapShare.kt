@@ -807,7 +807,7 @@ private fun newExportFile(context: Context, ext: String, monthLabel: String): Fi
     val dir = exportDir(context)
     dir.listFiles()?.filter { it.name != "carrier.png" && System.currentTimeMillis() - it.lastModified() > 60_000L }?.forEach { it.delete() }
     val slug = monthLabel.lowercase().replace(Regex("[^a-z0-9]+"), "-").trim('-').ifEmpty { "recap" }
-    return File(dir, "mochy-$slug-${System.currentTimeMillis()}.$ext")
+    return File(dir, "chordwave-$slug-${System.currentTimeMillis()}.$ext")
 }
 
 // the shared folders only take files without a permission from android 10 on

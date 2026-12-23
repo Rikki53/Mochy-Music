@@ -562,7 +562,7 @@ private fun AddModuleHomeStep(
                     .padding(horizontal = 14.dp, vertical = 12.dp),
             ) {
                 Image(
-                    painter = rememberResourcePainter(R.drawable.mochy_box),
+                    painter = rememberResourcePainter(R.drawable.ic_launcher_anime),
                     contentDescription = null,
                     contentScale = ContentScale.Fit,
                     modifier = Modifier.size(50.dp),

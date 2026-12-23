@@ -123,7 +123,7 @@ fun ModulesScreen(navController: NavController, viewModel: ModulesViewModel = hi
                 title = stringResource(R.string.settings_module_store),
                 leading = {
                     Image(
-                        rememberResourcePainter(R.drawable.mochy_box), null,
+                        rememberResourcePainter(R.drawable.ic_launcher_anime), null,
                         contentScale = ContentScale.Fit,
                         modifier = Modifier.size(66.dp),
                     )
