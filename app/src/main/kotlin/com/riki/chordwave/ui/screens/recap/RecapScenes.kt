@@ -56,6 +56,7 @@ import com.riki.chordwave.ui.theme.InterFontFamily
 import com.riki.chordwave.ui.utils.resize
 import java.text.NumberFormat
 import java.util.Locale
+import kotlin.math.max
 import kotlin.math.sin
 
 // shared
@@ -71,12 +72,21 @@ internal class SceneFrame(
     val cardWidth: Float,
 )
 
-/** the concept's 401 x 874 frame, put on the real screen */
+/**
+ * the concept's 401 x 874 frame, put on the real screen. With [cover] the frame keeps its
+ * proportions and fills the screen on one uniform scale, centred, instead of stretching y to
+ * the screen height while card sizes follow the width — on a full-screen phone taller than the
+ * frame that stretch pulled the rows apart and made the cards look shrunken.
+ */
 @Immutable
-internal class Mock(val w: Float, val h: Float) {
-    fun x(v: Float): Float = v / 401f * w
-    fun y(v: Float): Float = v / 874f * h
-    fun s(v: Float): Float = v / 401f * w
+internal class Mock(val w: Float, val h: Float, private val cover: Boolean = false) {
+    private val scale = if (cover) max(w / 401f, h / 874f) else w / 401f
+    private val offsetX = if (cover) (w - 401f * scale) / 2f else 0f
+    private val offsetY = if (cover) (h - 874f * scale) / 2f else 0f
+
+    fun x(v: Float): Float = offsetX + v * scale
+    fun y(v: Float): Float = if (cover) offsetY + v * scale else v / 874f * h
+    fun s(v: Float): Float = v * scale
 }
 
 // every picture in the recap is fetched at one size, so the prefetch and the export warm the very same files

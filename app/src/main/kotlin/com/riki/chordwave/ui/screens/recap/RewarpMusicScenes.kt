@@ -33,7 +33,10 @@ import kotlin.math.sin
 
 // every deck card is drawn at the carousel's size and scaled, so a card is the very same picture on both pages
 private const val CarouselCard = 273f
-private const val TopRowCard = 190f
+private const val TopRowCard = 205f
+
+// the deck before it zooms; sized so the two rows meet edge to edge and fill the full screen
+private const val DeckCard = 168f
 
 // bottom row card j (-2..4): which song it shows; the middle one is your top song
 private fun deckSong(j: Int): Int = when (j) {
@@ -82,12 +85,12 @@ internal fun RewarpSongsScene(bundle: RewarpBundle, m: Mock, seconds: () -> Floa
             val l = outAt(s, d, 1.0f)
             if (!showing(e * (1f - l))) return@RwArt
             transformOrigin = TransformOrigin(0f, 0f)
-            val sc = lerpF(148f, TopRowCard, spread) / TopRowCard
+            val sc = lerpF(DeckCard, TopRowCard, spread) / TopRowCard
             scaleX = sc
             scaleY = sc
             val drifting = 74f + 110f * k + deckReach(TopRowPace) - deckDrift(TopRowPace, s)
             translationX = m.x(lerpF(drifting, -65f + 140f * k, spread) + 330f * (1f - e))
-            translationY = m.y(142f - 260f * l)
+            translationY = m.y(128f - 260f * l)
             blurAlong((1f - e) * 16f + sin(PI.toFloat() * spread) * 6f + 2f, l * 16f)
         }
     }
@@ -101,12 +104,12 @@ internal fun RewarpSongsScene(bundle: RewarpBundle, m: Mock, seconds: () -> Floa
             if (!showing(if (s >= d) 0f else e)) return@RwArt
             val spread = moveAt(s, ZoomAt, 1.2f)
             transformOrigin = TransformOrigin(0f, 0f)
-            val sc = lerpF(148f, TopRowCard, spread) / CarouselCard
+            val sc = lerpF(DeckCard, TopRowCard, spread) / CarouselCard
             scaleX = sc
             scaleY = sc
             val drifting = 87f + 110f * j + deckReach(BottomRowPace) - deckDrift(BottomRowPace, s)
             translationX = m.x(lerpF(drifting, 119f + 211f * j, spread) + 330f * (1f - e))
-            translationY = m.y(lerpF(304f, 349f, spread))
+            translationY = m.y(lerpF(296f, 333f, spread))
             blurAlong((1f - e) * 16f + sin(PI.toFloat() * spread) * 6f + 2f, 0f)
         }
     }
@@ -171,8 +174,8 @@ internal fun RewarpTopSongScene(bundle: RewarpBundle, m: Mock, seconds: () -> Fl
             val sc = card / CarouselCard
             scaleX = sc
             scaleY = sc
-            translationX = m.x(lerpF(119f + 211f * j, 69f + 277f * j, p) + (CarouselCard - card) * 0.5f * l)
-            translationY = m.y(lerpF(349f, 151f, p) + 700f * l)
+            translationX = m.x(lerpF(111.5f + 211f * j, 69f + 277f * j, p) + (CarouselCard - card) * 0.5f * l)
+            translationY = m.y(lerpF(333f, 151f, p) + 700f * l)
             blurAlong(sin(PI.toFloat() * p) * 6f, l * 20f)
         }
     }

@@ -358,7 +358,7 @@ private fun RewarpStory(
         return
     }
 
-    val mock = remember(widthPx, heightPx) { Mock(widthPx, heightPx) }
+    val mock = remember(widthPx, heightPx) { Mock(widthPx, heightPx, cover = true) }
 
     fun openShare() {
         if (!ready || handle.isClosing || timeline.isShareOpen) return
